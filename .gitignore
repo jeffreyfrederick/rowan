@@ -1,0 +1,58 @@
+# Build trees (CMake presets build into out/)
+out/
+build/
+build-*/
+cmake-build-*/
+Testing/
+CMakeUserPresets.json
+CMakeLists.txt.user*
+compile_commands.json
+
+# vcpkg, when run outside the build tree
+vcpkg_installed/
+
+# Editors and IDEs
+.vs/
+.vscode/
+.idea/
+.qtcreator/
+.history/
+*.code-workspace
+*.user
+*.suo
+*.autosave
+*.swp
+*~
+
+# Logs, temp files and merge leftovers
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+tmp/
+
+# Secrets, keys and certificates; the bundled CA list is the one exception
+.env
+.env.*
+*.key
+*.p12
+*.pfx
+*.crt
+*.pem
+!third_party/cacert/cacert.pem
+
+# Database files, dumps and exported connections made while testing
+*.sqlite
+*.sqlite-*
+*.db
+*.dump
+*.backup
+*.rowanconnection
+
+# OS cruft
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/

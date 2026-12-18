@@ -1,0 +1,106 @@
+<h1>Browse data</h1>
+<p class="lead">Open any table or view to see its rows in the grid. Rowan pages through tables of any size smoothly, so you can scroll, sort and filter millions of rows without waiting.</p>
+
+<h2 id="the-grid">The grid and paging</h2>
+<p>To open a table, click it in the sidebar, or press [[Ctrl+P]] and type its name. Its rows appear in the grid, one page at a time; as you scroll, Rowan fetches the next page in the background.</p>
+{{fig grid|The orders table in the grid, with columns for id, status, total, paid, note, customer_id, created_at and shipped_on|The orders table. Numbers are right-aligned, NULL is a gray pill, and booleans are checkboxes.}}
+<ul>
+  <li>[[Ctrl+Up]] and [[Ctrl+Down]] jump to the first and last row; [[Ctrl+Left]] and [[Ctrl+Right]] move a page back or forward.</li>
+  <li>The bottom bar shows the number of rows and which ones are in view. For a large table the count is an estimate, shown with a <strong>~</strong>; click it and choose <strong>Count</strong> to count exactly. Small tables are always counted exactly.</li>
+  <li>To start at a particular row, click the gear in the bottom bar (or press [[Ctrl+G]]), set <strong>Limit</strong> and <strong>Offset</strong>, and choose <strong>Go</strong>.</li>
+  <li>Drag a column's edge to resize it; double-click the edge to fit its contents.</li>
+</ul>
+{{fig limit-offset|The Limit and Offset popup above the bottom bar's gear, with Limit 1,000 and Offset 0|Limit and Offset, from the gear in the bottom bar.|narrow}}
+<p>The number of rows Rowan fetches at a time is set in <a href="settings.html#table">Settings &gt; Table</a> (<strong>Rows per page</strong>).</p>
+{{note: Rowan pages by primary key whenever it can, so jumping to row four million of a table is as quick as row one.}}
+
+<h2 id="sorting">Sort rows</h2>
+<p>Click a column's header to sort by it: once for descending, again for ascending, a third time to stop sorting. A chevron beside the name shows the direction. You can also right-click a header and choose <strong>Sort Ascending</strong>, <strong>Sort Descending</strong> or <strong>Remove Sort</strong>.</p>
+<h3 id="multi-column-sort">Sort by several columns</h3>
+<ol class="steps">
+  <li>Press [[Ctrl+Alt+S]], or right-click a header and choose <strong>Sort Multiple Columns</strong> &gt; <strong>Edit…</strong>.</li>
+  <li>Add each column in the order it should sort, and choose <strong>Ascending</strong> or <strong>Descending</strong> for each.</li>
+  <li>Choose <strong>Apply</strong>.</li>
+</ol>
+{{fig sort-sheet|The Sort Multiple Columns sheet listing columns with a direction for each|Sort by as many columns as you like, each with its own direction.|narrow}}
+<p>A table you haven't sorted is shown in primary key order. You can change that default in <a href="settings.html#table">Settings &gt; Table</a>. Each tab remembers its sort, even after Rowan restarts.</p>
+
+<h2 id="filters">Filter rows</h2>
+<p>The filter bar finds rows without writing SQL. Press [[Ctrl+F]], or click the funnel in the bottom bar.</p>
+{{fig filter|The filter bar with two rows: status equals shipped, applied, and total between 10 and 50|Two filters. The first is applied; the second is ready but not checked.}}
+<ol class="steps">
+  <li>Choose a column, or <strong>Any column</strong> to search them all, or <strong>Raw SQL</strong> to write your own condition.</li>
+  <li>Choose an operator, such as <strong>=</strong>, <strong>Contains</strong> or <strong>BETWEEN</strong>.</li>
+  <li>Type a value and press [[Enter]], or click <strong>Apply</strong>.</li>
+</ol>
+<p>The operators are <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>IN</code>, <code>NOT IN</code>, <code>IS NULL</code>, <code>IS NOT NULL</code>, <code>BETWEEN</code>, <code>NOT BETWEEN</code>, <code>LIKE</code>, <code>NOT LIKE</code>, <code>ILIKE</code>, <code>NOT ILIKE</code>, <strong>Contains</strong>, <strong>Not contains</strong>, <strong>Has prefix</strong> and <strong>Has suffix</strong>, and the last four again in an <strong>any case</strong> version. <code>BETWEEN</code> takes two values; <code>IN</code> takes values separated by commas.</p>
+<h3 id="several-filters">Several filters at once</h3>
+<ul>
+  <li>Press [[Ctrl+I]] in the bar, or click <strong>+</strong>, to add a filter row; [[Ctrl+Shift+I]] or <strong>−</strong> removes one.</li>
+  <li>The checkbox at the start of each row decides whether it's used. [[Ctrl+B]] checks or unchecks the current row.</li>
+  <li><strong>Apply All</strong> ([[Ctrl+Enter]]) applies every checked filter, joined with AND. To join them with OR, click the arrow beside it and choose <strong>Apply All Checked Filters with OR</strong>.</li>
+  <li><strong>SQL</strong> shows the query the filters make, to copy or open in an SQL editor. <strong>Export…</strong> exports the filtered rows. <strong>Clear</strong> removes every filter.</li>
+  <li>[[Esc]] clears the value you're typing; press it again to hide the bar.</li>
+</ul>
+<p>Values are sent to the server as parameters, never pasted into the SQL, so a quote or a semicolon in a value is just a character. The Filters button in the bottom bar lights up while a filter is on, and each table keeps its filters, even across restarts.</p>
+{{tip: The gear in the filter bar sets where new filters start: the default column and operator, and whether the bar stays open for each table. The same options are in <a href="settings.html#table">Settings &gt; Table</a>.}}
+
+<h3 id="quick-filters">Quick filters</h3>
+<p>To filter by a value you can see, right-click its cell and choose <strong>Quick Filter</strong>, then one of: <strong>=</strong> that value, <strong>Contains</strong>, <strong>Has prefix</strong>, <strong>IS NULL</strong> or <strong>IS NOT NULL</strong>. Select several cells first to filter with <strong>IN</strong> their values. To start a filter on a column, right-click its header and choose <strong>Filter With Column</strong>.</p>
+{{fig quick-filter|The grid's right-click menu with Quick Filter open, offering status = shipped, Contains, Has prefix and IS NOT NULL|Quick Filter on a status of shipped. The same menu copies, pastes, sets values and adds rows.}}
+
+<h3 id="column-filter">Show and hide columns</h3>
+<p>Press [[Ctrl+Alt+F]], or click <strong>Columns</strong>, to choose which columns to show. Type names separated by commas, or check and uncheck them in the list, then choose <strong>Apply</strong>. Right-click a header for <strong>Hide This Column</strong> and <strong>Show All Columns</strong>. Each table remembers which columns are hidden.</p>
+{{fig columns-popup|The Columns popup with a field for column names, a search field and a checkbox for each column of orders|The Columns popup. Uncheck a column to hide it.|narrow}}
+
+<h2 id="pinned-columns">Pinned columns</h2>
+<p>A pinned column stays at the left edge while you scroll across a wide table. The primary key is pinned for you; to pin any other column, right-click its header and choose <strong>Pin Column</strong>.</p>
+{{fig pins|The grid scrolled to the right with the id and status columns pinned at the left, casting a soft shadow|With id and status pinned, the other columns slide under them as you scroll.}}
+<p>Pinned columns keep the order you pinned them in, and each table remembers them. Choose <strong>Unpin Column</strong> or <strong>Unpin All</strong> from the header's menu to let them scroll again. If pinned columns would take up most of the grid, Rowan lets them scroll until there's room. To stop pinning primary keys, turn off <strong>Pin primary key</strong> in <a href="settings.html#table">Settings &gt; Table</a>.</p>
+
+<h2 id="foreign-keys">Follow foreign keys</h2>
+<p>A cell in a foreign key column has a small arrow at its right edge. Click the arrow, or right-click the cell and choose <strong>Open Referenced Row</strong>, to open the row it points to in a new tab, already filtered to that row.</p>
+{{fig browse-fk|The customer_id column with an arrow beside each value|Each customer_id has an arrow that opens the customer it refers to.|small}}
+<p>Keys over several columns work too: the new tab filters on every column of the key. Use [[Alt+Left]] to go back.</p>
+
+<h2 id="row-detail">Row detail</h2>
+<p>The right sidebar shows the selected row as a form, one field per line with its type. Press [[Space]] in the grid to show or hide it.</p>
+<ul>
+  <li>Type in <strong>Search for field…</strong> to find a field in a wide table.</li>
+  <li>Edit a field and press [[Enter]]; the change is staged like an edit in the grid.</li>
+  <li>The <strong>⋯</strong> beside a field sets it to NULL, DEFAULT, EMPTY or <code>now()</code>, formats JSON with <strong>PRETTY</strong> or <strong>MINIFY</strong>, or loads a file into it.</li>
+</ul>
+{{fig row-detail-multi|The right sidebar with three rows selected, showing Multiple values in fields that differ|With several rows selected, an edit changes all of them. Fields that differ read Multiple values.}}
+
+<h2 id="quick-look">Quick Look</h2>
+<p>Quick Look opens a cell in a larger editor, right beside it. Select a cell and press [[Ctrl+Enter]], middle-click it, or right-click and choose <strong>Quick Look Editor</strong>.</p>
+{{fig quicklook-json|Quick Look showing a JSON value from the products table, indented, with Raw and Tree views|Quick Look on a JSON value. Choose Raw or Tree, and PRETTY or MINIFY.}}
+<ul>
+  <li>Long text, JSON and XML get room to read and edit. JSON can be shown as <strong>Raw</strong> text or as a <strong>Tree</strong>.</li>
+  <li>Binary (<code>bytea</code>) values preview as images or PDFs where they are one, with their hex below. <strong>Save As…</strong> saves the value to a file, and <strong>Add a File…</strong> replaces it with one.</li>
+  <li><strong>Save</strong> stages the change; <strong>Cancel</strong> or [[Esc]] closes without changing anything.</li>
+  <li><strong>Open in Window</strong> ([[Ctrl+Shift+O]]) moves Quick Look into a window you can resize and keep open while you work.</li>
+</ul>
+
+<h2 id="copy">Copy rows and cells</h2>
+<ul>
+  <li>[[Ctrl+C]] copies the rows your selection touches, as tab-separated text that pastes neatly into a spreadsheet or back into Rowan.</li>
+  <li>[[Ctrl+Shift+C]] copies only the selected cells.</li>
+  <li>Right-click and choose <strong>Copy Rows As</strong> or <strong>Copy Selected Cells As</strong> for another format: <strong>Plain Text</strong>, <strong>JSON</strong>, <strong>HTML</strong>, <strong>Markdown Table</strong>, <strong>CSV</strong>, <strong>CSV include fields name</strong> or <strong>SQL Insert Statement</strong>.</li>
+  <li>Right-click a header for <strong>Copy Column Name</strong>, or <strong>Copy All Column Values</strong> to copy the whole column, as filtered and sorted, not just the rows loaded.</li>
+</ul>
+<p>To export rows to a file instead, see <a href="tools.html#export">Export</a>.</p>
+
+<h2 id="special-values">Special values</h2>
+<p>Rowan draws some values in a way that's quick to read:</p>
+{{fig products|The products table showing booleans as checkboxes, JSON in a column and NULL pills|The products table: prices right-aligned, booleans as checkboxes, JSON on one line, and NULL as a pill.}}
+<dl class="options">
+  <dt>NULL</dt><dd>A small gray pill reading <code>NULL</code>, so it can't be mistaken for the text "NULL" or an empty string.</dd>
+  <dt>Booleans</dt><dd>Checkboxes. Click one, or press [[Space]], to toggle it. Settings can show them as <code>true</code> and <code>false</code> instead.</dd>
+  <dt>Numbers</dt><dd>Right-aligned with tabular figures, so digits line up. Thousands separators are a setting; copying and exporting always give the plain number.</dd>
+  <dt>Dates and times</dt><dd>One consistent format. <strong>Full timestamps</strong> adds fractions of a second and the time zone offset; <strong>Time zone</strong> shows them as the server sends them, or in your local time.</dd>
+  <dt>JSON</dt><dd>On one line in the grid, indented in the right sidebar and Quick Look.</dd>
+  <dt>Long text</dt><dd>Shown in full, or cut after a number of characters if you prefer. The right sidebar, tooltips and copying always give the whole value.</dd>
+  <dt>PostGIS</dt><dd>Geometry and geography values read as text, such as <code>POINT(1 2)</code>, and you can edit them the same way.</dd>
+</dl>
+<p>All of these are in <a href="settings.html#table">Settings &gt; Table</a>.</p>

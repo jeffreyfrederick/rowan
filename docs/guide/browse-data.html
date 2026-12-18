@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse data · Rowan User Guide</title>
+<meta name="description" content="Page, sort, filter and inspect the rows of a table.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter"><a href="get-started.html"><span class="num">1</span><span>Get started</span></a></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter"><a href="workspace.html"><span class="num">3</span><span>The workspace</span></a></li><li class="chapter current"><a href="browse-data.html" aria-current="page"><span class="num">4</span><span>Browse data</span></a><ol class="sections"><li><a href="#the-grid">The grid and paging</a></li><li><a href="#sorting">Sort rows</a></li><li><a href="#filters">Filter rows</a></li><li><a href="#pinned-columns">Pinned columns</a></li><li><a href="#foreign-keys">Follow foreign keys</a></li><li><a href="#row-detail">Row detail</a></li><li><a href="#quick-look">Quick Look</a></li><li><a href="#copy">Copy rows and cells</a></li><li><a href="#special-values">Special values</a></li></ol></li><li class="chapter"><a href="edit-data.html"><span class="num">5</span><span>Edit data</span></a></li><li class="chapter"><a href="structure.html"><span class="num">6</span><span>Structure</span></a></li><li class="chapter"><a href="sql-editor.html"><span class="num">7</span><span>Write SQL</span></a></li><li class="chapter"><a href="safety.html"><span class="num">8</span><span>Stay safe</span></a></li><li class="chapter"><a href="tools.html"><span class="num">9</span><span>Tools</span></a></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter"><a href="shortcuts.html"><span class="num">11</span><span>Keyboard shortcuts</span></a></li><li class="chapter"><a href="troubleshooting.html"><span class="num">12</span><span>Troubleshooting and FAQ</span></a></li><li class="chapter"><a href="about.html"><span class="num">13</span><span>About Rowan</span></a></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 4</p>
+<h1>Browse data</h1>
+<p class="lead">Open any table or view to see its rows in the grid. Rowan pages through tables of any size smoothly, so you can scroll, sort and filter millions of rows without waiting.</p>
+
+<h2 id="the-grid">The grid and paging<a class="anchor" href="#the-grid" aria-label="Link to this section">#</a></h2>
+<p>To open a table, click it in the sidebar, or press <kbd class="keys" aria-label="Ctrl+P"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">P</kbd></kbd> and type its name. Its rows appear in the grid, one page at a time; as you scroll, Rowan fetches the next page in the background.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/grid-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/grid-light.webp" alt="The orders table in the grid, with columns for id, status, total, paid, note, customer_id, created_at and shipped_on" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The orders table. Numbers are right-aligned, NULL is a gray pill, and booleans are checkboxes.</figcaption></figure>
+<ul>
+  <li><kbd class="keys" aria-label="Ctrl+Up"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Up</kbd></kbd> and <kbd class="keys" aria-label="Ctrl+Down"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Down</kbd></kbd> jump to the first and last row; <kbd class="keys" aria-label="Ctrl+Left"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Left</kbd></kbd> and <kbd class="keys" aria-label="Ctrl+Right"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Right</kbd></kbd> move a page back or forward.</li>
+  <li>The bottom bar shows the number of rows and which ones are in view. For a large table the count is an estimate, shown with a <strong>~</strong>; click it and choose <strong>Count</strong> to count exactly. Small tables are always counted exactly.</li>
+  <li>To start at a particular row, click the gear in the bottom bar (or press <kbd class="keys" aria-label="Ctrl+G"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">G</kbd></kbd>), set <strong>Limit</strong> and <strong>Offset</strong>, and choose <strong>Go</strong>.</li>
+  <li>Drag a column's edge to resize it; double-click the edge to fit its contents.</li>
+</ul>
+<figure class="narrow" style="--w: 490px"><span class="frame"><picture><source data-dark srcset="images/limit-offset-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/limit-offset-light.webp" alt="The Limit and Offset popup above the bottom bar&#x27;s gear, with Limit 1,000 and Offset 0" width="488" height="200" loading="lazy" decoding="async"></picture></span><figcaption>Limit and Offset, from the gear in the bottom bar.</figcaption></figure>
+<p>The number of rows Rowan fetches at a time is set in <a href="settings.html#table">Settings &gt; Table</a> (<strong>Rows per page</strong>).</p>
+<div class="callout note" role="note"><span class="label">Note</span><p>Rowan pages by primary key whenever it can, so jumping to row four million of a table is as quick as row one.</p></div>
+
+<h2 id="sorting">Sort rows<a class="anchor" href="#sorting" aria-label="Link to this section">#</a></h2>
+<p>Click a column's header to sort by it: once for descending, again for ascending, a third time to stop sorting. A chevron beside the name shows the direction. You can also right-click a header and choose <strong>Sort Ascending</strong>, <strong>Sort Descending</strong> or <strong>Remove Sort</strong>.</p>
+<h3 id="multi-column-sort">Sort by several columns<a class="anchor" href="#multi-column-sort" aria-label="Link to this section">#</a></h3>
+<ol class="steps">
+  <li>Press <kbd class="keys" aria-label="Ctrl+Alt+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd>, or right-click a header and choose <strong>Sort Multiple Columns</strong> &gt; <strong>Edit…</strong>.</li>
+  <li>Add each column in the order it should sort, and choose <strong>Ascending</strong> or <strong>Descending</strong> for each.</li>
+  <li>Choose <strong>Apply</strong>.</li>
+</ol>
+<figure class="narrow" style="--w: 562px"><span class="frame"><picture><source data-dark srcset="images/sort-sheet-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/sort-sheet-light.webp" alt="The Sort Multiple Columns sheet listing columns with a direction for each" width="560" height="200" loading="lazy" decoding="async"></picture></span><figcaption>Sort by as many columns as you like, each with its own direction.</figcaption></figure>
+<p>A table you haven't sorted is shown in primary key order. You can change that default in <a href="settings.html#table">Settings &gt; Table</a>. Each tab remembers its sort, even after Rowan restarts.</p>
+
+<h2 id="filters">Filter rows<a class="anchor" href="#filters" aria-label="Link to this section">#</a></h2>
+<p>The filter bar finds rows without writing SQL. Press <kbd class="keys" aria-label="Ctrl+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd>, or click the funnel in the bottom bar.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/filter-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/filter-light.webp" alt="The filter bar with two rows: status equals shipped, applied, and total between 10 and 50" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Two filters. The first is applied; the second is ready but not checked.</figcaption></figure>
+<ol class="steps">
+  <li>Choose a column, or <strong>Any column</strong> to search them all, or <strong>Raw SQL</strong> to write your own condition.</li>
+  <li>Choose an operator, such as <strong>=</strong>, <strong>Contains</strong> or <strong>BETWEEN</strong>.</li>
+  <li>Type a value and press <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd>, or click <strong>Apply</strong>.</li>
+</ol>
+<p>The operators are <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>IN</code>, <code>NOT IN</code>, <code>IS NULL</code>, <code>IS NOT NULL</code>, <code>BETWEEN</code>, <code>NOT BETWEEN</code>, <code>LIKE</code>, <code>NOT LIKE</code>, <code>ILIKE</code>, <code>NOT ILIKE</code>, <strong>Contains</strong>, <strong>Not contains</strong>, <strong>Has prefix</strong> and <strong>Has suffix</strong>, and the last four again in an <strong>any case</strong> version. <code>BETWEEN</code> takes two values; <code>IN</code> takes values separated by commas.</p>
+<h3 id="several-filters">Several filters at once<a class="anchor" href="#several-filters" aria-label="Link to this section">#</a></h3>
+<ul>
+  <li>Press <kbd class="keys" aria-label="Ctrl+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd> in the bar, or click <strong>+</strong>, to add a filter row; <kbd class="keys" aria-label="Ctrl+Shift+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd> or <strong>−</strong> removes one.</li>
+  <li>The checkbox at the start of each row decides whether it's used. <kbd class="keys" aria-label="Ctrl+B"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">B</kbd></kbd> checks or unchecks the current row.</li>
+  <li><strong>Apply All</strong> (<kbd class="keys" aria-label="Ctrl+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd>) applies every checked filter, joined with AND. To join them with OR, click the arrow beside it and choose <strong>Apply All Checked Filters with OR</strong>.</li>
+  <li><strong>SQL</strong> shows the query the filters make, to copy or open in an SQL editor. <strong>Export…</strong> exports the filtered rows. <strong>Clear</strong> removes every filter.</li>
+  <li><kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd> clears the value you're typing; press it again to hide the bar.</li>
+</ul>
+<p>Values are sent to the server as parameters, never pasted into the SQL, so a quote or a semicolon in a value is just a character. The Filters button in the bottom bar lights up while a filter is on, and each table keeps its filters, even across restarts.</p>
+<div class="callout tip" role="note"><span class="label">Tip</span><p>The gear in the filter bar sets where new filters start: the default column and operator, and whether the bar stays open for each table. The same options are in <a href="settings.html#table">Settings &gt; Table</a>.</p></div>
+
+<h3 id="quick-filters">Quick filters<a class="anchor" href="#quick-filters" aria-label="Link to this section">#</a></h3>
+<p>To filter by a value you can see, right-click its cell and choose <strong>Quick Filter</strong>, then one of: <strong>=</strong> that value, <strong>Contains</strong>, <strong>Has prefix</strong>, <strong>IS NULL</strong> or <strong>IS NOT NULL</strong>. Select several cells first to filter with <strong>IN</strong> their values. To start a filter on a column, right-click its header and choose <strong>Filter With Column</strong>.</p>
+<figure style="--w: 722px"><span class="frame"><picture><source data-dark srcset="images/quick-filter-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/quick-filter-light.webp" alt="The grid&#x27;s right-click menu with Quick Filter open, offering status = shipped, Contains, Has prefix and IS NOT NULL" width="720" height="452" loading="lazy" decoding="async"></picture></span><figcaption>Quick Filter on a status of shipped. The same menu copies, pastes, sets values and adds rows.</figcaption></figure>
+
+<h3 id="column-filter">Show and hide columns<a class="anchor" href="#column-filter" aria-label="Link to this section">#</a></h3>
+<p>Press <kbd class="keys" aria-label="Ctrl+Alt+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd>, or click <strong>Columns</strong>, to choose which columns to show. Type names separated by commas, or check and uncheck them in the list, then choose <strong>Apply</strong>. Right-click a header for <strong>Hide This Column</strong> and <strong>Show All Columns</strong>. Each table remembers which columns are hidden.</p>
+<figure class="narrow" style="--w: 434px"><span class="frame"><picture><source data-dark srcset="images/columns-popup-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/columns-popup-light.webp" alt="The Columns popup with a field for column names, a search field and a checkbox for each column of orders" width="432" height="340" loading="lazy" decoding="async"></picture></span><figcaption>The Columns popup. Uncheck a column to hide it.</figcaption></figure>
+
+<h2 id="pinned-columns">Pinned columns<a class="anchor" href="#pinned-columns" aria-label="Link to this section">#</a></h2>
+<p>A pinned column stays at the left edge while you scroll across a wide table. The primary key is pinned for you; to pin any other column, right-click its header and choose <strong>Pin Column</strong>.</p>
+<figure style="--w: 902px"><span class="frame"><picture><source data-dark srcset="images/pins-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/pins-light.webp" alt="The grid scrolled to the right with the id and status columns pinned at the left, casting a soft shadow" width="900" height="640" loading="lazy" decoding="async"></picture></span><figcaption>With id and status pinned, the other columns slide under them as you scroll.</figcaption></figure>
+<p>Pinned columns keep the order you pinned them in, and each table remembers them. Choose <strong>Unpin Column</strong> or <strong>Unpin All</strong> from the header's menu to let them scroll again. If pinned columns would take up most of the grid, Rowan lets them scroll until there's room. To stop pinning primary keys, turn off <strong>Pin primary key</strong> in <a href="settings.html#table">Settings &gt; Table</a>.</p>
+
+<h2 id="foreign-keys">Follow foreign keys<a class="anchor" href="#foreign-keys" aria-label="Link to this section">#</a></h2>
+<p>A cell in a foreign key column has a small arrow at its right edge. Click the arrow, or right-click the cell and choose <strong>Open Referenced Row</strong>, to open the row it points to in a new tab, already filtered to that row.</p>
+<figure class="small" style="--w: 272px"><span class="frame"><picture><source data-dark srcset="images/browse-fk-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/browse-fk-light.webp" alt="The customer_id column with an arrow beside each value" width="270" height="242" loading="lazy" decoding="async"></picture></span><figcaption>Each customer_id has an arrow that opens the customer it refers to.</figcaption></figure>
+<p>Keys over several columns work too: the new tab filters on every column of the key. Use <kbd class="keys" aria-label="Alt+Left"><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Left</kbd></kbd> to go back.</p>
+
+<h2 id="row-detail">Row detail<a class="anchor" href="#row-detail" aria-label="Link to this section">#</a></h2>
+<p>The right sidebar shows the selected row as a form, one field per line with its type. Press <kbd class="keys" aria-label="Space"><kbd class="key">Space</kbd></kbd> in the grid to show or hide it.</p>
+<ul>
+  <li>Type in <strong>Search for field…</strong> to find a field in a wide table.</li>
+  <li>Edit a field and press <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd>; the change is staged like an edit in the grid.</li>
+  <li>The <strong>⋯</strong> beside a field sets it to NULL, DEFAULT, EMPTY or <code>now()</code>, formats JSON with <strong>PRETTY</strong> or <strong>MINIFY</strong>, or loads a file into it.</li>
+</ul>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/row-detail-multi-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/row-detail-multi-light.webp" alt="The right sidebar with three rows selected, showing Multiple values in fields that differ" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>With several rows selected, an edit changes all of them. Fields that differ read Multiple values.</figcaption></figure>
+
+<h2 id="quick-look">Quick Look<a class="anchor" href="#quick-look" aria-label="Link to this section">#</a></h2>
+<p>Quick Look opens a cell in a larger editor, right beside it. Select a cell and press <kbd class="keys" aria-label="Ctrl+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd>, middle-click it, or right-click and choose <strong>Quick Look Editor</strong>.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/quicklook-json-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/quicklook-json-light.webp" alt="Quick Look showing a JSON value from the products table, indented, with Raw and Tree views" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Quick Look on a JSON value. Choose Raw or Tree, and PRETTY or MINIFY.</figcaption></figure>
+<ul>
+  <li>Long text, JSON and XML get room to read and edit. JSON can be shown as <strong>Raw</strong> text or as a <strong>Tree</strong>.</li>
+  <li>Binary (<code>bytea</code>) values preview as images or PDFs where they are one, with their hex below. <strong>Save As…</strong> saves the value to a file, and <strong>Add a File…</strong> replaces it with one.</li>
+  <li><strong>Save</strong> stages the change; <strong>Cancel</strong> or <kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd> closes without changing anything.</li>
+  <li><strong>Open in Window</strong> (<kbd class="keys" aria-label="Ctrl+Shift+O"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">O</kbd></kbd>) moves Quick Look into a window you can resize and keep open while you work.</li>
+</ul>
+
+<h2 id="copy">Copy rows and cells<a class="anchor" href="#copy" aria-label="Link to this section">#</a></h2>
+<ul>
+  <li><kbd class="keys" aria-label="Ctrl+C"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">C</kbd></kbd> copies the rows your selection touches, as tab-separated text that pastes neatly into a spreadsheet or back into Rowan.</li>
+  <li><kbd class="keys" aria-label="Ctrl+Shift+C"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">C</kbd></kbd> copies only the selected cells.</li>
+  <li>Right-click and choose <strong>Copy Rows As</strong> or <strong>Copy Selected Cells As</strong> for another format: <strong>Plain Text</strong>, <strong>JSON</strong>, <strong>HTML</strong>, <strong>Markdown Table</strong>, <strong>CSV</strong>, <strong>CSV include fields name</strong> or <strong>SQL Insert Statement</strong>.</li>
+  <li>Right-click a header for <strong>Copy Column Name</strong>, or <strong>Copy All Column Values</strong> to copy the whole column, as filtered and sorted, not just the rows loaded.</li>
+</ul>
+<p>To export rows to a file instead, see <a href="tools.html#export">Export</a>.</p>
+
+<h2 id="special-values">Special values<a class="anchor" href="#special-values" aria-label="Link to this section">#</a></h2>
+<p>Rowan draws some values in a way that's quick to read:</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/products-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/products-light.webp" alt="The products table showing booleans as checkboxes, JSON in a column and NULL pills" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The products table: prices right-aligned, booleans as checkboxes, JSON on one line, and NULL as a pill.</figcaption></figure>
+<dl class="options">
+  <dt>NULL</dt><dd>A small gray pill reading <code>NULL</code>, so it can't be mistaken for the text "NULL" or an empty string.</dd>
+  <dt>Booleans</dt><dd>Checkboxes. Click one, or press <kbd class="keys" aria-label="Space"><kbd class="key">Space</kbd></kbd>, to toggle it. Settings can show them as <code>true</code> and <code>false</code> instead.</dd>
+  <dt>Numbers</dt><dd>Right-aligned with tabular figures, so digits line up. Thousands separators are a setting; copying and exporting always give the plain number.</dd>
+  <dt>Dates and times</dt><dd>One consistent format. <strong>Full timestamps</strong> adds fractions of a second and the time zone offset; <strong>Time zone</strong> shows them as the server sends them, or in your local time.</dd>
+  <dt>JSON</dt><dd>On one line in the grid, indented in the right sidebar and Quick Look.</dd>
+  <dt>Long text</dt><dd>Shown in full, or cut after a number of characters if you prefer. The right sidebar, tooltips and copying always give the whole value.</dd>
+  <dt>PostGIS</dt><dd>Geometry and geography values read as text, such as <code>POINT(1 2)</code>, and you can edit them the same way.</dd>
+</dl>
+<p>All of these are in <a href="settings.html#table">Settings &gt; Table</a>.</p>
+
+<nav class="pager" aria-label="Chapters"><a class="prev" href="workspace.html" rel="prev"><span class="dir">Previous</span><span class="t">The workspace</span></a><a class="next" href="edit-data.html" rel="next"><span class="dir">Next</span><span class="t">Edit data</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#the-grid">The grid and paging</a></li><li class="h2"><a href="#sorting">Sort rows</a></li><li class="h3"><a href="#multi-column-sort">Sort by several columns</a></li><li class="h2"><a href="#filters">Filter rows</a></li><li class="h3"><a href="#several-filters">Several filters at once</a></li><li class="h3"><a href="#quick-filters">Quick filters</a></li><li class="h3"><a href="#column-filter">Show and hide columns</a></li><li class="h2"><a href="#pinned-columns">Pinned columns</a></li><li class="h2"><a href="#foreign-keys">Follow foreign keys</a></li><li class="h2"><a href="#row-detail">Row detail</a></li><li class="h2"><a href="#quick-look">Quick Look</a></li><li class="h2"><a href="#copy">Copy rows and cells</a></li><li class="h2"><a href="#special-values">Special values</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<h1>Keyboard shortcuts</h1>
+<p class="lead">Every command in Rowan has a shortcut. These are the defaults; you can change any of them in Settings &gt; Keymap.</p>
+
+<h2 id="change-shortcuts">Change a shortcut</h2>
+<ol class="steps">
+  <li>Open <strong>Settings</strong> ([[Ctrl+,]]) and choose <strong>Keymap</strong>.</li>
+  <li>Find the command by name or by its keys with <strong>Search shortcuts</strong>.</li>
+  <li>Click its shortcut. When it reads <strong>Type shortcut…</strong>, press the new keys.</li>
+</ol>
+{{fig settings-6|The Keymap page in Settings listing commands by area with their shortcuts|Settings &gt; Keymap. Click a shortcut to record a new one.}}
+<ul>
+  <li>A shortcut needs [[Ctrl]] or [[Alt]], unless it's a function key such as [[F5]].</li>
+  <li>[[Delete]] or [[Backspace]] clears a shortcut; [[Esc]] leaves it as it was. <strong>Reset</strong> beside a changed shortcut puts back its default, and <strong>Restore Defaults</strong> puts back all of them.</li>
+  <li>If the keys already belong to another command, Rowan asks whether to move them. The other command is left without a shortcut until you give it one.</li>
+  <li>Changes apply at once, in every window, menu and tooltip.</li>
+</ul>
+{{note: Some shortcuts do different things in different places. [[Ctrl+I]] adds a row in the grid and beautifies SQL in the editor, and [[Ctrl+F]] opens filters in the grid and Find in the editor.}}
+{{tip: On keyboard layouts where [[Ctrl+Alt]] types characters, such as German or Polish, typing in a text field always wins: [[Ctrl+Alt]] with a key that types a character types it.}}
+
+<h2 id="app">App</h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td>[[Ctrl+,]]</td><td>Settings</td></tr>
+<tr><td>[[Ctrl+N]]</td><td>New window (the connection list)</td></tr>
+<tr><td>[[Ctrl+O]]</td><td>Open a .sql file</td></tr>
+<tr><td>[[Ctrl+Shift+O]]</td><td>New SQL Viewer</td></tr>
+<tr><td>[[Ctrl+Shift+/]]</td><td>Report Bug &amp; Feedback</td></tr>
+<tr><td>[[Ctrl+Q]]</td><td>Quit Rowan</td></tr>
+</tbody></table></div>
+
+<h2 id="workspace">Workspace</h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td>[[Ctrl+P]]</td><td>Open Anything</td></tr>
+<tr><td>[[Ctrl+K]]</td><td>Open a database</td></tr>
+<tr><td>[[Ctrl+Shift+K]]</td><td>Open a connection</td></tr>
+<tr><td>[[Ctrl+E]]</td><td>New SQL editor tab</td></tr>
+<tr><td>[[Ctrl+T]]</td><td>New tab</td></tr>
+<tr><td>[[Ctrl+W]]</td><td>Close tab</td></tr>
+<tr><td>[[Ctrl+Shift+T]]</td><td>Reopen closed tab</td></tr>
+<tr><td>[[F2]]</td><td>Rename tab</td></tr>
+<tr><td>[[Ctrl+S]]</td><td>Commit; with nothing pending, save the SQL editor's query</td></tr>
+<tr><td>[[Ctrl+Shift+P]]</td><td>Preview pending SQL</td></tr>
+<tr><td>[[Ctrl+Shift+Delete]]</td><td>Discard pending changes</td></tr>
+<tr><td>[[Ctrl+Z]]</td><td>Undo</td></tr>
+<tr><td>[[Ctrl+Shift+Z]] or [[Ctrl+Y]]</td><td>Redo</td></tr>
+<tr><td>[[Ctrl+R]]</td><td>Reload workspace (data and schema)</td></tr>
+<tr><td>[[Ctrl+Alt+R]]</td><td>Reload current tab</td></tr>
+<tr><td>[[Ctrl+Shift+R]]</td><td>Reconnect</td></tr>
+<tr><td>[[Ctrl+Alt+.]]</td><td>Disconnect</td></tr>
+<tr><td>[[Ctrl+.]]</td><td>Process list, with your running query selected</td></tr>
+<tr><td>[[Ctrl+Shift+E]]</td><td>Export tables</td></tr>
+</tbody></table></div>
+
+<h2 id="navigate">Navigate</h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td>[[Ctrl+]]] or [[Ctrl+Tab]]</td><td>Next tab</td></tr>
+<tr><td>[[Ctrl+[]] or [[Ctrl+Shift+Tab]]</td><td>Previous tab</td></tr>
+<tr><td>[[Ctrl+1]] … [[Ctrl+9]]</td><td>Tab by position</td></tr>
+<tr><td>[[Ctrl+Alt+]]] / [[Ctrl+Alt+[]] in the editor</td><td>Next / previous pane</td></tr>
+<tr><td>[[Ctrl+Shift+D]]</td><td>Split pane right</td></tr>
+<tr><td>[[Ctrl+Shift+]]] / [[Ctrl+Shift+[]]</td><td>Next / previous workspace</td></tr>
+<tr><td>[[Ctrl+Shift+\]]</td><td>Show all workspaces</td></tr>
+<tr><td>[[Alt+Left]] / [[Alt+Right]]</td><td>Back / forward</td></tr>
+<tr><td>[[Ctrl+Alt+[]] / [[Ctrl+Alt+]]] in a table tab</td><td>Show data / structure</td></tr>
+</tbody></table></div>
+
+<h2 id="panels">Panels</h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td>[[Ctrl+0]]</td><td>Toggle left sidebar</td></tr>
+<tr><td>[[Space]] (grid focused)</td><td>Toggle right sidebar</td></tr>
+<tr><td>[[Ctrl+Alt+C]]</td><td>Toggle console log</td></tr>
+<tr><td>[[Ctrl+`]]</td><td>Toggle results pane</td></tr>
+<tr><td>[[Ctrl+Shift+F]]</td><td>Search the left sidebar</td></tr>
+<tr><td>[[Ctrl+Shift+H]]</td><td>Search query history</td></tr>
+<tr><td>[[F11]]</td><td>Full screen</td></tr>
+</tbody></table></div>
+
+<h2 id="sidebar">Sidebar</h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td>[[Space]]</td><td>Open selected item</td></tr>
+<tr><td>[[Delete]]</td><td>Delete selected tables (staged)</td></tr>
+<tr><td>[[Alt+Delete]]</td><td>Truncate selected tables (staged)</td></tr>
+</tbody></table></div>
+
+<h2 id="grid">Grid</h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td>[[Ctrl+I]]</td><td>Add row</td></tr>
+<tr><td>[[Ctrl+D]]</td><td>Duplicate rows</td></tr>
+<tr><td>[[Ctrl+C]]</td><td>Copy rows</td></tr>
+<tr><td>[[Ctrl+Shift+C]]</td><td>Copy selected cells</td></tr>
+<tr><td>[[Ctrl+V]]</td><td>Paste rows</td></tr>
+<tr><td>[[Ctrl+Shift+V]]</td><td>Paste into selected cells</td></tr>
+<tr><td>[[Delete]]</td><td>Delete rows</td></tr>
+<tr><td>[[Enter]]</td><td>Edit cell</td></tr>
+<tr><td>[[Tab]]</td><td>Next cell; while editing, save and edit the next cell</td></tr>
+<tr><td>[[Ctrl+Enter]] or middle-click</td><td>Quick Look</td></tr>
+<tr><td>[[Ctrl+Shift+O]] in Quick Look</td><td>Open in window</td></tr>
+<tr><td>[[Alt+Enter]] or [[Alt]]-click</td><td>Set Value menu</td></tr>
+<tr><td>[[Ctrl+Up]] / [[Ctrl+Down]]</td><td>First / last row</td></tr>
+<tr><td>[[Ctrl+Left]] / [[Ctrl+Right]]</td><td>Previous / next page</td></tr>
+<tr><td>[[Ctrl+F]]</td><td>Filters</td></tr>
+<tr><td>[[Ctrl+Alt+F]]</td><td>Column filter</td></tr>
+<tr><td>[[Ctrl+Alt+S]]</td><td>Sort by several columns</td></tr>
+<tr><td>[[Ctrl+G]]</td><td>Limit and Offset</td></tr>
+<tr><td>[[Esc]]</td><td>Deselect, or close Quick Look</td></tr>
+</tbody></table></div>
+
+<h2 id="filter-bar">Filter bar</h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td>[[Enter]]</td><td>Apply this filter</td></tr>
+<tr><td>[[Ctrl+Enter]]</td><td>Apply all checked filters</td></tr>
+<tr><td>[[Ctrl+I]] / [[Ctrl+Shift+I]]</td><td>Add / remove a filter</td></tr>
+<tr><td>[[Ctrl+B]]</td><td>Check or uncheck a filter</td></tr>
+<tr><td>[[Esc]]</td><td>Clear the value; again to hide the bar</td></tr>
+</tbody></table></div>
+
+<h2 id="editor">SQL editor</h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td>[[Ctrl+Enter]]</td><td>Run current statement or selection</td></tr>
+<tr><td>[[Ctrl+Shift+Enter]]</td><td>Run all</td></tr>
+<tr><td>[[Ctrl+I]] / [[Ctrl+Shift+I]]</td><td>Beautify / uglify</td></tr>
+<tr><td>[[Ctrl+/]]</td><td>Line comment</td></tr>
+<tr><td>[[Ctrl+Alt+/]]</td><td>Block comment</td></tr>
+<tr><td>[[Ctrl+=]] / [[Ctrl+-]]</td><td>Larger / smaller text</td></tr>
+<tr><td>[[Ctrl+F]]</td><td>Find</td></tr>
+<tr><td>[[Ctrl+H]]</td><td>Find and replace</td></tr>
+<tr><td>[[F3]] or [[Ctrl+G]]</td><td>Find next</td></tr>
+<tr><td>[[Shift+F3]] or [[Ctrl+Shift+G]]</td><td>Find previous</td></tr>
+<tr><td>[[Ctrl+Shift+S]]</td><td>Save to a .sql file</td></tr>
+<tr><td>[[Ctrl+Space]]</td><td>Show suggestions</td></tr>
+<tr><td>[[Esc]]</td><td>Hide suggestions; back to one caret</td></tr>
+<tr><td>[[Ctrl]]-click</td><td>Add a caret</td></tr>
+<tr><td>[[Alt]]-drag</td><td>Rectangular selection</td></tr>
+<tr><td>[[Ctrl+Alt+Up]] / [[Ctrl+Alt+Down]]</td><td>Caret above / below</td></tr>
+<tr><td>[[Ctrl+D]]</td><td>Select next occurrence</td></tr>
+<tr><td>[[Ctrl+Shift+L]]</td><td>Select all occurrences</td></tr>
+<tr><td>[[Ctrl+F]] on a result</td><td>Search and replace in the result</td></tr>
+</tbody></table></div>

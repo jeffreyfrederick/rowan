@@ -1,0 +1,76 @@
+<h1>Structure</h1>
+<p class="lead">See and change how a table is built: its columns, keys, indexes and triggers. Structure changes are staged like data edits and committed the same way, so you can review the DDL before it runs.</p>
+
+<h2 id="the-structure-view">The Structure view</h2>
+<p>To see a table's structure, click <strong>Structure</strong> in the bottom bar, or press [[Ctrl+Alt+]]]. [[Ctrl+Alt+[]] goes back to its data. You can also right-click a table in the sidebar and choose <strong>Open Structure</strong>.</p>
+{{fig structure|The Structure view of orders, listing columns with their types, nullability, defaults and foreign keys, and the table's constraints below|The Structure view: the table's name, primary key and comment at the top, its columns, and its constraints.}}
+<p>At the top are the table's <strong>Name</strong>, its <strong>Primary</strong> key and its comment, with a search field for tables with many columns. Below are the columns, with <code>column_name</code>, <code>data_type</code>, <code>is_nullable</code>, <code>column_default</code>, <code>foreign_key</code> and <code>comment</code>, then the table's constraints.</p>
+<p>The bottom bar's <strong>Index</strong>, <strong>Triggers</strong> and <strong>DDL</strong> show the rest of the table's definition.</p>
+
+<h2 id="columns-and-keys">Columns, keys and defaults</h2>
+<p>Every cell in the columns list can be edited in place. Double-click it, or select it and press [[Enter]].</p>
+<dl class="options">
+  <dt>Name</dt><dd>Type a new name to rename the column.</dd>
+  <dt>Type</dt><dd>Pick from common types, your domains and enums, or type any PostgreSQL type, such as <code>numeric(12,2)</code>.</dd>
+  <dt>Nullable</dt><dd>Click the checkbox, or press [[Space]], to allow or forbid NULL.</dd>
+  <dt>Default</dt><dd>Pick a common default, such as <code>now()</code> or an identity, or type an expression.</dd>
+  <dt>Foreign key</dt><dd>Opens the foreign key sheet: the <strong>Columns</strong>, the <strong>Referenced Table</strong> and <strong>Referenced Columns</strong>, what happens <strong>On Update</strong> and <strong>On Delete</strong>, and its <strong>Name</strong>. <strong>Delete</strong> removes the key.</dd>
+  <dt>Comment</dt><dd>A note stored with the column.</dd>
+</dl>
+<p>Cells with a menu show an arrow; click it, or press [[Alt+Enter]], to open the menu with its list already showing.</p>
+<ul>
+  <li>To add a column, press [[Ctrl+I]], click <strong>+</strong> in the bottom bar, or double-click below the last column.</li>
+  <li>To drop a column, select it and press [[Delete]]. It's marked until you commit; press [[Delete]] again, or choose <strong>Restore Column</strong>, to keep it.</li>
+  <li>To change the primary key, open the <strong>Primary</strong> menu at the top and check the columns it should cover. A primary key column is always NOT NULL.</li>
+</ul>
+{{fig structure-cols|Two columns selected in the Structure view, with the right sidebar showing a form where values differ|With several columns selected, the right sidebar edits them together.}}
+<p>Select several columns and press [[Space]] to edit their type, nullability, default and comment together in the right sidebar. With one column selected, the sidebar lists what uses it, such as indexes and keys.</p>
+
+<h2 id="indexes-triggers-ddl">Indexes, triggers and DDL</h2>
+<h3 id="indexes">Index</h3>
+<p>Click <strong>Index</strong> in the bottom bar to see the table's indexes, with their columns or expressions, method, whether they're unique, and any condition.</p>
+{{fig structure-index|The Index view listing orders_pkey, orders_created_idx, orders_customer_idx and orders_status_idx with their columns and methods|The Index view. Indexes that belong to constraints are fixed; the rest can be edited.}}
+<ul>
+  <li>Choose <strong>New Index</strong>, or double-click below the list, to add one. Set its name, columns, method (such as <code>btree</code> or <code>gin</code>), whether it's unique, and an optional condition for a partial index.</li>
+  <li>Check <strong>concurrently</strong> to build it without locking the table. Rowan runs that statement after the transaction, since PostgreSQL requires it, and the preview says so.</li>
+  <li>Changing an index drops it and creates it again.</li>
+</ul>
+<h3 id="triggers">Triggers</h3>
+<p>Click <strong>Triggers</strong> to see the table's triggers: name, timing, events, level, the function it calls, its condition, and whether it's enabled.</p>
+{{fig structure-trig|The Triggers view showing the orders_shipped trigger, BEFORE UPDATE for each row, calling touch_shipped|The Triggers view. Turning a trigger off or on alone is sent as DISABLE or ENABLE TRIGGER.}}
+<p>Choose <strong>New Trigger</strong> to add one. The function menu lists trigger functions first. In PostgreSQL a trigger always calls a function; to change what it does, open the function from the sidebar and edit its source.</p>
+<h3 id="ddl">DDL</h3>
+<p>Click <strong>DDL</strong> to see the server's own definition of the table, with its indexes and comments. Press [[Ctrl+Shift+C]], or click <strong>Copy</strong>, to copy it.</p>
+{{fig structure-ddl|The DDL view showing CREATE TABLE public.orders with its columns, constraints, indexes and comments|The DDL view shows the table as CREATE statements.}}
+
+<h2 id="commit-structure">Commit structure changes</h2>
+<p>Structure changes are staged with your data edits. The <strong>Preview</strong> shows the DDL Rowan will run, structure first, then rows, all in one transaction. Commit with [[Ctrl+S]], discard with [[Ctrl+Shift+Delete]], and undo with [[Ctrl+Z]]. See <a href="edit-data.html#code-preview">The code preview</a>.</p>
+
+<h2 id="tables">Create, rename, clone, truncate and delete tables</h2>
+<h3 id="create-a-table">Create a table</h3>
+<ol class="steps">
+  <li>Click <strong>+</strong> at the bottom of the left sidebar and choose <strong>New Table…</strong>.</li>
+  <li>Enter its name and choose <strong>Create</strong>. A Structure tab opens with an <code>id</code> identity column as its primary key.</li>
+  <li>Add the columns you need.</li>
+  <li>Press [[Ctrl+S]]. Until you commit, the table doesn't exist on the server; discarding closes its tab.</li>
+</ol>
+<h3 id="table-actions">Other table actions</h3>
+<p>Right-click a table in the sidebar:</p>
+<dl class="options">
+  <dt>Rename</dt><dd>Change the <strong>Name</strong> at the top of its Structure view, then commit.</dd>
+  <dt>Clone…</dt><dd>Makes a copy named <code><em>table</em>_clone</code>, with <strong>Duplicate table content</strong> on to copy its rows too.</dd>
+  <dt>Truncate…</dt><dd>Removes every row, optionally with <strong>Cascade</strong> and <strong>Restart identity</strong>.</dd>
+  <dt>Delete…</dt><dd>Drops the table, optionally with <strong>Cascade</strong>.</dd>
+  <dt>Copy Script As</dt><dd>Copies SQL for the table: <strong>Creation</strong>, <strong>Select Top 100</strong>, <strong>Insert</strong>, <strong>Truncate</strong> or <strong>Drop</strong>.</dd>
+</dl>
+<p>Each is staged until you commit. Pressing [[Delete]] on a selected table in the sidebar stages a drop straight away, and [[Alt+Delete]] stages a truncate. They still wait for [[Ctrl+S]].</p>
+
+<h2 id="views-functions-schemas">Views, materialized views, functions and schemas</h2>
+<dl class="options">
+  <dt>Views</dt><dd><strong>New View…</strong> opens a template in an SQL editor. To change a view, right-click it and choose <strong>Edit View…</strong>: its <code>CREATE OR REPLACE VIEW</code> opens in an editor, ready to change and run.</dd>
+  <dt>Materialized views</dt><dd><strong>New Materialized View…</strong> works the same way. <strong>Refresh</strong> in its menu runs <code>REFRESH MATERIALIZED VIEW</code>.</dd>
+  <dt>Functions and procedures</dt><dd>Open one to see its full source in an editor. <strong>New Function…</strong> starts from a template. Delete drops it by its argument types, so overloaded functions stay apart.</dd>
+  <dt>Sequences and types</dt><dd>Open one to see its <code>CREATE SEQUENCE</code>, <code>CREATE TYPE</code> or <code>CREATE DOMAIN</code> statement.</dd>
+  <dt>Schemas</dt><dd>The schema menu at the bottom of the sidebar has <strong>New Schema…</strong>, <strong>Rename</strong> and <strong>Delete</strong>.</dd>
+</dl>
+<p>Click <strong>Tables</strong>, <strong>Views</strong> or <strong>Functions</strong> in the sidebar for an overview of everything of that kind in the schema, with row estimates, sizes including indexes, and comments. Double-click one to open it.</p>

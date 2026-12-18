@@ -1,0 +1,36 @@
+#pragma code_page(65001)  // this file is UTF-8, for the copyright sign
+// The icon Explorer, the taskbar and Alt+Tab show for rowan.exe.
+IDI_ICON1 ICON "resources/icons/rowan.ico"
+
+// The details Explorer shows in the .exe's Properties. Version.h comes from the build tree.
+#include <winver.h>
+#include "Version.h"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION ROWAN_VERSION_MAJOR, ROWAN_VERSION_MINOR, ROWAN_VERSION_PATCH, 0
+ PRODUCTVERSION ROWAN_VERSION_MAJOR, ROWAN_VERSION_MINOR, ROWAN_VERSION_PATCH, 0
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Jeffrey Scott Frederick"
+            VALUE "FileDescription", "Rowan for Postgres"
+            VALUE "FileVersion", ROWAN_VERSION
+            VALUE "InternalName", "rowan"
+            VALUE "LegalCopyright", "© 2026 Jeffrey Scott Frederick"
+            VALUE "OriginalFilename", "rowan.exe"
+            VALUE "ProductName", "Rowan"
+            VALUE "ProductVersion", ROWAN_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

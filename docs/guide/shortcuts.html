@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard shortcuts · Rowan User Guide</title>
+<meta name="description" content="The complete keymap, grouped by area.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter"><a href="get-started.html"><span class="num">1</span><span>Get started</span></a></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter"><a href="workspace.html"><span class="num">3</span><span>The workspace</span></a></li><li class="chapter"><a href="browse-data.html"><span class="num">4</span><span>Browse data</span></a></li><li class="chapter"><a href="edit-data.html"><span class="num">5</span><span>Edit data</span></a></li><li class="chapter"><a href="structure.html"><span class="num">6</span><span>Structure</span></a></li><li class="chapter"><a href="sql-editor.html"><span class="num">7</span><span>Write SQL</span></a></li><li class="chapter"><a href="safety.html"><span class="num">8</span><span>Stay safe</span></a></li><li class="chapter"><a href="tools.html"><span class="num">9</span><span>Tools</span></a></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter current"><a href="shortcuts.html" aria-current="page"><span class="num">11</span><span>Keyboard shortcuts</span></a><ol class="sections"><li><a href="#change-shortcuts">Change a shortcut</a></li><li><a href="#app">App</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#navigate">Navigate</a></li><li><a href="#panels">Panels</a></li><li><a href="#sidebar">Sidebar</a></li><li><a href="#grid">Grid</a></li><li><a href="#filter-bar">Filter bar</a></li><li><a href="#editor">SQL editor</a></li></ol></li><li class="chapter"><a href="troubleshooting.html"><span class="num">12</span><span>Troubleshooting and FAQ</span></a></li><li class="chapter"><a href="about.html"><span class="num">13</span><span>About Rowan</span></a></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 11</p>
+<h1>Keyboard shortcuts</h1>
+<p class="lead">Every command in Rowan has a shortcut. These are the defaults; you can change any of them in Settings &gt; Keymap.</p>
+
+<h2 id="change-shortcuts">Change a shortcut<a class="anchor" href="#change-shortcuts" aria-label="Link to this section">#</a></h2>
+<ol class="steps">
+  <li>Open <strong>Settings</strong> (<kbd class="keys" aria-label="Ctrl+,"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">,</kbd></kbd>) and choose <strong>Keymap</strong>.</li>
+  <li>Find the command by name or by its keys with <strong>Search shortcuts</strong>.</li>
+  <li>Click its shortcut. When it reads <strong>Type shortcut…</strong>, press the new keys.</li>
+</ol>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/settings-6-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/settings-6-light.webp" alt="The Keymap page in Settings listing commands by area with their shortcuts" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Settings &gt; Keymap. Click a shortcut to record a new one.</figcaption></figure>
+<ul>
+  <li>A shortcut needs <kbd class="keys" aria-label="Ctrl"><kbd class="key">Ctrl</kbd></kbd> or <kbd class="keys" aria-label="Alt"><kbd class="key">Alt</kbd></kbd>, unless it's a function key such as <kbd class="keys" aria-label="F5"><kbd class="key">F5</kbd></kbd>.</li>
+  <li><kbd class="keys" aria-label="Delete"><kbd class="key">Delete</kbd></kbd> or <kbd class="keys" aria-label="Backspace"><kbd class="key">Backspace</kbd></kbd> clears a shortcut; <kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd> leaves it as it was. <strong>Reset</strong> beside a changed shortcut puts back its default, and <strong>Restore Defaults</strong> puts back all of them.</li>
+  <li>If the keys already belong to another command, Rowan asks whether to move them. The other command is left without a shortcut until you give it one.</li>
+  <li>Changes apply at once, in every window, menu and tooltip.</li>
+</ul>
+<div class="callout note" role="note"><span class="label">Note</span><p>Some shortcuts do different things in different places. <kbd class="keys" aria-label="Ctrl+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd> adds a row in the grid and beautifies SQL in the editor, and <kbd class="keys" aria-label="Ctrl+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd> opens filters in the grid and Find in the editor.</p></div>
+<div class="callout tip" role="note"><span class="label">Tip</span><p>On keyboard layouts where <kbd class="keys" aria-label="Ctrl+Alt"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd></kbd> types characters, such as German or Polish, typing in a text field always wins: <kbd class="keys" aria-label="Ctrl+Alt"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd></kbd> with a key that types a character types it.</p></div>
+
+<h2 id="app">App<a class="anchor" href="#app" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd class="keys" aria-label="Ctrl+,"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">,</kbd></kbd></td><td>Settings</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+N"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">N</kbd></kbd></td><td>New window (the connection list)</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+O"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">O</kbd></kbd></td><td>Open a .sql file</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+O"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">O</kbd></kbd></td><td>New SQL Viewer</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+/"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">/</kbd></kbd></td><td>Report Bug &amp; Feedback</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Q"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Q</kbd></kbd></td><td>Quit Rowan</td></tr>
+</tbody></table></div>
+
+<h2 id="workspace">Workspace<a class="anchor" href="#workspace" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd class="keys" aria-label="Ctrl+P"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">P</kbd></kbd></td><td>Open Anything</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+K"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">K</kbd></kbd></td><td>Open a database</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+K"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">K</kbd></kbd></td><td>Open a connection</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+E"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">E</kbd></kbd></td><td>New SQL editor tab</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+T"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">T</kbd></kbd></td><td>New tab</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+W"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">W</kbd></kbd></td><td>Close tab</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+T"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">T</kbd></kbd></td><td>Reopen closed tab</td></tr>
+<tr><td><kbd class="keys" aria-label="F2"><kbd class="key">F2</kbd></kbd></td><td>Rename tab</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd></td><td>Commit; with nothing pending, save the SQL editor's query</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+P"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">P</kbd></kbd></td><td>Preview pending SQL</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+Delete"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Delete</kbd></kbd></td><td>Discard pending changes</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Z"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Z</kbd></kbd></td><td>Undo</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+Z"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Z</kbd></kbd> or <kbd class="keys" aria-label="Ctrl+Y"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Y</kbd></kbd></td><td>Redo</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+R"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">R</kbd></kbd></td><td>Reload workspace (data and schema)</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Alt+R"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">R</kbd></kbd></td><td>Reload current tab</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+R"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">R</kbd></kbd></td><td>Reconnect</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Alt+."><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">.</kbd></kbd></td><td>Disconnect</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+."><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">.</kbd></kbd></td><td>Process list, with your running query selected</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+E"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">E</kbd></kbd></td><td>Export tables</td></tr>
+</tbody></table></div>
+
+<h2 id="navigate">Navigate<a class="anchor" href="#navigate" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd class="keys" aria-label="Ctrl+]"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">]</kbd></kbd> or <kbd class="keys" aria-label="Ctrl+Tab"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Tab</kbd></kbd></td><td>Next tab</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+["><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">[</kbd></kbd> or <kbd class="keys" aria-label="Ctrl+Shift+Tab"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Tab</kbd></kbd></td><td>Previous tab</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+1"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">1</kbd></kbd> … <kbd class="keys" aria-label="Ctrl+9"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">9</kbd></kbd></td><td>Tab by position</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Alt+]"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">]</kbd></kbd> / <kbd class="keys" aria-label="Ctrl+Alt+["><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">[</kbd></kbd> in the editor</td><td>Next / previous pane</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+D"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">D</kbd></kbd></td><td>Split pane right</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+]"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">]</kbd></kbd> / <kbd class="keys" aria-label="Ctrl+Shift+["><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">[</kbd></kbd></td><td>Next / previous workspace</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+\"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">\</kbd></kbd></td><td>Show all workspaces</td></tr>
+<tr><td><kbd class="keys" aria-label="Alt+Left"><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Left</kbd></kbd> / <kbd class="keys" aria-label="Alt+Right"><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Right</kbd></kbd></td><td>Back / forward</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Alt+["><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">[</kbd></kbd> / <kbd class="keys" aria-label="Ctrl+Alt+]"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">]</kbd></kbd> in a table tab</td><td>Show data / structure</td></tr>
+</tbody></table></div>
+
+<h2 id="panels">Panels<a class="anchor" href="#panels" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd class="keys" aria-label="Ctrl+0"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">0</kbd></kbd></td><td>Toggle left sidebar</td></tr>
+<tr><td><kbd class="keys" aria-label="Space"><kbd class="key">Space</kbd></kbd> (grid focused)</td><td>Toggle right sidebar</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Alt+C"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">C</kbd></kbd></td><td>Toggle console log</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+`"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">`</kbd></kbd></td><td>Toggle results pane</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd></td><td>Search the left sidebar</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+H"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">H</kbd></kbd></td><td>Search query history</td></tr>
+<tr><td><kbd class="keys" aria-label="F11"><kbd class="key">F11</kbd></kbd></td><td>Full screen</td></tr>
+</tbody></table></div>
+
+<h2 id="sidebar">Sidebar<a class="anchor" href="#sidebar" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd class="keys" aria-label="Space"><kbd class="key">Space</kbd></kbd></td><td>Open selected item</td></tr>
+<tr><td><kbd class="keys" aria-label="Delete"><kbd class="key">Delete</kbd></kbd></td><td>Delete selected tables (staged)</td></tr>
+<tr><td><kbd class="keys" aria-label="Alt+Delete"><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Delete</kbd></kbd></td><td>Truncate selected tables (staged)</td></tr>
+</tbody></table></div>
+
+<h2 id="grid">Grid<a class="anchor" href="#grid" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd class="keys" aria-label="Ctrl+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd></td><td>Add row</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+D"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">D</kbd></kbd></td><td>Duplicate rows</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+C"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">C</kbd></kbd></td><td>Copy rows</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+C"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">C</kbd></kbd></td><td>Copy selected cells</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+V"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">V</kbd></kbd></td><td>Paste rows</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+V"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">V</kbd></kbd></td><td>Paste into selected cells</td></tr>
+<tr><td><kbd class="keys" aria-label="Delete"><kbd class="key">Delete</kbd></kbd></td><td>Delete rows</td></tr>
+<tr><td><kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd></td><td>Edit cell</td></tr>
+<tr><td><kbd class="keys" aria-label="Tab"><kbd class="key">Tab</kbd></kbd></td><td>Next cell; while editing, save and edit the next cell</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd> or middle-click</td><td>Quick Look</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+O"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">O</kbd></kbd> in Quick Look</td><td>Open in window</td></tr>
+<tr><td><kbd class="keys" aria-label="Alt+Enter"><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd> or <kbd class="keys" aria-label="Alt"><kbd class="key">Alt</kbd></kbd>-click</td><td>Set Value menu</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Up"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Up</kbd></kbd> / <kbd class="keys" aria-label="Ctrl+Down"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Down</kbd></kbd></td><td>First / last row</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Left"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Left</kbd></kbd> / <kbd class="keys" aria-label="Ctrl+Right"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Right</kbd></kbd></td><td>Previous / next page</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd></td><td>Filters</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Alt+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd></td><td>Column filter</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Alt+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd></td><td>Sort by several columns</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+G"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">G</kbd></kbd></td><td>Limit and Offset</td></tr>
+<tr><td><kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd></td><td>Deselect, or close Quick Look</td></tr>
+</tbody></table></div>
+
+<h2 id="filter-bar">Filter bar<a class="anchor" href="#filter-bar" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd></td><td>Apply this filter</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd></td><td>Apply all checked filters</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd> / <kbd class="keys" aria-label="Ctrl+Shift+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd></td><td>Add / remove a filter</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+B"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">B</kbd></kbd></td><td>Check or uncheck a filter</td></tr>
+<tr><td><kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd></td><td>Clear the value; again to hide the bar</td></tr>
+</tbody></table></div>
+
+<h2 id="editor">SQL editor<a class="anchor" href="#editor" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table class="keymap"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd class="keys" aria-label="Ctrl+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd></td><td>Run current statement or selection</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd></td><td>Run all</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd> / <kbd class="keys" aria-label="Ctrl+Shift+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd></td><td>Beautify / uglify</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+/"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">/</kbd></kbd></td><td>Line comment</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Alt+/"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">/</kbd></kbd></td><td>Block comment</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+="><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">=</kbd></kbd> / <kbd class="keys" aria-label="Ctrl+-"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">-</kbd></kbd></td><td>Larger / smaller text</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd></td><td>Find</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+H"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">H</kbd></kbd></td><td>Find and replace</td></tr>
+<tr><td><kbd class="keys" aria-label="F3"><kbd class="key">F3</kbd></kbd> or <kbd class="keys" aria-label="Ctrl+G"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">G</kbd></kbd></td><td>Find next</td></tr>
+<tr><td><kbd class="keys" aria-label="Shift+F3"><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F3</kbd></kbd> or <kbd class="keys" aria-label="Ctrl+Shift+G"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">G</kbd></kbd></td><td>Find previous</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd></td><td>Save to a .sql file</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Space"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Space</kbd></kbd></td><td>Show suggestions</td></tr>
+<tr><td><kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd></td><td>Hide suggestions; back to one caret</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl"><kbd class="key">Ctrl</kbd></kbd>-click</td><td>Add a caret</td></tr>
+<tr><td><kbd class="keys" aria-label="Alt"><kbd class="key">Alt</kbd></kbd>-drag</td><td>Rectangular selection</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Alt+Up"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Up</kbd></kbd> / <kbd class="keys" aria-label="Ctrl+Alt+Down"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Down</kbd></kbd></td><td>Caret above / below</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+D"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">D</kbd></kbd></td><td>Select next occurrence</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+Shift+L"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">L</kbd></kbd></td><td>Select all occurrences</td></tr>
+<tr><td><kbd class="keys" aria-label="Ctrl+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd> on a result</td><td>Search and replace in the result</td></tr>
+</tbody></table></div>
+
+<nav class="pager" aria-label="Chapters"><a class="prev" href="settings.html" rel="prev"><span class="dir">Previous</span><span class="t">Settings</span></a><a class="next" href="troubleshooting.html" rel="next"><span class="dir">Next</span><span class="t">Troubleshooting and FAQ</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#change-shortcuts">Change a shortcut</a></li><li class="h2"><a href="#app">App</a></li><li class="h2"><a href="#workspace">Workspace</a></li><li class="h2"><a href="#navigate">Navigate</a></li><li class="h2"><a href="#panels">Panels</a></li><li class="h2"><a href="#sidebar">Sidebar</a></li><li class="h2"><a href="#grid">Grid</a></li><li class="h2"><a href="#filter-bar">Filter bar</a></li><li class="h2"><a href="#editor">SQL editor</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "revision": 1,
+    "name": "Rowan Dark"
+  },
+  "text-styles": {
+    "BuiltIn": {
+      "text-color": "#bf9dff"
+    },
+    "SpecialString": {
+      "text-color": "#30d158"
+    },
+    "DecVal": {
+      "text-color": "#ff9f0a"
+    },
+    "VerbatimString": {
+      "text-color": "#30d158"
+    },
+    "Float": {
+      "text-color": "#ff9f0a"
+    },
+    "Attribute": {
+      "text-color": "#d9d9d9"
+    },
+    "Constant": {
+      "text-color": "#d9d9d9"
+    },
+    "RegionMarker": {
+      "text-color": "#7f7f7f"
+    },
+    "Preprocessor": {
+      "text-color": "#0a84ff"
+    },
+    "Comment": {
+      "text-color": "#7f7f7f"
+    },
+    "Function": {
+      "text-color": "#bf9dff"
+    },
+    "ControlFlow": {
+      "text-color": "#0a84ff"
+    },
+    "Extension": {
+      "text-color": "#bf9dff"
+    },
+    "String": {
+      "text-color": "#30d158"
+    },
+    "Documentation": {
+      "text-color": "#7f7f7f"
+    },
+    "Import": {
+      "text-color": "#0a84ff"
+    },
+    "Normal": {
+      "text-color": "#d9d9d9"
+    },
+    "Variable": {
+      "text-color": "#d9d9d9"
+    },
+    "BaseN": {
+      "text-color": "#ff9f0a"
+    },
+    "Error": {
+      "text-color": "#d9d9d9"
+    },
+    "Others": {
+      "text-color": "#d9d9d9"
+    },
+    "Warning": {
+      "text-color": "#d9d9d9"
+    },
+    "CommentVar": {
+      "text-color": "#7f7f7f"
+    },
+    "Alert": {
+      "text-color": "#d9d9d9"
+    },
+    "Annotation": {
+      "text-color": "#7f7f7f"
+    },
+    "SpecialChar": {
+      "text-color": "#30d158"
+    },
+    "Char": {
+      "text-color": "#30d158"
+    },
+    "Information": {
+      "text-color": "#7f7f7f"
+    },
+    "Operator": {
+      "text-color": "#d9d9d9"
+    },
+    "DataType": {
+      "text-color": "#5ac8fa"
+    },
+    "Keyword": {
+      "text-color": "#0a84ff",
+      "bold": true
+    }
+  },
+  "editor-colors": {
+    "BackgroundColor": "#1e1e1e",
+    "BracketMatching": "#264f78",
+    "CodeFolding": "#264f78",
+    "CurrentLine": "#2a2a2a",
+    "CurrentLineNumber": "#d9d9d9",
+    "IconBorder": "#1e1e1e",
+    "IndentationLine": "#2a2a2a",
+    "LineNumbers": "#7f7f7f",
+    "MarkBookmark": "#0a84ff",
+    "MarkBreakpointActive": "#0a84ff",
+    "MarkBreakpointDisabled": "#0a84ff",
+    "MarkBreakpointReached": "#0a84ff",
+    "MarkError": "#0a84ff",
+    "MarkExecution": "#0a84ff",
+    "MarkWarning": "#0a84ff",
+    "ModifiedLines": "#0a84ff",
+    "ReplaceHighlight": "#264f78",
+    "SavedLines": "#0a84ff",
+    "SearchHighlight": "#264f78",
+    "Separator": "#2a2a2a",
+    "SpellChecking": "#0a84ff",
+    "TabMarker": "#2a2a2a",
+    "TemplateBackground": "#2a2a2a",
+    "TemplateFocusedPlaceholder": "#2a2a2a",
+    "TemplatePlaceholder": "#2a2a2a",
+    "TemplateReadOnlyPlaceholder": "#2a2a2a",
+    "TextSelection": "#264f78",
+    "WordWrapMarker": "#2a2a2a"
+  }
+}

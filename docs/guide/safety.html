@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay safe · Rowan User Guide</title>
+<meta name="description" content="Safe Mode, read-only connections and the passcode lock.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter"><a href="get-started.html"><span class="num">1</span><span>Get started</span></a></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter"><a href="workspace.html"><span class="num">3</span><span>The workspace</span></a></li><li class="chapter"><a href="browse-data.html"><span class="num">4</span><span>Browse data</span></a></li><li class="chapter"><a href="edit-data.html"><span class="num">5</span><span>Edit data</span></a></li><li class="chapter"><a href="structure.html"><span class="num">6</span><span>Structure</span></a></li><li class="chapter"><a href="sql-editor.html"><span class="num">7</span><span>Write SQL</span></a></li><li class="chapter current"><a href="safety.html" aria-current="page"><span class="num">8</span><span>Stay safe</span></a><ol class="sections"><li><a href="#safe-mode">Safe Mode</a></li><li><a href="#read-only">Read-only connections</a></li><li><a href="#tags-and-colors">Tags and production colors</a></li><li><a href="#statement-timeout">Statement timeout</a></li><li><a href="#confirm-without-where">Confirm UPDATE or DELETE without WHERE</a></li><li><a href="#passcode">Passcode lock</a></li></ol></li><li class="chapter"><a href="tools.html"><span class="num">9</span><span>Tools</span></a></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter"><a href="shortcuts.html"><span class="num">11</span><span>Keyboard shortcuts</span></a></li><li class="chapter"><a href="troubleshooting.html"><span class="num">12</span><span>Troubleshooting and FAQ</span></a></li><li class="chapter"><a href="about.html"><span class="num">13</span><span>About Rowan</span></a></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 8</p>
+<h1>Stay safe</h1>
+<p class="lead">Rowan protects you from the mistakes every database user makes once: a write to the wrong server, an UPDATE without a WHERE, a query that never ends. Set each connection's protection to match what's at stake.</p>
+
+<h2 id="safe-mode">Safe Mode<a class="anchor" href="#safe-mode" aria-label="Link to this section">#</a></h2>
+<p>Safe Mode decides how carefully Rowan asks before it sends a statement to the server. Each connection has its own level:</p>
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>Level</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Silent Mode</strong></td><td>Sends queries without a warning. The default.</td></tr>
+    <tr><td><strong>Alert Mode 1</strong></td><td>Asks before any query is sent.</td></tr>
+    <tr><td><strong>Alert Mode 2</strong></td><td>Asks before a query is sent, except SELECT, EXPLAIN and SHOW.</td></tr>
+    <tr><td><strong>Safe Mode 1</strong></td><td>Asks for the database password before any query is sent.</td></tr>
+    <tr><td><strong>Safe Mode 2</strong></td><td>Asks for the database password, except for SELECT, EXPLAIN and SHOW.</td></tr>
+  </tbody>
+</table></div>
+<p>Alert modes list the statements about to be sent and ask you to choose <strong>Send</strong>. Safe modes also want the connection's database password, so a moment's autopilot can't slip a write through. A wrong password sends nothing.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/safe-send-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/safe-send-light.webp" alt="A Safe Mode prompt asking for the database password before sending an UPDATE to acme-store" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Safe Mode 1 lists the statement and asks for the database password before sending it.</figcaption></figure>
+<p>In Mode 2 of each, plain reads go straight through. Rowan looks at what a statement really does: a <code>WITH</code> query that only reads counts as a SELECT, but <code>EXPLAIN ANALYZE</code> of an UPDATE, <code>SELECT INTO</code>, or a <code>WITH</code> that deletes is asked about.</p>
+<h3 id="where-safe-mode-applies">Where Safe Mode applies<a class="anchor" href="#where-safe-mode-applies" aria-label="Link to this section">#</a></h3>
+<ul>
+  <li>Statements run from the SQL editor, every one in a script.</li>
+  <li>Commits: <kbd class="keys" aria-label="Ctrl+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd> asks before the commit is sent.</li>
+  <li>Raw SQL filters in the filter bar.</li>
+  <li>Creating, renaming and dropping databases.</li>
+  <li>Tools that change things: killing processes, user management, restore and import. A restore always asks, even in Mode 2.</li>
+  <li>Metrics Board queries that change data never run on a schedule under Safe Mode.</li>
+</ul>
+<h3 id="set-safe-mode">Set the level<a class="anchor" href="#set-safe-mode" aria-label="Link to this section">#</a></h3>
+<figure class="narrow" style="--w: 874px"><span class="frame"><picture><source data-dark srcset="images/safe-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/safe-menu-light.webp" alt="The Safe Mode menu open under the toolbar&#x27;s shield, listing Silent Mode, Alert Mode 1 and 2, and Safe Mode 1 and 2, with Alert Mode 2 checked" width="872" height="250" loading="lazy" decoding="async"></picture></span><figcaption>The toolbar's Safe Mode menu. The check marks the connection's level.</figcaption></figure>
+<ul>
+  <li>Click the <strong>Safe Mode</strong> button in the toolbar. Its icon shows the current level; the menu lists all five.</li>
+  <li>Or set <strong>Safe Mode</strong> in the connection form, where each level shows its hint.</li>
+</ul>
+<p>Every workspace open on the connection follows the change. Moving to a lower level from Safe Mode 1 or 2 asks for the password first. New connections start at the level set in <a href="settings.html#security">Settings &gt; Security &gt; Default Safe Mode for new connection</a>.</p>
+<h3 id="no-password">Connections with no stored password<a class="anchor" href="#no-password" aria-label="Link to this section">#</a></h3>
+<p>Some connections sign in without a password, for example with a client certificate or a trusted local login. Safe Mode can't ask for a password Rowan doesn't have, so instead it asks you to <strong>type the connection's name</strong> to continue. The prompt reads, for example, <em>acme-store is in Safe Mode 1 and signs in without a password. Type its name to send.</em></p>
+
+<h2 id="read-only">Read-only connections<a class="anchor" href="#read-only" aria-label="Link to this section">#</a></h2>
+<p>Turn on <strong>Read-only</strong> in the connection form to make a connection look-but-don't-touch. Rowan turns off every edit, and the server itself refuses writes for the session (<code>default_transaction_read_only</code> is on), so even SQL typed in the editor can't change anything.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/read-only-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/read-only-light.webp" alt="A workspace on a read-only connection" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>On a read-only connection, the grid can't be edited and writes from the editor are refused by the server.</figcaption></figure>
+<p>Read-only is separate from Safe Mode; you can use either or both. Imports and restores can't target a read-only connection.</p>
+
+<h2 id="tags-and-colors">Tags and production colors<a class="anchor" href="#tags-and-colors" aria-label="Link to this section">#</a></h2>
+<p>A connection's tag gives it a color you'll notice. A Production connection shows a red strip under the toolbar, with <strong>Production</strong> at its right end, and a red dot in the status pill. The welcome window shows the tag beside the connection.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/production-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/production-light.webp" alt="A workspace with a red strip under the toolbar and a Production label at its right end" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>A Production connection: red strip, red dot, and Safe Mode 2 from its tag.</figcaption></figure>
+<p>Picking a tag also sets its Safe Mode level: Staging brings Alert Mode 2 and Production brings Safe Mode 2. You can change both afterward. See <a href="connections.html#tags">Tags, colors and groups</a>.</p>
+
+<h2 id="statement-timeout">Statement timeout<a class="anchor" href="#statement-timeout" aria-label="Link to this section">#</a></h2>
+<p>A statement timeout makes the server stop any query that runs too long, so a runaway query can't hold locks or burn CPU forever. Rowan sets it on every connection it opens.</p>
+<p>Choose the limit in <a href="settings.html#security">Settings &gt; Security</a>: 15 seconds, 30 seconds (the default), 1 minute, 5 minutes, or <strong>Never</strong>. When a query is stopped, the error says so and tells you where to change it. Exports and backups aren't limited.</p>
+<div class="callout tip" role="note"><span class="label">Tip</span><p>If you sometimes need a longer query, run <code>SET statement_timeout = '10min';</code> in the editor first. It applies to that editor's session only.</p></div>
+
+<h2 id="confirm-without-where">Confirm UPDATE or DELETE without WHERE<a class="anchor" href="#confirm-without-where" aria-label="Link to this section">#</a></h2>
+<p>With <strong>Confirm writes without WHERE</strong> on in <a href="settings.html#security">Settings &gt; Security</a> (it's on by default), Rowan stops before running an UPDATE or DELETE that has no WHERE clause:</p>
+<blockquote class="callout important"><p><strong>Update every row?</strong> This will change every row in orders. Add a WHERE to change only some.</p></blockquote>
+<p>Choose <strong>Run Anyway</strong> if you really mean every row, or <strong>Cancel</strong> to go back and add the WHERE.</p>
+
+<h2 id="passcode">Passcode lock<a class="anchor" href="#passcode" aria-label="Link to this section">#</a></h2>
+<p>A passcode keeps Rowan locked when you step away. While it's locked, every window is covered and nothing behind it takes a key or a click; queries keep running.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/lock-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/lock-light.webp" alt="Rowan locked, with a passcode field in the middle of the window" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Rowan locked. Enter the passcode to unlock.</figcaption></figure>
+<ol class="steps">
+  <li>Open <a href="settings.html#security">Settings &gt; Security</a> and turn on <strong>Enable passcode</strong>.</li>
+  <li>Enter a passcode of at least 4 characters, then enter it again to confirm.</li>
+  <li>Choose <strong>Auto lock if away for</strong>: 1 minute, 5 minutes, 1 hour or 5 hours.</li>
+</ol>
+<p>With a passcode on, Rowan opens locked, and locks again after you've been away that long. To change the passcode, choose <strong>Change Passcode…</strong>; to turn it off, turn off the switch. Both ask for the current passcode. Only a salted hash of the passcode is kept, in Windows Credential Manager.</p>
+
+<nav class="pager" aria-label="Chapters"><a class="prev" href="sql-editor.html" rel="prev"><span class="dir">Previous</span><span class="t">Write SQL</span></a><a class="next" href="tools.html" rel="next"><span class="dir">Next</span><span class="t">Tools</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#safe-mode">Safe Mode</a></li><li class="h3"><a href="#where-safe-mode-applies">Where Safe Mode applies</a></li><li class="h3"><a href="#set-safe-mode">Set the level</a></li><li class="h3"><a href="#no-password">Connections with no stored password</a></li><li class="h2"><a href="#read-only">Read-only connections</a></li><li class="h2"><a href="#tags-and-colors">Tags and production colors</a></li><li class="h2"><a href="#statement-timeout">Statement timeout</a></li><li class="h2"><a href="#confirm-without-where">Confirm UPDATE or DELETE without WHERE</a></li><li class="h2"><a href="#passcode">Passcode lock</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

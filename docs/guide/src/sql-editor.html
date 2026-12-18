@@ -1,0 +1,229 @@
+<h1>Write SQL</h1>
+<p class="lead">The SQL editor knows your schema. It suggests tables and columns as you type, runs one statement or a whole script, streams results without freezing, and charts them if you like.</p>
+
+<h2 id="the-editor">The editor</h2>
+<p>To open an SQL editor, press [[Ctrl+E]] or click <strong>SQL</strong> in the toolbar. [[Ctrl+Enter]] anywhere outside an editor opens one too. Each editor is a tab; its text is saved as you type and comes back when you reopen Rowan.</p>
+{{fig query|An SQL editor with two named statements, and the first one's result below it in a tab named Latest paid orders|An SQL editor. The run bar is at the bottom; each statement's result gets a tab.}}
+<p>The editor highlights SQL, numbers its lines, and indents for you. Typing <code>(</code>, <code>'</code> or <code>"</code> adds the closing character, and typing it again steps past it. Settings for the font, tab size and more are in <a href="settings.html#editor">Settings &gt; Editor</a> and <a href="settings.html#fonts-and-colors">Fonts &amp; Colors</a>. [[Ctrl+=]] and [[Ctrl+-]] change the editor's text size.</p>
+<h3 id="comments-and-case">Comments, case and folding</h3>
+<ul>
+  <li>[[Ctrl+/]] comments or uncomments the current lines with <code>--</code>. [[Ctrl+Alt+/]] wraps the selection in <code>/* */</code>.</li>
+  <li>The editor's right-click menu has <strong>Transform</strong> &gt; <strong>Make Upper Case</strong>, <strong>Make Lower Case</strong> and <strong>Capitalize</strong>.</li>
+  <li>Click the chevron beside a line number to fold a statement that spans several lines. <strong>Fold All</strong> and <strong>Unfold All</strong> are in the right-click menu. A <code>.sql</code> file remembers its folds.</li>
+</ul>
+{{fig fold|An editor with one statement folded to a single line ending in an ellipsis|A folded statement. Click the ellipsis, or move the cursor into it, to unfold it.}}
+
+<h2 id="run">Run statements</h2>
+<dl class="options">
+  <dt>Run Current Query ([[Ctrl+Enter]])</dt><dd>Runs the statement the cursor is in, or the selection if you've selected some text.</dd>
+  <dt>Run All Queries ([[Ctrl+Shift+Enter]])</dt><dd>Runs every statement in the editor, one after another.</dd>
+</dl>
+<p>The run button does whichever you choose as its default: click its arrow and choose <strong>Default</strong>. The same menu has both runs, <strong>Add to Queries…</strong>, <strong>Save SQL As</strong> and <strong>Change Shortcut Keys…</strong>.</p>
+<p>While a query runs, the run button becomes <strong>Cancel</strong> ([[Ctrl+.]]), which opens the <a href="tools.html#process-list">process list</a> with your query already selected, so you can stop it. The window never freezes, however long the query takes.</p>
+<h3 id="errors">When a statement fails</h3>
+<p>Rowan marks the failing line in the editor and shows the server's message, with its detail and hint, in the result.</p>
+{{fig query-error|An editor with line 4 tinted red and an error saying column stauts does not exist, with a hint|The error points at the line. The hint suggests the column you probably meant.}}
+<p>When you run several statements, a failed one is reported and the rest still run. To stop at the first failure instead, turn on <strong>Return on error</strong> in the run bar's <strong>SQL Editor Settings</strong> (the gear), or in Settings.</p>
+
+<h2 id="results">Results, result tabs and pinned results</h2>
+<p>Each statement that returns rows gets a result tab, named <strong>Query 1</strong>, <strong>Query 2</strong> and so on. To give one a name, put a comment directly above the statement:</p>
+<pre class="sql">-- name: Latest paid orders
+SELECT id, status, total
+FROM orders
+WHERE paid
+ORDER BY id DESC;</pre>
+<p><code>-- label:</code> and <code>-- tab:</code> work too. Hover over a result tab to see what its statement did.</p>
+<ul>
+  <li><strong>Pin a result</strong> to keep it while you run other queries: right-click its tab and choose <strong>Pin This Result</strong>. Pinned results stay until you unpin or close them.</li>
+  <li>To put every result in one tab instead, choose <strong>Append in One Tab</strong> under <strong>Result View Mode</strong> in the run bar's gear. Each statement then appears in turn with its name, what it did, and its first rows. Scripts of over 100 statements always use this.</li>
+  <li>[[Ctrl+`]] hides and shows the results pane.</li>
+  <li>[[Ctrl+F]] on a result searches it; see <a href="#search-results">Search and replace in results</a>.</li>
+</ul>
+<h3 id="messages">The Message view</h3>
+<p>Each result has <strong>Data</strong>, <strong>Message</strong> and <strong>Chart</strong> views. <strong>Message</strong> shows what the statement did (such as <code>UPDATE 3</code>), how long it took, and anything the server said while it ran: <code>RAISE NOTICE</code> output, warnings and hints. <strong>Export…</strong> saves the messages as a text file.</p>
+{{fig messages|The Message view showing Query 2 OK, the execution time, a NOTICE, a WARNING and a HINT|The Message view shows notices and warnings in order, the way psql prints them.}}
+<p>A statement that raises notices also adds one entry to <a href="tools.html#background-jobs">Notifications</a>.</p>
+
+<h2 id="load-more">Row limits and Load More</h2>
+<p>Results stream in a page at a time, so even a ten-million-row SELECT starts showing at once and never fills memory.</p>
+<ul>
+  <li>The <strong>Limit</strong> chip in the run bar caps how many rows a query returns, per connection: from 100 up to 500,000, or <strong>No limit</strong>. When a result reaches the limit, it says <strong>Limited to 1,000 rows</strong> with <strong>Change Limit</strong>.</li>
+  <li>With a higher limit, or none, Rowan shows the first page and a <strong>Load More</strong> button for the next.</li>
+</ul>
+{{fig query-limit|A result ending with Limited to 1,000 rows and a Change Limit button|A result that reached the row limit.|narrow}}
+
+<h2 id="chart">The Chart view</h2>
+<p>Switch a result to <strong>Chart</strong> to draw it as a <strong>Line Chart</strong>, <strong>Bar Chart</strong> or <strong>Pie Chart</strong>. Choose the x-axis and one or more y-axis columns (for a pie, a label and a value) from the menus above it. Rowan starts with the first text column across and the numbers up.</p>
+{{fig chart-bar|A bar chart of revenue by month, January to December|A bar chart of monthly revenue. Hover over a bar to see its value.}}
+<p>To open a result as a chart straight away, put a chart comment above the statement:</p>
+<pre class="sql">-- linechart x: month, y: orders
+SELECT to_char(month, 'YYYY-MM') AS month, orders
+FROM monthly_revenue
+ORDER BY 1;</pre>
+<p>Use <code>barchart</code> or <code>linechart</code> with <code>x:</code> and one or more <code>y:</code>, or <code>piechart</code> with <code>label:</code> and <code>value:</code>.</p>
+{{fig chart-line|A line chart of orders per month over two years|A line chart, from a chart comment.}}
+{{fig chart-pie|A ring chart of revenue by product category with the total in the middle|A pie chart is drawn as a ring with the total in the middle. Past ten slices, the rest are grouped as Other.}}
+<ul>
+  <li>A chart draws the rows that are loaded, and says so. <strong>Chart All Rows</strong> loads the rest, up to 100,000 rows; beyond that, group or filter in the query.</li>
+  <li><strong>Export</strong> saves the chart as a PNG image.</li>
+  <li><strong>Add to Metrics Board</strong> puts the chart and its query on a <a href="tools.html#metrics-board">Metrics Board</a>.</li>
+</ul>
+
+<h2 id="autocomplete">Autocomplete</h2>
+<p>As you type, Rowan suggests what fits where the cursor is, from a copy of your schema it keeps in memory. Suggestions never wait on the server.</p>
+{{fig complete-cols|Suggestions after typing o. in SELECT o. FROM orders o, listing the columns of orders with their types|After <code>o.</code>, Rowan lists the columns of the table <code>o</code> stands for, with their types.}}
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>After</th><th>Rowan suggests</th></tr></thead>
+  <tbody>
+    <tr><td><code>FROM</code>, <code>JOIN</code>, <code>UPDATE</code>, <code>INTO</code></td><td>Tables and views, then schemas</td></tr>
+    <tr><td><code>schema.</code></td><td>The tables in that schema</td></tr>
+    <tr><td><code>alias.</code> or <code>table.</code></td><td>That table's columns</td></tr>
+    <tr><td><code>SELECT</code>, <code>WHERE</code>, <code>ON</code>, <code>GROUP BY</code>, <code>ORDER BY</code>, <code>SET</code></td><td>Columns of the tables in the statement, then functions, then keywords</td></tr>
+    <tr><td>The start of a statement</td><td>Keywords and snippets</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Suggestions open after two letters, right after a <code>.</code>, or when you press [[Ctrl+Space]]. Press [[Tab]] or [[Enter]] to accept one, and [[Esc]] to close the list.</li>
+  <li>Matches rank by prefix first, then word starts (<code>cid</code> finds <code>customer_id</code>), then letters in order. Columns of tables in your statement, and names you use often, rank higher.</li>
+  <li>Aliases, CTEs (<code>WITH x AS (…)</code>) and subqueries in <code>FROM</code> are understood, so their columns are suggested too.</li>
+  <li>Names are folded the way PostgreSQL folds them, and names that need quotes, such as <code>"Order Items"</code>, get them.</li>
+  <li>A <code>SET search_path</code> you run in a tab is taken into account; tables outside the path are inserted with their schema.</li>
+  <li>Functions are inserted as <code>name()</code> with the cursor inside, and a hint shows their arguments, with the current one in bold.</li>
+</ul>
+{{fig complete-join|After JOIN customers c, the first suggestion is ON o.customer_id = c.id|After a JOIN, Rowan offers the join condition from the foreign key.|narrow}}
+<p>After <code>JOIN customers c</code>, a space offers the whole condition, such as <code>ON o.customer_id = c.id</code>, worked out from the foreign keys. In a select list, typing <code>*</code> (or <code>o.*</code>) offers the columns it stands for, so you can expand it. Lists that open on their own like these take [[Tab]] only, so [[Enter]] still starts a new line.</p>
+{{fig complete-fn|A signature hint showing order_total(p_order bigint) returning numeric|The signature hint while typing a function's arguments.|narrow}}
+<p>Keyword case follows <a href="settings.html#editor">Settings &gt; Editor</a>: UPPER, lower, or As Typed, where the first letter you type decides.</p>
+<h3 id="snippets">Snippets</h3>
+<p>At the start of a statement, these triggers expand to whole statements, with the cursor where you'll type next:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Type</th><th>To get</th></tr></thead>
+  <tbody>
+    <tr><td><code>sel</code></td><td><code>SELECT * FROM</code></td></tr>
+    <tr><td><code>selc</code></td><td>A <code>SELECT count(*)</code></td></tr>
+    <tr><td><code>selw</code></td><td>A <code>SELECT</code> with a <code>WHERE</code></td></tr>
+    <tr><td><code>ins</code>, <code>upd</code>, <code>del</code></td><td>An <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code></td></tr>
+    <tr><td><code>cte</code></td><td>A <code>WITH … AS (…)</code> query</td></tr>
+    <tr><td><code>case</code></td><td>A <code>CASE WHEN … END</code> expression, anywhere in a statement</td></tr>
+  </tbody>
+</table></div>
+<p>Saved queries with <a href="#saved-queries">keywords</a> appear in suggestions too, with a star.</p>
+
+<h2 id="multiple-carets">Multiple carets</h2>
+<p>Edit several places at once:</p>
+<ul>
+  <li>[[Ctrl]]-click to add a caret; [[Ctrl]]-click it again to remove it.</li>
+  <li>[[Alt]]-drag to select a rectangle, with a caret on each line.</li>
+  <li>[[Ctrl+Alt+Up]] and [[Ctrl+Alt+Down]] add a caret above or below.</li>
+  <li>[[Ctrl+D]] selects the word at the cursor, then each next match. [[Ctrl+Shift+L]] selects every match.</li>
+  <li>[[Esc]] goes back to one caret.</li>
+</ul>
+{{fig carets|Every occurrence of status selected in an editor, with a caret at each|Every <code>status</code> selected with [[Ctrl+Shift+L]]. Typing now changes them all.}}
+<p>Typing, deleting, pasting and accepting a suggestion happen at every caret, and undo takes them back in one step.</p>
+
+<h2 id="find-and-replace">Find and replace</h2>
+<p>Press [[Ctrl+F]] to find, or [[Ctrl+H]] to find and replace. Every match is tinted and the count reads, for example, <em>2 of 3</em>.</p>
+{{fig find|The find and replace bar with a regular expression that matches across a line break|Find and replace, here with a regular expression.}}
+<ul>
+  <li>[[F3]] or [[Ctrl+G]] finds the next match, and [[Shift+F3]] the previous one. [[Enter]] and [[Shift+Enter]] do the same in the field.</li>
+  <li>Turn on <strong>Match Case</strong>, <strong>Whole Word</strong> or <strong>.*</strong> for regular expressions. With regular expressions, <code>$1</code> to <code>$9</code> put groups into the replacement, and <code>\n</code> matches a line break.</li>
+  <li><strong>Replace</strong> changes one match; <strong>Replace All</strong> changes them all in one undo step. [[Esc]] goes back to the editor.</li>
+</ul>
+
+<h2 id="beautify">Beautify and uglify</h2>
+<p>[[Ctrl+I]], or the wand in the run bar, formats the selection, or the statement at the cursor, with consistent indentation and keyword case. [[Ctrl+Shift+I]] does the opposite and puts it on one line, turning <code>--</code> comments into <code>/* */</code>.</p>
+<pre class="sql">-- Before
+select id, total from orders where paid and total > 10 order by total desc
+
+-- After Beautify
+SELECT id,
+       total
+FROM orders
+WHERE paid
+  AND total > 10
+ORDER BY total DESC</pre>
+<p>Choose the layout in <a href="settings.html#editor">Settings &gt; Editor &gt; Format SQL</a>: <strong>Standard</strong>, or <strong>Tabular Left</strong> and <strong>Tabular Right</strong>, which line clause keywords up in a margin. You can also set keyword case and whether commas lead or trail.</p>
+
+<h2 id="query-parameters">Query parameters</h2>
+<p>With query parameters on, placeholders in a query ask for their values when you run it.</p>
+<ol class="steps">
+  <li>Click the run bar's gear and choose <strong>Query Params Options</strong> &gt; <strong>Enable Query Params</strong>, or turn on <strong>Enable query params</strong> in Settings &gt; Editor.</li>
+  <li>Write the query with placeholders, such as <code>:status</code>.</li>
+  <li>Run it. The <strong>Variables</strong> sheet asks for each value; press [[Enter]] to move to the next, and [[Ctrl+Enter]] or <strong>Apply</strong> to run.</li>
+</ol>
+<pre class="sql">SELECT id, status, total
+FROM orders
+WHERE status = :status
+  AND total > :min_total
+ORDER BY total DESC;</pre>
+{{fig params|The Variables sheet asking for status and min_total before running the query|The Variables sheet. The values you gave last time are filled in.}}
+<ul>
+  <li>The formats are <code>:name</code>, <code>%name%</code>, <code>?</code>, <code>${name}</code>, <code>$name</code> and <code>&#123;&#123;name&#125;&#125;</code>. Choose one with <strong>Change Query Params Format</strong>.</li>
+  <li>Values are sent as bound parameters, never pasted in, so a value can never change your statement. Type them as you would in SQL: <code>'shipped'</code> loses its quotes, <code>NULL</code> is a null, and numbers go as typed.</li>
+  <li>Placeholders in comments, quoted names and dollar-quoted bodies are ignored, as are casts like <code>::int</code>. To look inside quoted strings too, turn on <strong>Look inside quoted strings</strong>.</li>
+  <li><strong>Cleanup</strong> forgets saved values this query doesn't use.</li>
+</ul>
+{{note: Because values are bound, a value can't be SQL, such as a table name or <code>now() - interval '1 day'</code>. Write the expression in the query and bind only the value.}}
+
+<h2 id="saved-queries">Saved queries, folders and keywords</h2>
+<p>Saved queries are <code>.sql</code> files that Rowan lists in the left sidebar's <strong>Queries</strong> view, in folders. Each connection has its own, and <strong>All Connections</strong> holds queries for every connection.</p>
+{{fig queries|The Queries view with Reports and Cleanup folders, a shared Team Queries folder, and a saved query open in a tab|Saved queries in folders. A query's keywords show beside it.}}
+<h3 id="save-a-query">Save a query</h3>
+<ol class="steps">
+  <li>Click the star in the run bar, or choose <strong>Add to Queries…</strong> from the run button's menu. To save just the selection or the statement at the cursor, choose <strong>Add to Queries…</strong> from the editor's right-click menu.</li>
+  <li>Enter a <strong>Name</strong>, and optionally a <strong>Folder</strong> and <strong>Keywords</strong>.</li>
+  <li>Turn on <strong>Available on all connections</strong> to share it across connections, then choose <strong>Save</strong>.</li>
+</ol>
+<p>The tab is then linked to the query. With <strong>Automatically save queries while editing</strong> on (the default), your edits are written to its file as you type; otherwise the tab shows a dot until you save it, and asks when you close it. Renaming the tab renames the query.</p>
+<h3 id="use-saved-queries">Use saved queries</h3>
+<ul>
+  <li>Double-click a query to open it. Right-click it for <strong>Run</strong>, <strong>Copy</strong>, <strong>Edit/Rename…</strong>, <strong>Open in Tab</strong>, <strong>Insert into SQL Editor</strong>, <strong>Show in Explorer</strong> and <strong>Delete</strong>.</li>
+  <li>Type a query's keyword in any editor and it's offered first, with a star. Press [[Tab]] to insert it.</li>
+  <li>Drag a query onto a folder to move it. Deleted queries go to the Recycle Bin.</li>
+  <li>To share a folder with your team, right-click empty space and choose <strong>New</strong> &gt; <strong>Add a Shared Folder to Queries</strong>, then pick a folder in Dropbox, OneDrive or a network share.</li>
+  <li>The settings button has <strong>Sort By</strong> (Name, Date Created, Date Modified) and <strong>Auto Save Queries</strong>.</li>
+</ul>
+{{fig query-edit|The Edit Query sheet with name, folder, keywords and the query's SQL|Edit/Rename changes a query's name, folder, keywords and SQL in one place.|narrow}}
+<p>Since they're plain files, you can edit saved queries in any editor; Rowan notices the change.</p>
+
+<h2 id="history">Query history</h2>
+<p>Every statement you run is saved in the left sidebar's <strong>History</strong> view, with when it ran and whether it failed. Commits are logged too, with the old values of changed rows.</p>
+{{fig history|The History view listing statements by day, with one failed SELECT marked|History, newest first. Search it with the field at the top.}}
+<ul>
+  <li>Double-click an entry to insert it into a new editor tab.</li>
+  <li>Right-click an entry for <strong>Run</strong>, <strong>Copy</strong>, <strong>Save As…</strong>, <strong>Insert into SQL Editor</strong>, <strong>Add to Queries…</strong>, <strong>Delete</strong> and <strong>Clear All History</strong>.</li>
+  <li>[[Delete]] removes the selected entry.</li>
+</ul>
+
+<h2 id="sql-files">.sql files and the SQL Viewer</h2>
+<ul>
+  <li>[[Ctrl+O]] opens a <code>.sql</code> file in a tab linked to it. [[Ctrl+Shift+S]] saves the tab to its file, asking where if it has none; <strong>Save SQL As…</strong> always asks. <strong>File &gt; Open Recent</strong> lists your last ten files.</li>
+  <li>A file opened from outside the Queries folder behaves like any document: it shows a dot while edited and asks before closing.</li>
+  <li>Rowan keeps each file's own line endings, Windows or Unix.</li>
+</ul>
+<p>The <strong>SQL Viewer</strong> opens a <code>.sql</code> file in a window of its own, without a connection: for reading and editing scripts, with highlighting, find and replace, and beautify. Nothing runs there. Open it from the welcome window with <strong>Open SQL File…</strong>, or choose <strong>File &gt; New SQL Viewer</strong> for an empty one.</p>
+{{fig viewer|The SQL Viewer window showing a monthly revenue script|The SQL Viewer, for scripts you want to read or edit without running.|narrow}}
+
+<h2 id="editable-results">Editable results</h2>
+<p>You can edit a query's result like a table when every column comes from one table, that table has a primary key, and the key is in the result. Rowan asks PostgreSQL where each column came from, so it knows rather than guesses.</p>
+{{fig result-edit|A result from customers with an edited name tinted, and the commit control in the toolbar|Editing a result. The change is staged with the rest of the workspace's changes.}}
+<ul>
+  <li>Double-click a cell, press [[F2]], or start typing. Columns the query works out, such as <code>total * 2</code>, stay read-only.</li>
+  <li>Right-click for <strong>Set Value</strong>, <strong>Duplicate</strong>, <strong>Delete</strong> and <strong>Restore Row</strong>, and every copy format.</li>
+  <li>Edits are staged with the workspace's other changes: <strong>Preview</strong>, [[Ctrl+S]] and [[Ctrl+Z]] cover them all.</li>
+</ul>
+<p>If a result can't be edited, double-clicking it says why in the status pill: more than one table, a view, no primary key, or which column to add to the SELECT.</p>
+<h3 id="search-results">Search and replace in results</h3>
+<p>Press [[Ctrl+F]] on a result, or click its search button, to find rows by one column or any column, with Contains, Not contains, Has prefix or Has suffix, and <strong>Match Case</strong>. Rows that don't match are hidden. In an editable result, <strong>Replace</strong> and <strong>Replace All</strong> stage the changes for you to commit.</p>
+{{fig result-search|The result search bar finding ship in the status column, with dispatched as the replacement|Search a result, then replace what it found.}}
+
+<h2 id="vim">Vim mode</h2>
+<p>If you prefer Vim's keys, choose <strong>Vim</strong> for <strong>Key binding</strong> in <a href="settings.html#editor">Settings &gt; Editor</a>. Every editor switches at once.</p>
+{{fig vim|An editor in Vim's Visual Line mode with two lines selected, and VISUAL LINE shown in the run bar|Vim mode shows the current mode in the run bar.}}
+<ul>
+  <li>Normal, Insert, Visual and Visual Line modes, with motions, counts, operators and text objects (<code>ciw</code>, <code>da(</code>, <code>yi"</code>), registers, <code>.</code> to repeat, <code>/</code> and <code>?</code> search, and <code>:s</code> substitutions.</li>
+  <li><code>:w</code> saves the tab's file. [[Ctrl+Enter]] runs in every mode, and [[Ctrl+C]] and [[Ctrl+V]] still copy and paste.</li>
+  <li>Outside Insert, [[Ctrl+D]], [[Ctrl+U]] and [[Ctrl+R]] are Vim's; Settings lets you give each back to Rowan.</li>
+  <li><strong>Vim: use the system clipboard</strong> makes yank and put use the Windows clipboard.</li>
+  <li><strong>Open rowan.vimrc</strong> in Settings opens a settings file for mappings (such as <code>imap jk &lt;Esc&gt;</code>) and options like <code>set relativenumber</code>, <code>ignorecase</code>, <code>smartcase</code> and <code>hlsearch</code>. Saved changes apply at once.</li>
+</ul>

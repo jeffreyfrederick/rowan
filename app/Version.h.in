@@ -1,0 +1,8 @@
+#pragma once
+
+#define ROWAN_VERSION "@PROJECT_VERSION@"
+// The same version as numbers, for the .exe's version resource.
+#define ROWAN_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define ROWAN_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define ROWAN_VERSION_PATCH @PROJECT_VERSION_PATCH@
+#define ROWAN_BUILD_DATE "@ROWAN_BUILD_DATE@"

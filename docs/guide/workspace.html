@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The workspace · Rowan User Guide</title>
+<meta name="description" content="Toolbar, tabs, sidebars, panes and windows.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter"><a href="get-started.html"><span class="num">1</span><span>Get started</span></a></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter current"><a href="workspace.html" aria-current="page"><span class="num">3</span><span>The workspace</span></a><ol class="sections"><li><a href="#toolbar">The toolbar and status pill</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#workspaces">Workspaces, the database stack and windows</a></li><li><a href="#left-sidebar">The left sidebar</a></li><li><a href="#right-sidebar">The right sidebar</a></li><li><a href="#bottom-bar">The bottom bar</a></li><li><a href="#console-log">The console log</a></li><li><a href="#open-anything">Open Anything</a></li><li><a href="#split-panes">Split panes</a></li><li><a href="#session-restore">Session restore</a></li></ol></li><li class="chapter"><a href="browse-data.html"><span class="num">4</span><span>Browse data</span></a></li><li class="chapter"><a href="edit-data.html"><span class="num">5</span><span>Edit data</span></a></li><li class="chapter"><a href="structure.html"><span class="num">6</span><span>Structure</span></a></li><li class="chapter"><a href="sql-editor.html"><span class="num">7</span><span>Write SQL</span></a></li><li class="chapter"><a href="safety.html"><span class="num">8</span><span>Stay safe</span></a></li><li class="chapter"><a href="tools.html"><span class="num">9</span><span>Tools</span></a></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter"><a href="shortcuts.html"><span class="num">11</span><span>Keyboard shortcuts</span></a></li><li class="chapter"><a href="troubleshooting.html"><span class="num">12</span><span>Troubleshooting and FAQ</span></a></li><li class="chapter"><a href="about.html"><span class="num">13</span><span>About Rowan</span></a></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 3</p>
+<h1>The workspace</h1>
+<p class="lead">A workspace is one connection and one database. It holds your tabs, two sidebars, the console log and any split panes, and you can keep several open in one window.</p>
+
+<h2 id="toolbar">The toolbar and status pill<a class="anchor" href="#toolbar" aria-label="Link to this section">#</a></h2>
+<p>The toolbar runs across the top of the window. Its buttons, from left to right:</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/workspace-toolbar-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/workspace-toolbar-light.webp" alt="The toolbar with buttons on the left, the status pill in the middle, and more buttons and the window controls on the right" width="1280" height="88" loading="lazy" decoding="async"></picture></span><figcaption>The toolbar. The status pill in the middle shows the connection, the database and the open table.</figcaption></figure>
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Menu</td><td>Opens Rowan's menus: File, Edit, View, Tools, Connection, Navigate and Help. <kbd class="keys" aria-label="Alt"><kbd class="key">Alt</kbd></kbd> opens them too.</td></tr>
+    <tr><td>Left sidebar</td><td>Shows or hides the left sidebar (<kbd class="keys" aria-label="Ctrl+0"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">0</kbd></kbd>).</td></tr>
+    <tr><td>Connection</td><td>Opens the connection list, to open another connection as a new workspace (<kbd class="keys" aria-label="Ctrl+Shift+K"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">K</kbd></kbd>).</td></tr>
+    <tr><td>Discard / Preview / Commit</td><td>Appears only while you have staged changes. See <a href="edit-data.html#commit-and-discard">Commit and discard</a>.</td></tr>
+    <tr><td>Safe Mode</td><td>Shows the connection's Safe Mode level, and changes it. See <a href="safety.html#safe-mode">Safe Mode</a>.</td></tr>
+    <tr><td>Database</td><td>Opens the list of databases on the server (<kbd class="keys" aria-label="Ctrl+K"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">K</kbd></kbd>).</td></tr>
+    <tr><td>SQL</td><td>Opens a new SQL editor tab (<kbd class="keys" aria-label="Ctrl+E"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">E</kbd></kbd>).</td></tr>
+    <tr><td>Status pill</td><td>The connection, the database and the open item, with the tag's color. While a query runs it shows its progress; after one finishes, how long it took. Click it for connection options.</td></tr>
+    <tr><td>Notifications</td><td>Background jobs and server messages. See <a href="tools.html#background-jobs">Background jobs</a>.</td></tr>
+    <tr><td>Reload</td><td>Reloads the workspace: the open table and the schema (<kbd class="keys" aria-label="Ctrl+R"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">R</kbd></kbd>).</td></tr>
+    <tr><td>Metrics</td><td>Opens the <a href="tools.html#metrics-board">Metrics Board</a>.</td></tr>
+    <tr><td>Command</td><td>Opens <a href="#open-anything">Open Anything</a> (<kbd class="keys" aria-label="Ctrl+P"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">P</kbd></kbd>).</td></tr>
+    <tr><td>Panels</td><td>Show or hide the console log and the right sidebar.</td></tr>
+  </tbody>
+</table></div>
+<p>Buttons that don't apply right now are hidden rather than dimmed, so the toolbar stays quiet. Hover over any button to see its name and shortcut.</p>
+
+<h3 id="customize-toolbar">Customize the toolbar<a class="anchor" href="#customize-toolbar" aria-label="Link to this section">#</a></h3>
+<p>Right-click an empty part of the toolbar and choose <strong>Customize Toolbar…</strong>, or choose <strong>View &gt; Customize Toolbar…</strong>.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/customize-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/customize-light.webp" alt="The Customize Toolbar sheet showing the current toolbar as tiles and the items you can add" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Drag items into the toolbar, along it, or out of it. Changes show at once.</figcaption></figure>
+<ul>
+  <li>Drag an item into the bar where you want it; drag a tile along the bar to move it, or off the bar to remove it.</li>
+  <li>Besides the standard buttons, you can add <strong>Connect</strong> (a menu to open a database, a connection or a new window), <strong>User</strong> (User Management), <strong>Workspaces</strong> (Show All Workspaces), separators and spaces.</li>
+  <li>Items before the status pill sit on the left, items after it on the right.</li>
+  <li>From the keyboard: arrows choose a tile, <kbd class="keys" aria-label="Ctrl"><kbd class="key">Ctrl</kbd></kbd> with the arrows moves it, <kbd class="keys" aria-label="Delete"><kbd class="key">Delete</kbd></kbd> removes it, and <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd> adds an item at the end.</li>
+  <li>To start over, choose <strong>Restore Defaults</strong>. Every window uses the same arrangement.</li>
+</ul>
+
+<h2 id="tabs">Tabs<a class="anchor" href="#tabs" aria-label="Link to this section">#</a></h2>
+<p>Every table, view, function and SQL editor you open gets a tab. Tabs keep their place: a table tab remembers its filter, sort, selected cell and scroll position when you come back to it.</p>
+<figure style="--w: 1050px"><span class="frame"><picture><source data-dark srcset="images/workspace-tabs-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/workspace-tabs-light.webp" alt="A row of tabs under the toolbar, for several SQL editors" width="1048" height="38" loading="lazy" decoding="async"></picture></span><figcaption>Tabs sit under the toolbar. Long names are shortened in the middle; hover to see them in full.</figcaption></figure>
+<h3 id="which-tab">Which tab an item opens in<a class="anchor" href="#which-tab" aria-label="Link to this section">#</a></h3>
+<ul>
+  <li><strong>Click</strong> an item in the sidebar to open it in the current tab, if that tab is a table, view or function with no staged changes. A tab with changes, or an SQL editor, is never replaced; the item opens in another tab.</li>
+  <li><strong>Double-click</strong> an item to keep its tab open, so the next click doesn't replace it.</li>
+  <li>Right-click an item and choose <strong>Open in New Tab</strong> to always get a new one.</li>
+</ul>
+<p><kbd class="keys" aria-label="Ctrl+T"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">T</kbd></kbd> opens a new tab and <kbd class="keys" aria-label="Ctrl+E"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">E</kbd></kbd> a new SQL editor. In <a href="settings.html#general">Settings &gt; General</a> you can choose whether <kbd class="keys" aria-label="Ctrl+T"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">T</kbd></kbd> opens an SQL editor or an empty tab that the next table you open fills.</p>
+<h3 id="move-between-tabs">Move between tabs<a class="anchor" href="#move-between-tabs" aria-label="Link to this section">#</a></h3>
+<ul>
+  <li><kbd class="keys" aria-label="Ctrl+Tab"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Tab</kbd></kbd> or <kbd class="keys" aria-label="Ctrl+]"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">]</kbd></kbd> for the next tab, <kbd class="keys" aria-label="Ctrl+["><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">[</kbd></kbd> for the previous one.</li>
+  <li><kbd class="keys" aria-label="Ctrl+1"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">1</kbd></kbd> to <kbd class="keys" aria-label="Ctrl+9"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">9</kbd></kbd> to jump to a tab by its position.</li>
+  <li><kbd class="keys" aria-label="Alt+Left"><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Left</kbd></kbd> and <kbd class="keys" aria-label="Alt+Right"><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Right</kbd></kbd> go back and forward through the items you've opened, like a browser.</li>
+  <li>Drag a tab to change the order.</li>
+</ul>
+<h3 id="rename-tabs">Rename a tab<a class="anchor" href="#rename-tabs" aria-label="Link to this section">#</a></h3>
+<p>Double-click a tab's name, or select it and press <kbd class="keys" aria-label="F2"><kbd class="key">F2</kbd></kbd>, or right-click it and choose <strong>Rename Tab…</strong>. Type the new name and press <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd>, or <kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd> to cancel. Clear the name to go back to the default. Renaming a tab that's linked to a saved query renames the query too.</p>
+<h3 id="close-and-reopen">Close and reopen tabs<a class="anchor" href="#close-and-reopen" aria-label="Link to this section">#</a></h3>
+<p>Press <kbd class="keys" aria-label="Ctrl+W"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">W</kbd></kbd> to close a tab. Closing is never risky: SQL editor tabs are saved as you type, and <kbd class="keys" aria-label="Ctrl+Shift+T"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">T</kbd></kbd> reopens the last tabs you closed, with their text. Rowan asks first only when it matters:</p>
+<ul>
+  <li>The tab has staged data changes. You can review them, discard them, or cancel.</li>
+  <li>A query is still running in it. You can stop it and close, or cancel.</li>
+  <li>The tab is linked to a <code>.sql</code> file with unsaved edits.</li>
+</ul>
+
+<h2 id="workspaces">Workspaces, the database stack and windows<a class="anchor" href="#workspaces" aria-label="Link to this section">#</a></h2>
+<p>Each workspace is one connection and one database. When a window holds two or more, a narrow <strong>database stack</strong> appears at the far left, with one icon per workspace in its connection's color.</p>
+<figure class="narrow" style="--w: 642px"><span class="frame"><picture><source data-dark srcset="images/workspaces-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/workspaces-light.webp" alt="The database stack at the window&#x27;s left edge showing three workspaces" width="640" height="420" loading="lazy" decoding="async"></picture></span><figcaption>The database stack. Click an icon to switch workspaces; drag to reorder.</figcaption></figure>
+<ul>
+  <li>To open another database on the same server, press <kbd class="keys" aria-label="Ctrl+K"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">K</kbd></kbd> and double-click it. See <a href="#databases">Open a database</a>.</li>
+  <li>To open another connection, press <kbd class="keys" aria-label="Ctrl+Shift+K"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">K</kbd></kbd> and double-click it.</li>
+  <li>To switch, click an icon in the stack, or press <kbd class="keys" aria-label="Ctrl+Shift+]"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">]</kbd></kbd> and <kbd class="keys" aria-label="Ctrl+Shift+["><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">[</kbd></kbd>.</li>
+  <li>To see every workspace at once, press <kbd class="keys" aria-label="Ctrl+Shift+\"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">\</kbd></kbd>.</li>
+</ul>
+<p>To open a new window, press <kbd class="keys" aria-label="Ctrl+N"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">N</kbd></kbd>. Right-click a workspace's icon in the stack for <strong>Close Connection</strong>, <strong>Close Other Connections</strong> and <strong>Move Tab to New Window</strong>, which moves the workspace into a window of its own. Hover over an icon to see its connection and database; in Settings you can show the names beside the icons.</p>
+
+<h3 id="databases">Open a database<a class="anchor" href="#databases" aria-label="Link to this section">#</a></h3>
+<p>Press <kbd class="keys" aria-label="Ctrl+K"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">K</kbd></kbd>, or click <strong>Database</strong> in the toolbar, to see the server's databases with a search field.</p>
+<figure class="narrow" style="--w: 565px"><span class="frame"><picture><source data-dark srcset="images/databases-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/databases-light.webp" alt="The database list with a search field, the analytics, guide_demo and postgres databases, and a New Database button" width="563" height="186" loading="lazy" decoding="async"></picture></span><figcaption>The database list. The database you're in is marked Current.</figcaption></figure>
+<ul>
+  <li>Type to narrow the list. Double-click a database, or select it and choose <strong>Open</strong>, to open it in a workspace of its own. <strong>Open in Current Tab</strong> switches this workspace to it instead.</li>
+  <li><strong>New Database…</strong> creates one, with a template, encoding and collation.</li>
+  <li>Right-click a database for <strong>Open in New Tab</strong>, <strong>Open in Current Tab</strong>, <strong>Copy Name</strong>, <strong>Rename…</strong> and <strong>Drop…</strong>. To drop one, you type its name to confirm. The database you're in is marked <strong>Current</strong>, and can't be renamed or dropped from its own workspace.</li>
+</ul>
+
+<h2 id="left-sidebar">The left sidebar<a class="anchor" href="#left-sidebar" aria-label="Link to this section">#</a></h2>
+<p>The left sidebar has three views, chosen at its top. Each has its own search field.</p>
+<h3 id="items">Items<a class="anchor" href="#items" aria-label="Link to this section">#</a></h3>
+<p><strong>Items</strong> lists what's in the current schema: tables with their row counts, views, materialized views, functions, procedures, sequences and types. Above them are <strong>Recent</strong> (the last five items you opened) and <strong>Pinned</strong> items.</p>
+<ul>
+  <li>To change schema, use the schema menu at the bottom of the sidebar. It also has <strong>New Schema…</strong>, <strong>Rename</strong> and <strong>Delete</strong>.</li>
+  <li>To pin an item to the top, right-click it and choose <strong>Pin to Top</strong>.</li>
+  <li>To group items your own way, right-click an item and choose <strong>Move to Group</strong> &gt; <strong>New Group</strong>. Groups are kept on your computer and change nothing on the server.</li>
+  <li>Click <strong>Tables</strong>, <strong>Views</strong> or <strong>Functions</strong> to see an overview of them all, with kind, row estimate, size and comment.</li>
+  <li>The <strong>⋯</strong> menu has the <strong>Matching Strategy</strong> (fuzzy or contains), which sections to show, <strong>Load System Schemas</strong>, and <strong>Show Columns</strong> to list each table's columns under it.</li>
+  <li>The <strong>+</strong> at the bottom creates tables, views, functions, schemas and item groups. See <a href="structure.html#create-a-table">Create a table</a>.</li>
+</ul>
+<p>Press <kbd class="keys" aria-label="Ctrl+Shift+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd> to search the sidebar, and <kbd class="keys" aria-label="Space"><kbd class="key">Space</kbd></kbd> to open the selected item.</p>
+<h3 id="queries">Queries<a class="anchor" href="#queries" aria-label="Link to this section">#</a></h3>
+<p><strong>Queries</strong> holds your saved queries, in folders. See <a href="sql-editor.html#saved-queries">Saved queries</a>.</p>
+<h3 id="history">History<a class="anchor" href="#history" aria-label="Link to this section">#</a></h3>
+<p><strong>History</strong> lists every statement you've run, newest first, with when it ran. See <a href="sql-editor.html#history">Query history</a>.</p>
+
+<h2 id="right-sidebar">The right sidebar<a class="anchor" href="#right-sidebar" aria-label="Link to this section">#</a></h2>
+<p>The right sidebar shows the selected row, one field per line, with each column's type. Press <kbd class="keys" aria-label="Space"><kbd class="key">Space</kbd></kbd> in the grid, or click its button in the toolbar, to show or hide it.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/row-detail-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/row-detail-light.webp" alt="The right sidebar showing each field of the selected order with its type" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The right sidebar. Edit a field here as you would in the grid; the change is staged.</figcaption></figure>
+<p>In the Structure view, the right sidebar shows the selected column instead. See <a href="browse-data.html#row-detail">Row detail</a> for editing and searching fields.</p>
+
+<h2 id="bottom-bar">The bottom bar<a class="anchor" href="#bottom-bar" aria-label="Link to this section">#</a></h2>
+<p>Every table tab has a bar at the bottom of the grid:</p>
+<figure style="--w: 1050px"><span class="frame"><picture><source data-dark srcset="images/workspace-bottombar-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/workspace-bottombar-light.webp" alt="The bottom bar with Data, Structure, Index, Triggers and DDL, buttons, the row count and paging arrows" width="1048" height="40" loading="lazy" decoding="async"></picture></span><figcaption>The bottom bar of a table tab.</figcaption></figure>
+<ul>
+  <li><strong>Data</strong>, <strong>Structure</strong>, <strong>Index</strong>, <strong>Triggers</strong> and <strong>DDL</strong> switch views. <kbd class="keys" aria-label="Ctrl+Alt+["><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">[</kbd></kbd> and <kbd class="keys" aria-label="Ctrl+Alt+]"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">]</kbd></kbd> switch between Data and Structure.</li>
+  <li><strong>+</strong> adds a row (or a column, in Structure), the funnel opens the filter bar, and the arrow exports.</li>
+  <li>The row count, the rows in view, and the paging controls: previous page, the gear for <strong>Limit and Offset</strong>, and next page.</li>
+</ul>
+<p>In a narrow pane, the bar folds its less-used items into a <strong>⋯</strong> menu.</p>
+
+<h2 id="console-log">The console log<a class="anchor" href="#console-log" aria-label="Link to this section">#</a></h2>
+<p>The console log shows every statement Rowan sends to the server, with the time: the pages of rows you browse, catalog queries, your own SQL and commits. Press <kbd class="keys" aria-label="Ctrl+Alt+C"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">C</kbd></kbd> to show or hide it.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/console-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/console-light.webp" alt="The console log below the grid showing timestamped SELECT statements" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The console log. Choose All, Data or Meta to filter what it shows.</figcaption></figure>
+<ul>
+  <li><strong>Data</strong> shows the statements that read or change your data; <strong>Meta</strong> shows the ones Rowan uses to read the schema; <strong>All</strong> shows both.</li>
+  <li>The <strong>&lt;&gt;</strong> button turns syntax highlighting on or off, and the trash button clears the log.</li>
+</ul>
+
+<h2 id="open-anything">Open Anything<a class="anchor" href="#open-anything" aria-label="Link to this section">#</a></h2>
+<p>Press <kbd class="keys" aria-label="Ctrl+P"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">P</kbd></kbd> to open any table, view, function, schema, database, saved query or command by typing a few letters of its name.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/palette-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/palette-light.webp" alt="Open Anything with ord typed, listing the orders and order_items tables, a function and matching commands" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Open Anything finds items and commands as you type. Matched letters are highlighted.</figcaption></figure>
+<ol class="steps">
+  <li>Press <kbd class="keys" aria-label="Ctrl+P"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">P</kbd></kbd>, or click <strong>Command</strong> in the toolbar.</li>
+  <li>Type part of a name. Letters don't need to be next to each other: <code>ordit</code> finds <code>order_items</code>.</li>
+  <li>Use the arrow keys to choose, then press <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd>. Press <kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd> to close it.</li>
+</ol>
+<p>With nothing typed, Open Anything lists Rowan's tools and features, such as Show Diagram, Metrics Board, Import from CSV and Backup.</p>
+
+<h2 id="split-panes">Split panes<a class="anchor" href="#split-panes" aria-label="Link to this section">#</a></h2>
+<p>Split the workspace to see two things side by side: a table beside an SQL editor, or two tables at once.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/split-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/split-light.webp" alt="The workspace split into two panes, with the orders table on the left and an SQL editor and its results on the right" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Two panes: the orders table, and an SQL editor with its result beside it.</figcaption></figure>
+<ul>
+  <li><strong>Split Pane Right</strong> (<kbd class="keys" aria-label="Ctrl+Shift+D"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">D</kbd></kbd>) and <strong>Split Pane Down</strong>, from the menu or the editor's right-click menu, split the focused pane. A pane can be split again.</li>
+  <li>Each pane has its own tabs, and its own grid, filters and Structure view. A table in a split pane uses a connection of its own, so paging one never waits for the other.</li>
+  <li><kbd class="keys" aria-label="Ctrl+Alt+]"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">]</kbd></kbd> and <kbd class="keys" aria-label="Ctrl+Alt+["><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">[</kbd></kbd> move between panes. The focused pane is the one the toolbar, the right sidebar and table shortcuts act on.</li>
+  <li>To move a tab to another pane, drag it to that pane's tab strip, or right-click it and choose <strong>Move to Next Pane</strong>. Drop a tab on the right or bottom of an editor to split there.</li>
+  <li><strong>Close Pane</strong> moves its tabs back to the main pane.</li>
+</ul>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/split-tables-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/split-tables-light.webp" alt="Two tables side by side, orders and audit_log, each with a staged edit" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Two tables in two panes. Staged changes from every pane commit together.</figcaption></figure>
+<p>Edits in every pane go into the workspace's one set of staged changes, so one commit saves them all. Rowan refuses a split that would leave a pane too narrow to use.</p>
+
+<h2 id="session-restore">Session restore<a class="anchor" href="#session-restore" aria-label="Link to this section">#</a></h2>
+<p>Rowan keeps your work between launches:</p>
+<ul>
+  <li>The windows and workspaces you had open come back, with their table tabs, panes and pane sizes. To start with the connection list instead, turn off <strong>Reopen closed workspaces at startup</strong> in <a href="settings.html#general">Settings &gt; General</a>.</li>
+  <li>Every SQL editor's text is saved as you type, so nothing is lost even if Windows restarts. Editor tabs always come back.</li>
+  <li>Each table's filters, sort, hidden columns, pinned columns and widths are remembered.</li>
+</ul>
+
+<nav class="pager" aria-label="Chapters"><a class="prev" href="connections.html" rel="prev"><span class="dir">Previous</span><span class="t">Connections</span></a><a class="next" href="browse-data.html" rel="next"><span class="dir">Next</span><span class="t">Browse data</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#toolbar">The toolbar and status pill</a></li><li class="h3"><a href="#customize-toolbar">Customize the toolbar</a></li><li class="h2"><a href="#tabs">Tabs</a></li><li class="h3"><a href="#which-tab">Which tab an item opens in</a></li><li class="h3"><a href="#move-between-tabs">Move between tabs</a></li><li class="h3"><a href="#rename-tabs">Rename a tab</a></li><li class="h3"><a href="#close-and-reopen">Close and reopen tabs</a></li><li class="h2"><a href="#workspaces">Workspaces, the database stack and windows</a></li><li class="h3"><a href="#databases">Open a database</a></li><li class="h2"><a href="#left-sidebar">The left sidebar</a></li><li class="h3"><a href="#items">Items</a></li><li class="h3"><a href="#queries">Queries</a></li><li class="h3"><a href="#history">History</a></li><li class="h2"><a href="#right-sidebar">The right sidebar</a></li><li class="h2"><a href="#bottom-bar">The bottom bar</a></li><li class="h2"><a href="#console-log">The console log</a></li><li class="h2"><a href="#open-anything">Open Anything</a></li><li class="h2"><a href="#split-panes">Split panes</a></li><li class="h2"><a href="#session-restore">Session restore</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

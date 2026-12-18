@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools · Rowan User Guide</title>
+<meta name="description" content="Processes, users, diagrams, backup, import, export and metrics.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter"><a href="get-started.html"><span class="num">1</span><span>Get started</span></a></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter"><a href="workspace.html"><span class="num">3</span><span>The workspace</span></a></li><li class="chapter"><a href="browse-data.html"><span class="num">4</span><span>Browse data</span></a></li><li class="chapter"><a href="edit-data.html"><span class="num">5</span><span>Edit data</span></a></li><li class="chapter"><a href="structure.html"><span class="num">6</span><span>Structure</span></a></li><li class="chapter"><a href="sql-editor.html"><span class="num">7</span><span>Write SQL</span></a></li><li class="chapter"><a href="safety.html"><span class="num">8</span><span>Stay safe</span></a></li><li class="chapter current"><a href="tools.html" aria-current="page"><span class="num">9</span><span>Tools</span></a><ol class="sections"><li><a href="#process-list">Process list</a></li><li><a href="#user-management">User management</a></li><li><a href="#search-in-database">Search in database</a></li><li><a href="#er-diagram">ER diagram</a></li><li><a href="#backup-and-restore">Backup and restore</a></li><li><a href="#import">Import</a></li><li><a href="#export">Export</a></li><li><a href="#background-jobs">Background jobs and notifications</a></li><li><a href="#metrics-board">Metrics Board</a></li></ol></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter"><a href="shortcuts.html"><span class="num">11</span><span>Keyboard shortcuts</span></a></li><li class="chapter"><a href="troubleshooting.html"><span class="num">12</span><span>Troubleshooting and FAQ</span></a></li><li class="chapter"><a href="about.html"><span class="num">13</span><span>About Rowan</span></a></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 9</p>
+<h1>Tools</h1>
+<p class="lead">Beyond browsing and editing, Rowan has tools for the rest of the job: see what's running, manage users, find a value anywhere, draw your schema, back up and restore, move data in and out, and watch it all on a Metrics Board.</p>
+<p>Most tools open their own connection to the server, so they work even while a long query runs in your workspace, and they all go through <a href="safety.html#safe-mode">Safe Mode</a> before changing anything.</p>
+
+<h2 id="process-list">Process list<a class="anchor" href="#process-list" aria-label="Link to this section">#</a></h2>
+<p>The process list shows the server's sessions and what each is running. Press <kbd class="keys" aria-label="Ctrl+."><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">.</kbd></kbd>, or choose <strong>Tools &gt; Process List</strong>.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/processes-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/processes-light.webp" alt="The Process List sheet showing sessions with their PID, database, user, application, client, start time, state and query" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The process list. Sort by any column; double-click a query to read it in full.</figcaption></figure>
+<ul>
+  <li>Each row shows the process ID, database, user, application, client address, when its query started, its state and the query. <strong>Show idle</strong> includes sessions that aren't running anything. <strong>Refresh</strong> reads the list again.</li>
+  <li><strong>Kill</strong> cancels the selected queries, leaving their sessions connected.</li>
+  <li><strong>Terminate Session…</strong> ends the selected sessions, rolling back anything they haven't committed.</li>
+  <li>Right-click for <strong>Copy</strong>, <strong>Copy Selected Cells</strong> and <strong>Copy Rows As</strong>, or open a long query in Quick Look.</li>
+</ul>
+<p>When you open the list while your own query is running, by pressing <kbd class="keys" aria-label="Ctrl+."><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">.</kbd></kbd> or the editor's <strong>Cancel</strong>, your query's process is already selected: press <strong>Kill</strong> to stop it.</p>
+
+<h2 id="user-management">User management<a class="anchor" href="#user-management" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>Tools &gt; User Management…</strong> to see the server's roles and change them.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/users-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/users-light.webp" alt="User Management with the analyst role selected, showing its username, password, valid until date, connection limit and memberships" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The General tab for a role.</figcaption></figure>
+<dl class="options">
+  <dt>General</dt><dd><strong>Username</strong>, <strong>Password</strong>, <strong>Valid until</strong>, <strong>Connection limit</strong>, <strong>Can log in</strong>, and the roles it's a <strong>Member of</strong>.</dd>
+  <dt>Global Privileges</dt><dd>Whether the role can create databases or roles, is a superuser, can replicate, bypasses row-level security, and inherits its groups' privileges.</dd>
+  <dt>Table Privileges</dt><dd>Pick a schema, then a table (or the whole schema), then a column (or the whole table). Move privileges between <strong>Available Privileges</strong> and <strong>Granted Privileges</strong> with the arrow buttons or a double-click.</dd>
+</dl>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/users-grants-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/users-grants-light.webp" alt="The Table Privileges tab for the orders table with available privileges such as SELECT and INSERT" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Table Privileges: what the role holds on a table, and what it could be granted.</figcaption></figure>
+<p>Changes wait until you choose <strong>Apply</strong>: edited roles show in orange, new ones in italics, and roles to delete are struck through. <strong>Show SQL</strong> lists exactly what Apply will send, all in one transaction. <strong>New User</strong> adds a role.</p>
+<div class="callout note" role="note"><span class="label">Note</span><p>Passwords never leave Rowan as themselves. Rowan sends only a SCRAM-SHA-256 verifier, the way <code>psql</code>'s <code>\password</code> does, so the password never appears in History, the console or the server's logs.</p></div>
+
+<h2 id="search-in-database">Search in database<a class="anchor" href="#search-in-database" aria-label="Link to this section">#</a></h2>
+<p>To find a value wherever it is, choose <strong>Tools &gt; Search in Database…</strong>, or <strong>Search in Database…</strong> from the sidebar's <strong>⋯</strong> menu. The search takes the place of the sidebar until you choose <strong>Done</strong>.</p>
+<figure class="narrow" style="--w: 602px"><span class="frame"><picture><source data-dark srcset="images/search-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/search-light.webp" alt="Search in Database for paid, showing matches in billing.invoices, audit_log and orders with their row counts" width="600" height="508" loading="lazy" decoding="async"></picture></span><figcaption>Search in Database lists each table with matching rows. Click one to open it, filtered.</figcaption></figure>
+<ol class="steps">
+  <li>Type the value, and choose how to match it: <strong>Contains</strong>, <strong>Not contains</strong>, <strong>=</strong>, <strong>Has prefix</strong> or <strong>Has suffix</strong>. Turn on <strong>Match Case</strong> if case matters.</li>
+  <li>Choose <strong>Search all items</strong>, or <strong>Select items</strong> and name the tables (<code>orders</code>, or <code>billing.invoices</code> for one schema's).</li>
+  <li>Choose <strong>Start Search</strong>. Rowan counts matching rows table by table; <strong>Pause</strong> and <strong>Resume</strong> as you need.</li>
+</ol>
+<p>Click a table in the results to open it filtered on Any column, so you see exactly the rows that were counted. Searching a large database reads every table, so it adds load to the server; Rowan reminds you under the button.</p>
+
+<h2 id="er-diagram">ER diagram<a class="anchor" href="#er-diagram" aria-label="Link to this section">#</a></h2>
+<p>The diagram draws a schema's tables and the foreign keys between them. Choose <strong>Tools &gt; Show Diagram</strong>, or right-click a table and choose <strong>Show Diagram</strong>. It opens in a tab, one schema at a time; pick another from the schema menu at its top left.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/diagram-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/diagram-light.webp" alt="The ER diagram of the public schema with tables as boxes and curved lines for foreign keys" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Each table is a box with its columns and types; keys are curves, with a dot at the referenced end.</figcaption></figure>
+<h3 id="diagram-navigate">Move around<a class="anchor" href="#diagram-navigate" aria-label="Link to this section">#</a></h3>
+<ul>
+  <li>Drag a table to move it. Rowan remembers where you put each one.</li>
+  <li>Drag empty space, or hold the middle mouse button and drag anywhere, to pan.</li>
+  <li><kbd class="keys" aria-label="Ctrl"><kbd class="key">Ctrl</kbd></kbd> and the mouse wheel, or <strong>Zoom In</strong> and <strong>Zoom Out</strong>, zoom from 20% to 300%. <strong>Reset Zoom</strong> goes back to 100%.</li>
+  <li><strong>Zoom to Fit</strong> shows every table at once.</li>
+  <li><strong>Sort</strong> by name or column count, or <strong>Rearrange</strong> to put joined tables together.</li>
+  <li><kbd class="keys" aria-label="Ctrl+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd> searches table names; <kbd class="keys" aria-label="Up"><kbd class="key">Up</kbd></kbd> and <kbd class="keys" aria-label="Down"><kbd class="key">Down</kbd></kbd> move through the matches and <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd> centers one.</li>
+</ul>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/diagram-fit-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/diagram-fit-light.webp" alt="The whole schema shown at once after Zoom to Fit" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Zoom to Fit puts every table in view.</figcaption></figure>
+<h3 id="diagram-edit">Edit from the diagram<a class="anchor" href="#diagram-edit" aria-label="Link to this section">#</a></h3>
+<p>Changes made in the diagram are staged like any other and committed with <kbd class="keys" aria-label="Ctrl+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd>.</p>
+<ul>
+  <li>Click a table for its settings: <strong>Name</strong> (rename it), <strong>Color</strong>, and links to its <strong>Structure</strong> and <strong>Index</strong>, or <strong>Delete Table</strong>.</li>
+  <li><strong>Add Table</strong>, on the diagram's toolbar or its right-click menu, adds a new table with an <code>id</code> key.</li>
+  <li>To add a foreign key, drag from the middle of a table's left or right edge to another table. Rowan guesses the columns from their names, such as <code>customer_id</code>, and you can choose <strong>On Update</strong> and <strong>On Delete</strong>.</li>
+  <li>Right-click a line and choose <strong>Delete</strong> to drop the keys between two tables.</li>
+</ul>
+<figure style="--w: 918px"><span class="frame"><picture><source data-dark srcset="images/diagram-key-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/diagram-key-light.webp" alt="The foreign key popover from audit_log to orders, with Columns order_id, Referenced Columns id, and On Update and On Delete set to NO ACTION" width="916" height="290" loading="lazy" decoding="async"></picture></span><figcaption>Drawing a key from audit_log to orders. Rowan has matched order_id to orders.id.</figcaption></figure>
+<p>New things are drawn dashed in blue, changed tables in orange and dropped ones in red until you commit. The diagram's toolbar has its own undo and redo.</p>
+<h3 id="diagram-export">Export the diagram<a class="anchor" href="#diagram-export" aria-label="Link to this section">#</a></h3>
+<p>Choose <strong>Export</strong> on the diagram's toolbar to save the whole diagram, not just what's in view, as a PNG (at twice the size, for sharp printing) or an SVG.</p>
+
+<h2 id="backup-and-restore">Backup and restore<a class="anchor" href="#backup-and-restore" aria-label="Link to this section">#</a></h2>
+<p>Rowan backs up and restores with PostgreSQL's own <code>pg_dump</code> and <code>pg_restore</code>. Rowan includes them for every supported PostgreSQL version, so there's nothing else to install. Choose <strong>Backup Database…</strong> or <strong>Restore Database…</strong> in the welcome window, or <strong>File &gt; Backup…</strong> and <strong>File &gt; Restore…</strong> in a workspace.</p>
+<figure style="--w: 922px"><span class="frame"><picture><source data-dark srcset="images/backup-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/backup-light.webp" alt="The Backup window with the connection list on the left and version, options and file name on the right" width="920" height="640" loading="lazy" decoding="async"></picture></span><figcaption>The Backup window. Pick a connection and database, then choose Start Backup.</figcaption></figure>
+<h3 id="backup">Back up a database<a class="anchor" href="#backup" aria-label="Link to this section">#</a></h3>
+<ol class="steps">
+  <li>Choose the connection on the left, then the database.</li>
+  <li>Rowan picks the tool <strong>Version</strong> matching the server. Change it only if you need to.</li>
+  <li>Set the <strong>Options</strong>. Backups start with <code>--format=custom</code>, which <code>pg_restore</code> reads; <strong>Add Option…</strong> lists the others.</li>
+  <li>Set the <strong>File name</strong>. <strong>Customize…</strong> builds it from <code>{connection}</code>, <code>{database}</code>, <code>{date}</code> and <code>{time}</code>. For plain SQL dumps, <strong>Compress file using Gzip</strong> makes a <code>.sql.gz</code>.</li>
+  <li>Choose <strong>Start Backup</strong> and pick a folder.</li>
+</ol>
+<p>The tool's output scrolls by as it works. <strong>Stop</strong> ends it at once, and a stopped or failed backup leaves no half-written file. When it's done, Rowan shows the file and its size.</p>
+<h3 id="restore">Restore a backup<a class="anchor" href="#restore" aria-label="Link to this section">#</a></h3>
+<ol class="steps">
+  <li>Choose the connection and the database to restore into, or <strong>New Database…</strong> to create one.</li>
+  <li>Check the options. Restores start with <code>--single-transaction</code>, so a failure changes nothing.</li>
+  <li>Choose <strong>Start Restore</strong> and pick the backup file.</li>
+</ol>
+<p>A restore always asks first, and wants the database password on Safe Mode 1 and 2. Read-only connections can't be restored to. A plain <code>.sql</code> dump isn't a <code>pg_restore</code> archive; import it instead, with <a href="#import">From SQL Dump</a>.</p>
+<p>Backups and restores work over SSH and SSL just like your connections. Each runs as a background job: choose <strong>Run in Background</strong> to close the window and carry on.</p>
+
+<h2 id="import">Import<a class="anchor" href="#import" aria-label="Link to this section">#</a></h2>
+<p>Import CSV, JSON or a SQL dump into a table. Choose <strong>File &gt; Import</strong> &gt; <strong>From CSV…</strong>, <strong>From JSON…</strong> or <strong>From SQL Dump…</strong>, or right-click a table in the sidebar and choose <strong>Import</strong> to import into it. Pick the file, and the import sheet opens.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/import-csv-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/import-csv-light.webp" alt="The import sheet for a CSV file into orders, with options and a preview of the first rows mapped to columns" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Importing a CSV into an existing table. Each preview column says which table column it goes to.</figcaption></figure>
+<h3 id="import-csv-json">CSV and JSON<a class="anchor" href="#import-csv-json" aria-label="Link to this section">#</a></h3>
+<ul>
+  <li><strong>Encoding</strong> starts at <strong>Auto-detect</strong>, which shows what it found. Every common encoding is listed, and over a hundred more.</li>
+  <li>For CSV, set the <strong>Delimiter</strong>, <strong>Quote</strong>, and whether the <strong>First line is header</strong>. An unquoted empty field becomes NULL; a quoted empty one is an empty string.</li>
+  <li>JSON can be an array of objects, JSON Lines, or an object holding an array (<code>{"data": [...]}</code>). Numbers arrive exactly as written, and nested values go in as JSON.</li>
+  <li>Choose the target table, or <strong>Create new table</strong>, named after the file, with <strong>Detect data types</strong> from the first 100 rows.</li>
+  <li>For an existing table, the <strong>Matching strategy</strong> pairs file columns with table columns by name and order, by name, or by order. Above each preview column, choose its target or <strong>Do not import</strong>.</li>
+  <li><strong>Stop on error</strong> (the default) or <strong>Update on duplicate</strong>, which updates rows whose primary key is already there.</li>
+</ul>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/import-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/import-new-light.webp" alt="Importing a CSV into a new table, with a type chosen above each column" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Into a new table: Rowan detects the types and you can change them.</figcaption></figure>
+<h3 id="import-sql">SQL dumps<a class="anchor" href="#import-sql" aria-label="Link to this section">#</a></h3>
+<p>For a SQL dump, the sheet shows the start of the file, highlighted, and runs it in one transaction unless you turn that off. Large dumps stream through in pieces, and <code>pg_dump</code>'s <code>COPY</code> blocks are sent as data.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/import-sql-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/import-sql-light.webp" alt="The SQL dump import showing the start of a seed script with INSERT and UPDATE statements" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Importing a SQL dump.</figcaption></figure>
+<p>Imports run on a connection of their own, in one transaction: a bad row stops it and nothing is kept. Progress shows rows and a bar; <strong>Stop</strong> rolls everything back. Choose <strong>Import in Background</strong> to close the sheet while it runs.</p>
+
+<h2 id="export">Export<a class="anchor" href="#export" aria-label="Link to this section">#</a></h2>
+<p>The export wizard writes tables and views to files. Press <kbd class="keys" aria-label="Ctrl+Shift+E"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">E</kbd></kbd>, choose <strong>File &gt; Export Tables…</strong>, or click the export button in a table's bottom bar.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/export-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/export-light.webp" alt="The export wizard with tables grouped by schema, CSV options and the file names it will write" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The export wizard. The names it will write show at the bottom before you start.</figcaption></figure>
+<ol class="steps">
+  <li>Check the tables and views to export. With one checked, choose which of its columns to include.</li>
+  <li>From a table tab, choose <strong>All rows</strong>, <strong>Filtered rows</strong> or <strong>Current page</strong>. Rows come out in the grid's sort order.</li>
+  <li>Choose a format and its options (below).</li>
+  <li>Set the file name pattern with <strong>Customize…</strong>, from <code>{connection}</code>, <code>{database}</code>, <code>{schema}</code>, <code>{table}</code>, <code>{tag}</code>, <code>{date}</code> and <code>{time}</code>.</li>
+  <li>Choose <strong>Export…</strong> and pick a folder. Several files go in a folder of their own inside it.</li>
+</ol>
+<dl class="options">
+  <dt>CSV</dt><dd>Delimiter, quote, line break, decimal point, encoding, <strong>Convert NULL to EMPTY</strong>, line breaks to spaces, field names in the first row, and a byte-order mark for Excel.</dd>
+  <dt>JSON</dt><dd>An array of objects for each table, with numbers, booleans and JSON columns typed.</dd>
+  <dt>SQL</dt><dd>One file with each item's <strong>Structure</strong>, a <strong>Drop</strong> first if you want, and its <strong>Data</strong> as INSERT statements. <strong>Compress the file using Gzip</strong> writes <code>.sql.gz</code>.</dd>
+  <dt>Excel</dt><dd>A workbook per table, with numbers, booleans and dates as real Excel values, and the header bold and frozen. <strong>Dates as text</strong> keeps exact values such as microseconds.</dd>
+</dl>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/export-sql-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/export-sql-light.webp" alt="The export wizard set to SQL with Structure, Drop and Data columns for each item and Gzip on" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>An SQL export of tables from two schemas.</figcaption></figure>
+<p>Files are written in place only when the whole export succeeds, so a failure or <strong>Stop</strong> leaves nothing half-written. Rowan asks before replacing a file. When it's done, <strong>Open Folder</strong> opens the folder.</p>
+<p>In an SQL editor, <kbd class="keys" aria-label="Ctrl+Shift+E"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">E</kbd></kbd> exports the current result straight to a file. <strong>Export Result…</strong> in a result's menu opens the wizard for one result or every result tab.</p>
+
+<h2 id="background-jobs">Background jobs and notifications<a class="anchor" href="#background-jobs" aria-label="Link to this section">#</a></h2>
+<p>Every import, export, backup and restore is a job. The bell in the toolbar counts jobs that are running or finished but not yet seen; it turns red if one failed. Click it to see them all.</p>
+<figure class="narrow" style="--w: 437px"><span class="frame"><picture><source data-dark srcset="images/notifications-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/notifications-light.webp" alt="The Notifications popover listing a running import with a progress bar, a backup, a finished export, a stopped import and a failed restore" width="435" height="485" loading="lazy" decoding="async"></picture></span><figcaption>Notifications: running jobs with progress and Stop, finished ones with their result.</figcaption></figure>
+<ul>
+  <li>Running jobs show their progress and a <strong>Stop</strong> button.</li>
+  <li>Finished jobs show their result or error. Exports and backups have <strong>Open Folder</strong>; imports have <strong>Open</strong>, which opens the table.</li>
+  <li><strong>Clear</strong> removes finished jobs.</li>
+  <li>When a job ends while Rowan is behind another app, Windows shows a notification and the taskbar button flashes.</li>
+</ul>
+<p>Server notices from your queries appear here too. Jobs last until you quit Rowan; closing a window with a job running asks first.</p>
+
+<h2 id="metrics-board">Metrics Board<a class="anchor" href="#metrics-board" aria-label="Link to this section">#</a></h2>
+<p>A Metrics Board is a page of live charts, numbers and tables, each driven by a query. Click <strong>Metrics</strong> in the toolbar, or choose <strong>Tools &gt; Show Metrics Board</strong>. It opens in a tab; <strong>Database</strong> takes you back.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/metrics-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/metrics-light.webp" alt="A Metrics Board with an input field, a scoreboard, a bar chart, a pie chart, a line chart and a table" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>A board with an input, a scoreboard linked to it, charts and a table.</figcaption></figure>
+<h3 id="metrics-boards">Boards<a class="anchor" href="#metrics-boards" aria-label="Link to this section">#</a></h3>
+<p>Your boards are listed on the left. Right-click for <strong>New…</strong>, <strong>Rename…</strong>, <strong>Duplicate</strong>, <strong>Delete</strong>, and <strong>Import Metrics Board…</strong> and <strong>Export Metrics Board…</strong> to share a board as a file. Boards are saved as you change them.</p>
+<h3 id="metrics-objects">Objects<a class="anchor" href="#metrics-objects" aria-label="Link to this section">#</a></h3>
+<p>Choose <strong>Add</strong> on the board's toolbar, or right-click the canvas, to add:</p>
+<dl class="options">
+  <dt>Data table</dt><dd>The query's rows.</dd>
+  <dt>Scoreboard</dt><dd>One big number with a detail line, from the first row.</dd>
+  <dt>Bar chart, Line chart, Pie chart</dt><dd>The same charts as the SQL editor's Chart view.</dd>
+  <dt>Input field, Dropdown, Button</dt><dd>Controls that feed values to other objects. A dropdown's choices can be a fixed list or come from a query.</dd>
+  <dt>Exporter, Importer</dt><dd>Export a query's rows to CSV, JSON, SQL or Excel, or open the import wizard for a table.</dd>
+  <dt>Connection</dt><dd>Runs the objects linked to it on another saved connection and database.</dd>
+</dl>
+<p>Drag an object's title to move it, and its edges or corners to resize it; both snap to the grid. Hold the middle mouse button and drag to pan the board. <strong>Lock</strong> stops moving and resizing, <strong>Grid</strong> shows the dot grid and links, and <strong>Status</strong> pauses or starts all refreshing.</p>
+<h3 id="metrics-settings">Settings and refresh<a class="anchor" href="#metrics-settings" aria-label="Link to this section">#</a></h3>
+<p>Click an object's title for its settings: its <strong>Label</strong>, its <strong>SQL</strong>, which columns go where, and its <strong>Refresh rate</strong>, from every second to every 30 minutes, <strong>Refresh on Event</strong>, or <strong>Do not auto refresh</strong>. Choose <strong>Done</strong> to apply them.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/metrics-settings-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/metrics-settings-light.webp" alt="The settings for a bar chart object with its label, SQL, axes and refresh rate" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>An object's settings.</figcaption></figure>
+<h3 id="metrics-links">Links and inputs<a class="anchor" href="#metrics-links" aria-label="Link to this section">#</a></h3>
+<p>Drag from a control's round handle to an object to link them. When the control sends its value (on Enter, when editing ends, when the value changes, or on an event), linked objects run again. In their queries, write <code>$name</code> for the value of the linked control called <em>name</em>:</p>
+<div class="code"><pre aria-label="SQL"><code><span class="tok-k">SELECT</span> <span class="tok-k">count</span>(*) <span class="tok-k">AS</span> tables
+<span class="tok-k">FROM</span> pg_class
+<span class="tok-k">WHERE</span> relname <span class="tok-k">LIKE</span> <span class="tok-n">$pattern</span></code></pre></div>
+<p>Values are bound as parameters, so typing into an input can never change the query. For the rare case where a value must be SQL, such as a column to sort by, a control can be set to <strong>Insert as SQL text</strong>.</p>
+<h3 id="metrics-safety">Safe Mode on the board<a class="anchor" href="#metrics-safety" aria-label="Link to this section">#</a></h3>
+<p>Boards run on connections of their own, never your workspace's, and refreshing pauses while the board's tab isn't showing. An object is never started again while its last run is still going. A query that changes data never runs on a schedule while Safe Mode is on; refreshed by hand, it asks with the level and password of the connection it runs on.</p>
+<p>To put a chart from the SQL editor on a board, choose <strong>Add to Metrics Board</strong> in its Chart view.</p>
+
+<nav class="pager" aria-label="Chapters"><a class="prev" href="safety.html" rel="prev"><span class="dir">Previous</span><span class="t">Stay safe</span></a><a class="next" href="settings.html" rel="next"><span class="dir">Next</span><span class="t">Settings</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#process-list">Process list</a></li><li class="h2"><a href="#user-management">User management</a></li><li class="h2"><a href="#search-in-database">Search in database</a></li><li class="h2"><a href="#er-diagram">ER diagram</a></li><li class="h3"><a href="#diagram-navigate">Move around</a></li><li class="h3"><a href="#diagram-edit">Edit from the diagram</a></li><li class="h3"><a href="#diagram-export">Export the diagram</a></li><li class="h2"><a href="#backup-and-restore">Backup and restore</a></li><li class="h3"><a href="#backup">Back up a database</a></li><li class="h3"><a href="#restore">Restore a backup</a></li><li class="h2"><a href="#import">Import</a></li><li class="h3"><a href="#import-csv-json">CSV and JSON</a></li><li class="h3"><a href="#import-sql">SQL dumps</a></li><li class="h2"><a href="#export">Export</a></li><li class="h2"><a href="#background-jobs">Background jobs and notifications</a></li><li class="h2"><a href="#metrics-board">Metrics Board</a></li><li class="h3"><a href="#metrics-boards">Boards</a></li><li class="h3"><a href="#metrics-objects">Objects</a></li><li class="h3"><a href="#metrics-settings">Settings and refresh</a></li><li class="h3"><a href="#metrics-links">Links and inputs</a></li><li class="h3"><a href="#metrics-safety">Safe Mode on the board</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

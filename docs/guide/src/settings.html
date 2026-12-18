@@ -1,0 +1,141 @@
+<h1>Settings</h1>
+<p class="lead">Settings slide up over the window when you press [[Ctrl+,]]. Every option applies the moment you change it, and Rowan remembers it; there's nothing to save.</p>
+
+<h2 id="use-settings">Use Settings</h2>
+<ul>
+  <li>Press [[Ctrl+,]], or choose <strong>Settings…</strong> from the menu.</li>
+  <li>Choose a category on the left: <strong>General</strong>, <strong>Table</strong>, <strong>Editor</strong>, <strong>Fonts &amp; Colors</strong>, <strong>Security</strong>, <strong>Connections</strong>, <strong>Keymap</strong> or <strong>About</strong>.</li>
+  <li>To find an option, press [[Ctrl+F]] and type in <strong>Search settings</strong>. Only matching options show, on every page.</li>
+  <li>Choose <strong>Done</strong> or press [[Esc]] to close Settings. The toolbar stays live while it's open.</li>
+</ul>
+{{tip: Options that belong to one connection, such as Safe Mode, Read-only and its tag, are in the connection's own form, not here. See <a href="connections.html#create-a-connection">Create a connection</a>.}}
+
+<h2 id="general">General</h2>
+{{fig settings-0|The General page of Settings with Application, CSV File and Connections sections|Settings &gt; General.}}
+<h3 id="general-application">Application</h3>
+<dl class="options">
+  <dt>Reopen closed workspaces at startup</dt><dd>Opens the windows and workspaces you had open last time. When off, Rowan opens to the connection list.</dd>
+  <dt>Ctrl+T to open</dt><dd>Whether [[Ctrl+T]] opens an <strong>SQL Editor</strong> or an <strong>Empty Tab</strong>. An empty tab is filled by the next table you open.</dd>
+  <dt>Database stack names</dt><dd>Shows each workspace's name beside its icon in the database stack. When off, the stack is a narrow strip of icons.</dd>
+</dl>
+<h3 id="general-csv">CSV File</h3>
+<p>How CSV is written when you export results, use Copy as CSV, and where the export wizard starts.</p>
+<dl class="options">
+  <dt>Delimiter</dt><dd>Tab, comma or semicolon.</dd>
+  <dt>Quote</dt><dd><strong>If needed</strong>, <strong>Always "</strong>, <strong>Always '</strong> or <strong>Never</strong>. NULL stays an empty field either way. With Never, a value holding the delimiter, a quote or a line break will break the file.</dd>
+  <dt>Line break</dt><dd><code>\n</code>, <code>\r\n</code> or <code>\r</code>. Copy as CSV always uses <code>\n</code>.</dd>
+  <dt>Decimal</dt><dd>A period or a comma, for numbers. Excel in much of Europe wants a comma.</dd>
+</dl>
+<h3 id="general-connections">Connections</h3>
+<dl class="options">
+  <dt>Keep connection alive</dt><dd>Pings every 30 seconds, so idle connections aren't dropped and a lost one shows at once.</dd>
+  <dt>Query timeout</dt><dd>Seconds before Rowan offers to reconnect when the server doesn't answer. Leave it empty for 300, or enter 0 to never ask. Needs Keep connection alive.</dd>
+</dl>
+
+<h2 id="table">Table</h2>
+{{fig settings-1|The Table page of Settings with Data Rendering and Values sections|Settings &gt; Table: how data shows and is counted.}}
+<h3 id="table-rendering">Data Rendering</h3>
+<dl class="options">
+  <dt>Alternating row background colors</dt><dd>Faint stripes on every other row.</dd>
+  <dt>Auto hide table scrollers</dt><dd>When off, a grid's scroll bars stay in view.</dd>
+  <dt>Count rows exactly</dt><dd><strong>Only when asked</strong>, <strong>Always</strong>, or for tables under a size, such as <strong>Under 100,000 rows</strong>. Bigger tables show an estimate; click it to count.</dd>
+  <dt>Convert PostGIS geometry to WKT</dt><dd>Shows geometry as text such as <code>POINT(1 2)</code>, not hex.</dd>
+</dl>
+<h3 id="table-values">Values</h3>
+<dl class="options">
+  <dt>Rows per page</dt><dd>How many rows Rowan fetches at a time, for tables and query results.</dd>
+  <dt>Time zone</dt><dd><strong>Server</strong> shows timestamps as the server sends them; <strong>Local</strong> converts those that carry a zone to your computer's.</dd>
+  <dt>Full timestamps</dt><dd>Adds fractions of a second and the offset.</dd>
+  <dt>Thousands separators</dt><dd>For whole numbers and numerics. Copy and export keep the plain number.</dd>
+  <dt>Booleans</dt><dd><strong>Checkbox</strong> or <strong>true / false</strong> text.</dd>
+  <dt>Long text</dt><dd><strong>Show in full</strong>, or cut after a number of characters. The row detail and copy always give it in full.</dd>
+  <dt>Pin primary key</dt><dd>Keeps the primary key at the left while you scroll. Any column can be pinned from its header's menu.</dd>
+  <dt>Default sort</dt><dd>For tables you haven't sorted: <strong>Primary key, ascending</strong>, <strong>Primary key, descending</strong>, or <strong>None, as stored</strong>.</dd>
+  <dt>Row detail search</dt><dd><strong>Fuzzy</strong> (<code>ordli</code> finds <code>order_lines</code>) or <strong>Contains</strong>.</dd>
+  <dt>Pretty JSON</dt><dd>Indents JSON in the row detail and Quick Look.</dd>
+</dl>
+<h3 id="table-filters">Filters</h3>
+{{fig settings-1-end|The lower part of the Table page with the Filters section|Filter defaults, at the bottom of the Table page.}}
+<dl class="options">
+  <dt>Filter column</dt><dd>Where a new filter starts: <strong>Primary key</strong>, <strong>Any column</strong> or <strong>Raw SQL</strong>.</dd>
+  <dt>Filter operator</dt><dd><strong>=</strong> or <strong>Contains</strong>.</dd>
+  <dt>Column order</dt><dd>In the filter's column menu: <strong>Table order</strong> or <strong>By name</strong>.</dd>
+  <dt>Filter bar</dt><dd><strong>Remember per table</strong>, <strong>Always show</strong> or <strong>Always hide</strong>. Remembered tables keep their filters too.</dd>
+</dl>
+
+<h2 id="editor">Editor</h2>
+{{fig settings-2|The Editor page of Settings with SQL Editor options|Settings &gt; Editor.}}
+<h3 id="editor-sql">SQL Editor</h3>
+<dl class="options">
+  <dt>Automatically save queries while editing</dt><dd>A saved query's file is written as you type, with no dot on its tab.</dd>
+  <dt>Results</dt><dd>For a run with more than one statement: <strong>Split into Tabs</strong> or <strong>Append in One Tab</strong>.</dd>
+  <dt>Return on error</dt><dd>Stops at the first statement that fails.</dd>
+  <dt>Key binding</dt><dd><strong>Standard</strong> or <strong>Vim</strong>. See <a href="sql-editor.html#vim">Vim mode</a>. With Vim on, more options appear: <strong>Vim: use the system clipboard</strong>, <strong>Vim: Ctrl+D and Ctrl+U scroll</strong>, <strong>Vim: Ctrl+R redoes</strong>, and <strong>Vim settings file</strong>, whose <strong>Open rowan.vimrc</strong> button opens the file.</dd>
+  <dt>Indent width</dt><dd>2, 4, 6 or 8 spaces.</dd>
+  <dt>Indent with spaces</dt><dd>When off, [[Tab]] types a real tab.</dd>
+  <dt>Auto-close brackets</dt><dd>Quotes too. Typing the closing one steps past it.</dd>
+  <dt>Highlight current line</dt><dd>A faint band behind the line with the cursor.</dd>
+  <dt>Show invisible characters</dt><dd>Spaces, tabs and line ends, drawn faintly.</dd>
+  <dt>Suggest while typing</dt><dd>Opens suggestions as you type. [[Ctrl+Space]] shows them anytime.</dd>
+  <dt>Suggestion keyword case</dt><dd><strong>UPPER</strong>, <strong>lower</strong> or <strong>As Typed</strong>.</dd>
+  <dt>Accept suggestions with</dt><dd><strong>Enter or Tab</strong>, <strong>Enter</strong>, or <strong>Tab</strong>. A list that opens by itself always takes Tab.</dd>
+</dl>
+{{fig settings-2-end|The lower part of the Editor page with Format SQL and Query Parameters sections|Format SQL and Query Parameters, at the bottom of the Editor page.}}
+<h3 id="editor-format">Format SQL</h3>
+<dl class="options">
+  <dt>Indent type</dt><dd><strong>Standard</strong>, <strong>Tabular Left</strong> or <strong>Tabular Right</strong>. Tabular always indents 10 spaces.</dd>
+  <dt>Keyword case</dt><dd><strong>UPPER</strong>, <strong>lower</strong> or <strong>As Typed</strong>.</dd>
+  <dt>Commas</dt><dd><strong>Trailing</strong> ends a line with the comma; <strong>Leading</strong> starts the next.</dd>
+</dl>
+<h3 id="editor-params">Query Parameters</h3>
+<dl class="options">
+  <dt>Enable query params</dt><dd>Placeholders ask for a value before running; values are bound, never pasted in.</dd>
+  <dt>Format</dt><dd><code>:id</code>, <code>%id%</code>, <code>?</code>, <code>${id}</code>, <code>$id</code> or <code>&#123;&#123;id&#125;&#125;</code>.</dd>
+  <dt>Look inside quoted strings</dt><dd>Finds placeholders in <code>'…'</code> too; the value goes in escaped.</dd>
+</dl>
+
+<h2 id="fonts-and-colors">Fonts &amp; Colors</h2>
+{{fig settings-3|The Fonts and Colors page with Theme, Accent color, Density and font settings|Settings &gt; Fonts &amp; Colors.}}
+<h3 id="fonts-theme">Theme</h3>
+<dl class="options">
+  <dt>Theme</dt><dd><strong>System</strong> follows Windows; or choose <strong>Light</strong> or <strong>Dark</strong>.</dd>
+  <dt>Accent color</dt><dd>Blue, Purple, Pink, Red, Orange, Green or Graphite, for selections, focus and buttons.</dd>
+  <dt>Density</dt><dd><strong>Comfortable</strong>, or <strong>Compact</strong> to fit more rows in the grid and sidebar.</dd>
+  <dt>Translucent sidebar</dt><dd>The sidebar shows a hint of your desktop through it. Needs Windows 11 with transparency effects on; otherwise it's a solid color.</dd>
+</dl>
+{{fig mica|The left sidebar with the Windows 11 translucent backdrop behind its items|With Translucent sidebar on, Windows 11 tints the sidebar with your desktop.|narrow}}
+<h3 id="fonts-fonts">Fonts</h3>
+<dl class="options">
+  <dt>SQL Editor</dt><dd>The editor's font and size. [[Ctrl+=]] and [[Ctrl+-]] zoom from this size.</dd>
+  <dt>Data Table</dt><dd>The grid's font and size, and its <strong>Cell padding</strong>: space at each side of a value. Rows grow to fit a bigger size.</dd>
+  <dt>Sidebar</dt><dd>The font and size for items, queries and history, and <strong>Padding</strong>: extra room above and below each row.</dd>
+</dl>
+<h3 id="fonts-colors">Colors</h3>
+{{fig settings-3-end|The Colors section with swatches for modified, new and deleted rows|Tints for staged edits, with a hex field and Reset for each.}}
+<p><strong>Modified rows</strong>, <strong>New rows</strong> and <strong>Deleted rows</strong> set the tints for staged edits. Pick a swatch or type a hex color; <strong>Reset</strong> puts one back. <strong>Restore Defaults</strong> puts every font, size, padding and tint back, and leaves the theme and accent as they are.</p>
+
+<h2 id="security">Security</h2>
+{{fig settings-4|The Security page with Safe Mode and Passcode sections|Settings &gt; Security.}}
+<dl class="options">
+  <dt>Default Safe Mode for new connection</dt><dd>The level new connections start with. See <a href="safety.html#safe-mode">Safe Mode</a>.</dd>
+  <dt>Confirm writes without WHERE</dt><dd>Asks before an UPDATE or DELETE changes every row.</dd>
+  <dt>Statement timeout</dt><dd>15 seconds, 30 seconds, 1 minute, 5 minutes, or Never. The server stops a runaway query. Doesn't apply to exports.</dd>
+  <dt>Enable passcode</dt><dd>Asks for it when Rowan opens and after it's been away. Queries keep running while locked. <strong>Change Passcode…</strong> changes it.</dd>
+  <dt>Auto lock if away for</dt><dd>1 minute, 5 minutes, 1 hour or 5 hours.</dd>
+</dl>
+
+<h2 id="connections">Connections</h2>
+<h3 id="connection-sources">Connection Sources</h3>
+<p>Where the welcome window's connections come from. <strong>Local</strong> is this computer. <strong>Add Source…</strong> adds a folder, for example one in Dropbox or OneDrive that your team shares; its connections appear in the welcome list under a group with the source's name.</p>
+<ul>
+  <li>Rename a source in place, change its <strong>Folder…</strong>, or <strong>Remove</strong> it. Removing takes it off the list; its folder and files stay where they are.</li>
+  <li>A connection is kept in the file of the group it's in, so dragging a connection into or out of a source's group moves it between files.</li>
+</ul>
+<h3 id="queries-and-history">Queries and History</h3>
+<p>The folder that holds your saved queries (its <code>Queries</code> folder), your history and your open tabs. Choose <strong>Choose…</strong>, or type a path and press [[Enter]], to move them, for example to a synced folder. If the new folder has none of its own, what's there now moves along. <strong>Restore Default</strong> goes back to Rowan's own folder.</p>
+
+<h2 id="keymap">Keymap</h2>
+<p>Every command and its shortcut, by area, with a search field. Click a shortcut to change it. See <a href="shortcuts.html#change-shortcuts">Change a shortcut</a>.</p>
+
+<h2 id="about">About</h2>
+<p>Rowan's version and build date, <strong>Copy Build Info</strong> for bug reports, and links to Rowan's <strong>Website</strong> and the <strong>Third-Party Licenses</strong>. See <a href="about.html">About Rowan</a>.</p>

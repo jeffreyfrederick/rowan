@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit data · Rowan User Guide</title>
+<meta name="description" content="Stage changes, preview the SQL, then commit.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter"><a href="get-started.html"><span class="num">1</span><span>Get started</span></a></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter"><a href="workspace.html"><span class="num">3</span><span>The workspace</span></a></li><li class="chapter"><a href="browse-data.html"><span class="num">4</span><span>Browse data</span></a></li><li class="chapter current"><a href="edit-data.html" aria-current="page"><span class="num">5</span><span>Edit data</span></a><ol class="sections"><li><a href="#how-changes-are-staged">How changes are staged</a></li><li><a href="#edit-cells">Edit cells</a></li><li><a href="#rows">Insert, duplicate, paste and delete rows</a></li><li><a href="#code-preview">The code preview</a></li><li><a href="#commit-and-discard">Commit and discard</a></li><li><a href="#undo">Undo and redo</a></li><li><a href="#no-primary-key">Tables without a primary key</a></li></ol></li><li class="chapter"><a href="structure.html"><span class="num">6</span><span>Structure</span></a></li><li class="chapter"><a href="sql-editor.html"><span class="num">7</span><span>Write SQL</span></a></li><li class="chapter"><a href="safety.html"><span class="num">8</span><span>Stay safe</span></a></li><li class="chapter"><a href="tools.html"><span class="num">9</span><span>Tools</span></a></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter"><a href="shortcuts.html"><span class="num">11</span><span>Keyboard shortcuts</span></a></li><li class="chapter"><a href="troubleshooting.html"><span class="num">12</span><span>Troubleshooting and FAQ</span></a></li><li class="chapter"><a href="about.html"><span class="num">13</span><span>About Rowan</span></a></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 5</p>
+<h1>Edit data</h1>
+<p class="lead">Change values right in the grid, add and delete rows, then look over exactly what Rowan will send before you commit it all at once.</p>
+
+<h2 id="how-changes-are-staged">How changes are staged<a class="anchor" href="#how-changes-are-staged" aria-label="Link to this section">#</a></h2>
+<p>When you edit a cell, add a row or delete one, nothing is written to the database yet. The change is <em>staged</em>: Rowan keeps it, tints it in the grid, and adds it to the workspace's pending changes.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/edits-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/edits-light.webp" alt="The grid with a new row at the top in green, an edited note in orange and a deleted row struck through in red" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Staged changes: a new row (green), an edited cell (orange) and a deleted row (red, struck through).</figcaption></figure>
+<p>While you have staged changes, the toolbar shows <strong>Discard</strong>, <strong>Preview</strong> and <strong>Commit</strong>.</p>
+<figure class="small" style="--w: 642px"><span class="frame"><picture><source data-dark srcset="images/edit-commit-control-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/edit-commit-control-light.webp" alt="The Discard, Preview and Commit buttons in the toolbar" width="640" height="52" loading="lazy" decoding="async"></picture></span><figcaption>The commit control appears only while something is pending.</figcaption></figure>
+<p>When you commit, Rowan sends every staged change in one transaction, as parameterized statements. If any statement fails, the whole transaction is rolled back and nothing changes; Rowan shows which statement failed so you can fix it and try again.</p>
+<p>Staged changes cover everything in the workspace: rows in every table tab and split pane, editable query results, and <a href="structure.html">structure changes</a>. They survive switching tabs, so you can edit several tables and commit them together.</p>
+<div class="callout tip" role="note"><span class="label">Tip</span><p>To change the tint colors for new, modified and deleted rows, open <a href="settings.html#fonts-and-colors">Settings &gt; Fonts &amp; Colors</a>.</p></div>
+
+<h2 id="edit-cells">Edit cells<a class="anchor" href="#edit-cells" aria-label="Link to this section">#</a></h2>
+<ol class="steps">
+  <li>Double-click a cell, or select it and press <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd>, or just start typing.</li>
+  <li>Type the new value.</li>
+  <li>Press <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd> to keep it, or <kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd> to cancel. <kbd class="keys" aria-label="Tab"><kbd class="key">Tab</kbd></kbd> keeps it and moves to the next cell in the row.</li>
+</ol>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/edit-cell-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/edit-cell-light.webp" alt="A note cell open for editing in the grid" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Editing a cell in place. The edit is staged when you press Enter.</figcaption></figure>
+<p>To toggle a boolean, click its checkbox or press <kbd class="keys" aria-label="Space"><kbd class="key">Space</kbd></kbd>. To edit a long value, use <a href="browse-data.html#quick-look">Quick Look</a> (<kbd class="keys" aria-label="Ctrl+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd>) or the <a href="browse-data.html#row-detail">right sidebar</a>.</p>
+
+<h3 id="set-value">Set Value and the date picker<a class="anchor" href="#set-value" aria-label="Link to this section">#</a></h3>
+<p>Some values can't be typed as text. Press <kbd class="keys" aria-label="Alt+Enter"><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd>, <kbd class="keys" aria-label="Alt"><kbd class="key">Alt</kbd></kbd>-click a cell, or right-click it and choose <strong>Set Value</strong>. The menu offers only what fits the column:</p>
+<figure class="narrow" style="--w: 382px"><span class="frame"><picture><source data-dark srcset="images/set-value-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/set-value-light.webp" alt="The Set Value menu open on a created_at cell, offering NULL, DEFAULT, NOW() and Choose Date" width="380" height="272" loading="lazy" decoding="async"></picture></span><figcaption>Set Value on a timestamp. NULL is dimmed because the column doesn't allow it.</figcaption></figure>
+<dl class="options">
+  <dt>EMPTY</dt><dd>An empty string, for text columns.</dd>
+  <dt>NULL</dt><dd>No value. Dimmed when the column is NOT NULL.</dd>
+  <dt>DEFAULT</dt><dd>The column's default, as the server works it out when you commit.</dd>
+  <dt>NOW()</dt><dd>For date and time columns, the current time as the server sees it when you commit.</dd>
+  <dt>Choose Date…</dt><dd>For date and time columns, a calendar with the time below it. <strong>Now</strong> picks the current moment; <kbd class="keys" aria-label="Page Up"><kbd class="key">Page Up</kbd></kbd> and <kbd class="keys" aria-label="Page Down"><kbd class="key">Page Down</kbd></kbd> change month.</dd>
+  <dt>Add a File…</dt><dd>For binary columns, loads a file's contents into the cell.</dd>
+</dl>
+<p>DEFAULT and NOW() are sent as SQL keywords, never as text. With several cells selected, the value goes into all of them.</p>
+
+<h2 id="rows">Insert, duplicate, paste and delete rows<a class="anchor" href="#rows" aria-label="Link to this section">#</a></h2>
+<dl class="options">
+  <dt>Add a row</dt><dd>Press <kbd class="keys" aria-label="Ctrl+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd>, click <strong>+</strong> in the bottom bar, or double-click below the last row. The new row appears at the top. Columns the server fills in, such as identity keys, read <em>generated</em>; columns you must fill in read <em>required</em>.</dd>
+  <dt>Duplicate rows</dt><dd>Select rows and press <kbd class="keys" aria-label="Ctrl+D"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">D</kbd></kbd>. The copies are staged as new rows, with their keys and generated columns left for the server.</dd>
+  <dt>Paste rows</dt><dd><kbd class="keys" aria-label="Ctrl+V"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">V</kbd></kbd> pastes rows from the clipboard as new rows. Copy them from Rowan or from a spreadsheet, with the columns in table order.</dd>
+  <dt>Paste into cells</dt><dd><kbd class="keys" aria-label="Ctrl+Shift+V"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">V</kbd></kbd> pastes into the selected cells instead, changing them.</dd>
+  <dt>Delete rows</dt><dd>Select rows and press <kbd class="keys" aria-label="Delete"><kbd class="key">Delete</kbd></kbd>. They stay visible, struck through, until you commit. To take a delete back, right-click and choose <strong>Restore Row</strong>, or delete the row again.</dd>
+</dl>
+
+<h2 id="code-preview">The code preview<a class="anchor" href="#code-preview" aria-label="Link to this section">#</a></h2>
+<p>Before you commit, you can see the exact SQL Rowan will send. Click <strong>Preview</strong> in the toolbar, or press <kbd class="keys" aria-label="Ctrl+Shift+P"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">P</kbd></kbd>.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/preview-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/preview-light.webp" alt="The code preview popover showing BEGIN, three UPDATE statements with their values, and COMMIT" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The code preview: every statement, in BEGIN … COMMIT, grouped by table, with each statement's values beside it.</figcaption></figure>
+<ul>
+  <li>Statements are grouped by table with a summary, such as <code>-- public.orders: 3 updated</code>. Structure changes come first, then rows.</li>
+  <li>Each statement's values are listed beside it as <code>$1</code>, <code>$2</code> and so on, because that's how they're sent.</li>
+  <li>What the preview shows is exactly what's sent; nothing is added or rewritten later.</li>
+  <li>Statements that PostgreSQL can't run inside a transaction, such as <code>CREATE INDEX CONCURRENTLY</code>, are listed after the commit, and the preview says so.</li>
+</ul>
+<p>From the preview you can <strong>Discard</strong>, <strong>Commit</strong>, or choose <strong>Open in Window</strong> to keep the preview in a window of its own. That window follows every edit, undo and discard as you make them, and you can commit from there too. Press <kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd> or <kbd class="keys" aria-label="Ctrl+Shift+P"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">P</kbd></kbd> again to put the popover away.</p>
+<figure style="--w: 934px"><span class="frame"><picture><source data-dark srcset="images/preview-window-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/preview-window-light.webp" alt="The code preview in a window of its own, over the grid, listing three UPDATE statements between BEGIN and COMMIT" width="932" height="584" loading="lazy" decoding="async"></picture></span><figcaption>The code preview in its own window. It stays open while you keep editing.</figcaption></figure>
+
+<h2 id="commit-and-discard">Commit and discard<a class="anchor" href="#commit-and-discard" aria-label="Link to this section">#</a></h2>
+<ul>
+  <li>To commit, click <strong>Commit</strong> or press <kbd class="keys" aria-label="Ctrl+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd>. Every staged change in the workspace is sent in one transaction.</li>
+  <li>To throw everything away, click <strong>Discard</strong> or press <kbd class="keys" aria-label="Ctrl+Shift+Delete"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Delete</kbd></kbd>.</li>
+</ul>
+<p>If a commit fails, Rowan rolls it back, opens the preview with the failed statement tinted, and offers <strong>Show Row</strong> to take you to the row that caused it. Your staged changes are still there to fix.</p>
+<p>Every commit is also written to <a href="sql-editor.html#history">History</a> with its statements, its values and, for updates and deletes, what each row held before (<code>-- was: status = 'paid'</code>). If you ever need to put a change back by hand, the old values are there.</p>
+<div class="callout note" role="note"><span class="label">Note</span><p>If the connection uses Safe Mode, Rowan asks before the commit is sent, and may ask for the database password. See <a href="safety.html#safe-mode">Safe Mode</a>.</p></div>
+
+<h2 id="undo">Undo and redo<a class="anchor" href="#undo" aria-label="Link to this section">#</a></h2>
+<p>Press <kbd class="keys" aria-label="Ctrl+Z"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Z</kbd></kbd> to undo the last staged change, and <kbd class="keys" aria-label="Ctrl+Shift+Z"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Z</kbd></kbd> or <kbd class="keys" aria-label="Ctrl+Y"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Y</kbd></kbd> to redo it. Undo covers cell edits, new, duplicated, pasted and deleted rows, and structure changes, in the order you made them. Once you've committed, the changes are in the database; use History's old values to reverse one.</p>
+
+<h2 id="no-primary-key">Tables without a primary key<a class="anchor" href="#no-primary-key" aria-label="Link to this section">#</a></h2>
+<p>Rowan only edits rows it can identify for certain, and that takes a primary key. A table without one opens read-only, with a note above the grid:</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/no-key-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/no-key-light.webp" alt="The newsletter_signups table with a note saying it has no primary key and is read-only" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>A table without a primary key can be browsed, filtered and exported, but not edited in the grid.</figcaption></figure>
+<p>You can still browse, filter, copy and export its rows, and change them with SQL in the editor. To make the table editable, add a primary key in its <a href="structure.html#columns-and-keys">Structure view</a>.</p>
+
+<nav class="pager" aria-label="Chapters"><a class="prev" href="browse-data.html" rel="prev"><span class="dir">Previous</span><span class="t">Browse data</span></a><a class="next" href="structure.html" rel="next"><span class="dir">Next</span><span class="t">Structure</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#how-changes-are-staged">How changes are staged</a></li><li class="h2"><a href="#edit-cells">Edit cells</a></li><li class="h3"><a href="#set-value">Set Value and the date picker</a></li><li class="h2"><a href="#rows">Insert, duplicate, paste and delete rows</a></li><li class="h2"><a href="#code-preview">The code preview</a></li><li class="h2"><a href="#commit-and-discard">Commit and discard</a></li><li class="h2"><a href="#undo">Undo and redo</a></li><li class="h2"><a href="#no-primary-key">Tables without a primary key</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

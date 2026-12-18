@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting and FAQ · Rowan User Guide</title>
+<meta name="description" content="Connection errors, files, performance and reporting a bug.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter"><a href="get-started.html"><span class="num">1</span><span>Get started</span></a></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter"><a href="workspace.html"><span class="num">3</span><span>The workspace</span></a></li><li class="chapter"><a href="browse-data.html"><span class="num">4</span><span>Browse data</span></a></li><li class="chapter"><a href="edit-data.html"><span class="num">5</span><span>Edit data</span></a></li><li class="chapter"><a href="structure.html"><span class="num">6</span><span>Structure</span></a></li><li class="chapter"><a href="sql-editor.html"><span class="num">7</span><span>Write SQL</span></a></li><li class="chapter"><a href="safety.html"><span class="num">8</span><span>Stay safe</span></a></li><li class="chapter"><a href="tools.html"><span class="num">9</span><span>Tools</span></a></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter"><a href="shortcuts.html"><span class="num">11</span><span>Keyboard shortcuts</span></a></li><li class="chapter current"><a href="troubleshooting.html" aria-current="page"><span class="num">12</span><span>Troubleshooting and FAQ</span></a><ol class="sections"><li><a href="#connection-errors">Connection errors</a></li><li><a href="#ssh-errors">SSH errors</a></li><li><a href="#files">Where Rowan keeps its files</a></li><li><a href="#performance">Performance tips</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#report-a-bug">Report a bug</a></li></ol></li><li class="chapter"><a href="about.html"><span class="num">13</span><span>About Rowan</span></a></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 12</p>
+<h1>Troubleshooting and FAQ</h1>
+<p class="lead">Answers to common questions, what Rowan's error messages mean, where it keeps your files, and how to report a problem.</p>
+
+<h2 id="connection-errors">Connection errors<a class="anchor" href="#connection-errors" aria-label="Link to this section">#</a></h2>
+<p>Rowan reports why a connection failed in plain words. See <a href="connections.html#troubleshooting-connections">If a connection fails</a> for the common messages and what to check. A few more situations:</p>
+<dl class="options">
+  <dt>Connection lost</dt><dd>The network dropped, the server restarted, or an idle connection was cut. The status pill says so; choose <strong>Reconnect</strong>, or press <kbd class="keys" aria-label="Ctrl+Shift+R"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">R</kbd></kbd>. Turn on <strong>Keep connection alive</strong> in Settings &gt; General to stop idle connections being dropped.</dd>
+  <dt>The server is taking too long to respond</dt><dd>A query has had no answer for the query timeout. Choose <strong>Wait</strong> if it's just slow, or <strong>Reconnect</strong> if the connection may be gone. After reconnecting, check whether the query ran before running it again.</dd>
+  <dt>Statements stop after 30 seconds</dt><dd>That's the statement timeout. Change it in <a href="settings.html#security">Settings &gt; Security</a>, or run <code>SET statement_timeout</code> in the editor for one session.</dd>
+  <dt>The password command failed</dt><dd>With <strong>Command Line</strong> as the password source, the command must print the password on its first line within 20 seconds. Rowan shows its exit code; the <a href="#script-log">SSH &amp; Bash script log</a> has its error output.</dd>
+</dl>
+
+<h2 id="ssh-errors">SSH errors<a class="anchor" href="#ssh-errors" aria-label="Link to this section">#</a></h2>
+<p>For an SSH connection, <strong>Test</strong> reports the SSH step and the PostgreSQL step separately. <strong>Show Details</strong> lists each step of the SSH sign-in.</p>
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>Message</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>Couldn't find the host <em>name</em>.</td><td>The SSH host name doesn't resolve. Check its spelling, your network and VPN.</td></tr>
+    <tr><td><em>Host</em> refused the connection on port 22.</td><td>Nothing is listening there. Check the SSH port, and that the SSH server is running.</td></tr>
+    <tr><td><em>Host</em> didn't answer on port 22 within the time.</td><td>A firewall may be dropping the connection, or the host is down.</td></tr>
+    <tr><td><em>Host</em> didn't answer as an SSH server.</td><td>Something else is on that port. Check the port number.</td></tr>
+    <tr><td><em>Host</em> only signs in with a key.</td><td>Set <strong>Sign In With</strong> to <strong>Key</strong>, and pick the key, or leave it empty to use your agent and usual keys.</td></tr>
+    <tr><td><em>Host</em> doesn't take keys; it signs in with a password.</td><td>Set <strong>Sign In With</strong> to <strong>Password</strong>.</td></tr>
+    <tr><td>The SSH password for <em>user</em> was turned down.</td><td>Check the SSH user and password.</td></tr>
+    <tr><td>The key <em>file</em> couldn't be read.</td><td>The key needs its passphrase, or the passphrase is wrong.</td></tr>
+    <tr><td>The server turned down the key <em>file</em>.</td><td>The key isn't authorized for that SSH user on the server.</td></tr>
+    <tr><td>No key signed in.</td><td>None of the keys in your agent, <code>~/.ssh/config</code> or the usual places was accepted.</td></tr>
+    <tr><td>The host key for <em>host</em> has changed.</td><td>The server's key isn't the one Rowan saved. See <a href="connections.html#changed-host-key">If a host key changes</a>.</td></tr>
+    <tr><td>The host key is marked revoked.</td><td>Your <code>known_hosts</code> marks this key as revoked, so Rowan won't connect.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="script-log">The SSH &amp; Bash script log<a class="anchor" href="#script-log" aria-label="Link to this section">#</a></h3>
+<p>For stubborn problems, choose <strong>Help &gt; Enable SSH &amp; Bash Script Log</strong>, try again, then choose <strong>Help &gt; Show SSH &amp; Bash Script Log</strong>. The log lists each SSH step and its result, and each password command's exit code and error output. It never contains a password.</p>
+
+<h2 id="files">Where Rowan keeps its files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
+<p>Rowan keeps its data in its own folder in your Windows profile: <code>%APPDATA%\Rowan\Rowan</code>. Right-click a saved query and choose <strong>Show in Explorer</strong> to open its <code>Queries</code> folder there.</p>
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>What</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td>Connections</td><td><code>connections.json</code> in Rowan's folder, plus the <code>connections.json</code> of any <a href="settings.html#connections">connection source</a> you've added. Passwords aren't in it.</td></tr>
+    <tr><td>Passwords and the passcode</td><td>Windows Credential Manager, under Rowan.</td></tr>
+    <tr><td>Saved queries</td><td>The <code>Queries</code> folder: one folder per connection, plus <code>All Connections</code>, as plain <code>.sql</code> files.</td></tr>
+    <tr><td>History and open tabs</td><td><code>history.sqlite</code>.</td></tr>
+    <tr><td>Metrics Boards</td><td><code>metrics-boards.json</code>.</td></tr>
+    <tr><td>Vim settings</td><td><code>rowan.vimrc</code>.</td></tr>
+    <tr><td>SSH host keys</td><td>Rowan's own <code>known_hosts</code> file. Your <code>~/.ssh/known_hosts</code> is read but never changed.</td></tr>
+    <tr><td>SSH &amp; Bash script log</td><td><code>ssh-and-script.log</code>, when turned on.</td></tr>
+  </tbody>
+</table></div>
+<p>To keep saved queries, history and open tabs somewhere else, such as a synced folder, change <strong>Queries and History</strong> in <a href="settings.html#connections">Settings &gt; Connections</a>. Rowan moves what's there for you.</p>
+<div class="callout tip" role="note"><span class="label">Tip</span><p>To move to a new PC, export your connections from the welcome window, and copy the <code>Queries</code> folder. See <a href="connections.html#import-and-export">Import and export connections</a>.</p></div>
+
+<h2 id="performance">Performance tips<a class="anchor" href="#performance" aria-label="Link to this section">#</a></h2>
+<ul>
+  <li><strong>Big tables are fine.</strong> Rowan pages by primary key, so scrolling and jumping through millions of rows stays quick. Tables without a usable key page by offset, which slows down deep into a huge table; a primary key helps.</li>
+  <li><strong>Counting is the slow part.</strong> Exact counts on huge tables take a full scan, so Rowan shows an estimate until you ask. Leave <strong>Count rows exactly</strong> at its default in Settings &gt; Table.</li>
+  <li><strong>Keep the row limit.</strong> The editor's row limit stops a careless <code>SELECT *</code> from fetching millions of rows. Raise it, or use <strong>Load More</strong>, when you need more.</li>
+  <li><strong>Many schemas?</strong> Turn on <strong>Lazy Load Items in Schema</strong> in the sidebar's <strong>⋯</strong> menu, so Rowan reads each schema's items only when you show it.</li>
+  <li><strong>Long-running work</strong>, like exports and backups, runs in the background on its own connection; there's no need to wait for it.</li>
+  <li><strong>Charts</strong> draw up to 100,000 rows. Group or filter in the query for more.</li>
+</ul>
+
+<h2 id="faq">Frequently asked questions<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
+<h3 id="faq-commit">Why didn't my edit change the database?<a class="anchor" href="#faq-commit" aria-label="Link to this section">#</a></h3>
+<p>Edits are staged until you commit them. Press <kbd class="keys" aria-label="Ctrl+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd> or click <strong>Commit</strong>. See <a href="edit-data.html#how-changes-are-staged">How changes are staged</a>.</p>
+<h3 id="faq-read-only">Why can't I edit this table?<a class="anchor" href="#faq-read-only" aria-label="Link to this section">#</a></h3>
+<p>It has no primary key, the connection is read-only, or it's a view. Rowan says which above the grid. For query results, double-click a cell to see why it can't be edited.</p>
+<h3 id="faq-other-databases">Does Rowan work with MySQL or SQLite?<a class="anchor" href="#faq-other-databases" aria-label="Link to this section">#</a></h3>
+<p>Not yet. Rowan is built for PostgreSQL, and works with anything that speaks the PostgreSQL protocol.</p>
+<h3 id="faq-lost-tab">I closed a tab by mistake.<a class="anchor" href="#faq-lost-tab" aria-label="Link to this section">#</a></h3>
+<p>Press <kbd class="keys" aria-label="Ctrl+Shift+T"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">T</kbd></kbd> to reopen it, with its text. Editor tabs are saved as you type.</p>
+<h3 id="faq-undo-commit">Can I undo a commit?<a class="anchor" href="#faq-undo-commit" aria-label="Link to this section">#</a></h3>
+<p>Not automatically, since it's in the database. History keeps every commit's statements and the old values of the rows it changed, so you can put them back by hand.</p>
+<h3 id="faq-theme">How do I switch between light and dark?<a class="anchor" href="#faq-theme" aria-label="Link to this section">#</a></h3>
+<p>Rowan follows Windows. To choose yourself, open <a href="settings.html#fonts-and-colors">Settings &gt; Fonts &amp; Colors</a> and set <strong>Theme</strong>.</p>
+
+<h2 id="report-a-bug">Report a bug<a class="anchor" href="#report-a-bug" aria-label="Link to this section">#</a></h2>
+<p>If something isn't right, we'd like to hear about it.</p>
+<ol class="steps">
+  <li>Choose <strong>Help &gt; Report Bug &amp; Feedback…</strong> (<kbd class="keys" aria-label="Ctrl+Shift+/"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">/</kbd></kbd>). Rowan opens a new issue in <a href="https://github.com/jeffreyfrederick/rowan/issues">Rowan's GitHub issues</a> with your build details already filled in. You need a GitHub account to post it.</li>
+  <li>Describe what you did, what you expected, and what happened instead. A screenshot helps.</li>
+</ol>
+<p>To copy the build details yourself, open <a href="settings.html#about">Settings &gt; About</a> and choose <strong>Copy Build Info</strong>. It copies Rowan's version and build date, the Qt version, your Windows version and the PostgreSQL client library version.</p>
+<div class="code"><pre aria-label="Text"><code>Rowan for Postgres 0.1.0 (built 2026-11-10)
+Qt 6.11.1
+Windows 11 Version 25H2 (x86_64)
+libpq 17.5</code></pre></div>
+
+<nav class="pager" aria-label="Chapters"><a class="prev" href="shortcuts.html" rel="prev"><span class="dir">Previous</span><span class="t">Keyboard shortcuts</span></a><a class="next" href="about.html" rel="next"><span class="dir">Next</span><span class="t">About Rowan</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#connection-errors">Connection errors</a></li><li class="h2"><a href="#ssh-errors">SSH errors</a></li><li class="h3"><a href="#script-log">The SSH &amp; Bash script log</a></li><li class="h2"><a href="#files">Where Rowan keeps its files</a></li><li class="h2"><a href="#performance">Performance tips</a></li><li class="h2"><a href="#faq">Frequently asked questions</a></li><li class="h3"><a href="#faq-commit">Why didn&#x27;t my edit change the database?</a></li><li class="h3"><a href="#faq-read-only">Why can&#x27;t I edit this table?</a></li><li class="h3"><a href="#faq-other-databases">Does Rowan work with MySQL or SQLite?</a></li><li class="h3"><a href="#faq-lost-tab">I closed a tab by mistake.</a></li><li class="h3"><a href="#faq-undo-commit">Can I undo a commit?</a></li><li class="h3"><a href="#faq-theme">How do I switch between light and dark?</a></li><li class="h2"><a href="#report-a-bug">Report a bug</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

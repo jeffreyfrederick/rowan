@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="Rowan PostgreSQL" version="1" kateversion="5.79" section="Database" extensions="*.sql" casesensitive="0" author="Jeffrey Scott Frederick" license="MIT OR Apache-2.0">
+  <highlighting>
+    <list name="keywords">
+      <item>add</item><item>all</item><item>alter</item><item>analyze</item><item>and</item><item>any</item>
+      <item>array</item><item>as</item><item>asc</item><item>begin</item><item>between</item><item>by</item>
+      <item>call</item><item>cascade</item><item>case</item><item>cast</item><item>check</item><item>close</item>
+      <item>coalesce</item><item>collate</item><item>column</item><item>comment</item><item>commit</item>
+      <item>concurrently</item><item>conflict</item><item>constraint</item><item>copy</item><item>create</item>
+      <item>cross</item><item>current_date</item><item>current_time</item><item>current_timestamp</item>
+      <item>current_user</item><item>cursor</item><item>database</item><item>declare</item><item>default</item>
+      <item>delete</item><item>desc</item><item>distinct</item><item>do</item><item>drop</item><item>else</item>
+      <item>end</item><item>except</item><item>exclude</item><item>execute</item><item>exists</item>
+      <item>explain</item><item>extension</item><item>false</item><item>fetch</item><item>filter</item>
+      <item>first</item><item>following</item><item>for</item><item>foreign</item><item>from</item><item>full</item>
+      <item>function</item><item>grant</item><item>group</item><item>having</item><item>if</item><item>ilike</item>
+      <item>in</item><item>index</item><item>inner</item><item>insert</item><item>intersect</item><item>interval</item>
+      <item>into</item><item>is</item><item>isnull</item><item>join</item><item>key</item><item>language</item>
+      <item>last</item><item>lateral</item><item>left</item><item>like</item><item>limit</item><item>listen</item>
+      <item>lock</item><item>materialized</item><item>natural</item><item>not</item><item>nothing</item>
+      <item>notify</item><item>notnull</item><item>null</item><item>nulls</item><item>offset</item><item>on</item>
+      <item>only</item><item>or</item><item>order</item><item>outer</item><item>over</item><item>partition</item>
+      <item>preceding</item><item>prepare</item><item>primary</item><item>procedure</item><item>range</item>
+      <item>recursive</item><item>references</item><item>reindex</item><item>release</item><item>rename</item>
+      <item>replace</item><item>returning</item><item>returns</item><item>revoke</item><item>right</item>
+      <item>role</item><item>rollback</item><item>row</item><item>rows</item><item>savepoint</item>
+      <item>schema</item><item>select</item><item>sequence</item><item>session_user</item><item>set</item>
+      <item>show</item><item>similar</item><item>some</item><item>start</item><item>symmetric</item>
+      <item>table</item><item>tablesample</item><item>temp</item><item>temporary</item><item>then</item>
+      <item>to</item><item>transaction</item><item>trigger</item><item>true</item><item>truncate</item>
+      <item>type</item><item>unbounded</item><item>union</item><item>unique</item><item>unlogged</item>
+      <item>update</item><item>user</item><item>using</item><item>vacuum</item><item>values</item><item>view</item>
+      <item>when</item><item>where</item><item>window</item><item>with</item><item>without</item>
+    </list>
+    <list name="types">
+      <item>bigint</item><item>bigserial</item><item>bit</item><item>boolean</item><item>bool</item>
+      <item>box</item><item>bytea</item><item>char</item><item>character</item><item>cidr</item><item>circle</item>
+      <item>date</item><item>decimal</item><item>double</item><item>float</item><item>float4</item>
+      <item>float8</item><item>inet</item><item>int</item><item>int2</item><item>int4</item><item>int8</item>
+      <item>integer</item><item>json</item><item>jsonb</item><item>line</item><item>lseg</item><item>macaddr</item>
+      <item>money</item><item>numeric</item><item>oid</item><item>path</item><item>point</item><item>polygon</item>
+      <item>precision</item><item>real</item><item>regclass</item><item>serial</item><item>smallint</item>
+      <item>smallserial</item><item>text</item><item>time</item><item>timestamp</item><item>timestamptz</item>
+      <item>tsquery</item><item>tsvector</item><item>uuid</item><item>varchar</item><item>varying</item>
+      <item>xml</item><item>zone</item>
+    </list>
+    <contexts>
+      <context name="Normal" attribute="Normal" lineEndContext="#stay">
+        <DetectSpaces/>
+        <keyword attribute="Keyword" context="#stay" String="keywords"/>
+        <keyword attribute="Data Type" context="#stay" String="types"/>
+        <Detect2Chars attribute="Comment" context="Line Comment" char="-" char1="-"/>
+        <Detect2Chars attribute="Comment" context="Block Comment" char="/" char1="*" beginRegion="Comment"/>
+        <RegExpr attribute="String" context="Escape String" String="[eE]'"/>
+        <DetectChar attribute="String" context="String" char="'"/>
+        <DetectChar attribute="Identifier" context="Quoted Identifier" char="&quot;"/>
+        <RegExpr attribute="String" context="Dollar String" String="\$([A-Za-z_][A-Za-z_0-9]*)?\$"/>
+        <RegExpr attribute="Number" context="#stay" String="\b[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?\b"/>
+        <RegExpr attribute="Function" context="#stay" String="\b[A-Za-z_][A-Za-z_0-9]*(?=\()"/>
+        <RegExpr attribute="Normal" context="#stay" String="[A-Za-z_][A-Za-z_0-9]*"/>
+      </context>
+      <context name="Line Comment" attribute="Comment" lineEndContext="#pop"/>
+      <context name="Block Comment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="Block Comment" char="/" char1="*" beginRegion="Comment"/>
+        <Detect2Chars attribute="Comment" context="#pop" char="*" char1="/" endRegion="Comment"/>
+      </context>
+      <context name="String" attribute="String" lineEndContext="#stay">
+        <Detect2Chars attribute="String" context="#stay" char="'" char1="'"/>
+        <DetectChar attribute="String" context="#pop" char="'"/>
+      </context>
+      <context name="Escape String" attribute="String" lineEndContext="#stay">
+        <Detect2Chars attribute="String" context="#stay" char="\" char1="'"/>
+        <Detect2Chars attribute="String" context="#stay" char="'" char1="'"/>
+        <DetectChar attribute="String" context="#pop" char="'"/>
+      </context>
+      <context name="Quoted Identifier" attribute="Identifier" lineEndContext="#stay">
+        <Detect2Chars attribute="Identifier" context="#stay" char="&quot;" char1="&quot;"/>
+        <DetectChar attribute="Identifier" context="#pop" char="&quot;"/>
+      </context>
+      <context name="Dollar String" attribute="String" lineEndContext="#stay" dynamic="false">
+        <RegExpr attribute="String" context="#pop" String="\$([A-Za-z_][A-Za-z_0-9]*)?\$"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="Data Type" defStyleNum="dsDataType"/>
+      <itemData name="Function" defStyleNum="dsFunction"/>
+      <itemData name="Identifier" defStyleNum="dsVariable"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Number" defStyleNum="dsDecVal"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="singleLine" start="--"/>
+      <comment name="multiLine" start="/*" end="*/" region="Comment"/>
+    </comments>
+    <keywords casesensitive="0"/>
+  </general>
+</language>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure · Rowan User Guide</title>
+<meta name="description" content="Columns, keys, indexes, triggers and other objects.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter"><a href="get-started.html"><span class="num">1</span><span>Get started</span></a></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter"><a href="workspace.html"><span class="num">3</span><span>The workspace</span></a></li><li class="chapter"><a href="browse-data.html"><span class="num">4</span><span>Browse data</span></a></li><li class="chapter"><a href="edit-data.html"><span class="num">5</span><span>Edit data</span></a></li><li class="chapter current"><a href="structure.html" aria-current="page"><span class="num">6</span><span>Structure</span></a><ol class="sections"><li><a href="#the-structure-view">The Structure view</a></li><li><a href="#columns-and-keys">Columns, keys and defaults</a></li><li><a href="#indexes-triggers-ddl">Indexes, triggers and DDL</a></li><li><a href="#commit-structure">Commit structure changes</a></li><li><a href="#tables">Create, rename, clone, truncate and delete tables</a></li><li><a href="#views-functions-schemas">Views, materialized views, functions and schemas</a></li></ol></li><li class="chapter"><a href="sql-editor.html"><span class="num">7</span><span>Write SQL</span></a></li><li class="chapter"><a href="safety.html"><span class="num">8</span><span>Stay safe</span></a></li><li class="chapter"><a href="tools.html"><span class="num">9</span><span>Tools</span></a></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter"><a href="shortcuts.html"><span class="num">11</span><span>Keyboard shortcuts</span></a></li><li class="chapter"><a href="troubleshooting.html"><span class="num">12</span><span>Troubleshooting and FAQ</span></a></li><li class="chapter"><a href="about.html"><span class="num">13</span><span>About Rowan</span></a></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 6</p>
+<h1>Structure</h1>
+<p class="lead">See and change how a table is built: its columns, keys, indexes and triggers. Structure changes are staged like data edits and committed the same way, so you can review the DDL before it runs.</p>
+
+<h2 id="the-structure-view">The Structure view<a class="anchor" href="#the-structure-view" aria-label="Link to this section">#</a></h2>
+<p>To see a table's structure, click <strong>Structure</strong> in the bottom bar, or press <kbd class="keys" aria-label="Ctrl+Alt+]"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">]</kbd></kbd>. <kbd class="keys" aria-label="Ctrl+Alt+["><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">[</kbd></kbd> goes back to its data. You can also right-click a table in the sidebar and choose <strong>Open Structure</strong>.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/structure-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/structure-light.webp" alt="The Structure view of orders, listing columns with their types, nullability, defaults and foreign keys, and the table&#x27;s constraints below" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The Structure view: the table's name, primary key and comment at the top, its columns, and its constraints.</figcaption></figure>
+<p>At the top are the table's <strong>Name</strong>, its <strong>Primary</strong> key and its comment, with a search field for tables with many columns. Below are the columns, with <code>column_name</code>, <code>data_type</code>, <code>is_nullable</code>, <code>column_default</code>, <code>foreign_key</code> and <code>comment</code>, then the table's constraints.</p>
+<p>The bottom bar's <strong>Index</strong>, <strong>Triggers</strong> and <strong>DDL</strong> show the rest of the table's definition.</p>
+
+<h2 id="columns-and-keys">Columns, keys and defaults<a class="anchor" href="#columns-and-keys" aria-label="Link to this section">#</a></h2>
+<p>Every cell in the columns list can be edited in place. Double-click it, or select it and press <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd>.</p>
+<dl class="options">
+  <dt>Name</dt><dd>Type a new name to rename the column.</dd>
+  <dt>Type</dt><dd>Pick from common types, your domains and enums, or type any PostgreSQL type, such as <code>numeric(12,2)</code>.</dd>
+  <dt>Nullable</dt><dd>Click the checkbox, or press <kbd class="keys" aria-label="Space"><kbd class="key">Space</kbd></kbd>, to allow or forbid NULL.</dd>
+  <dt>Default</dt><dd>Pick a common default, such as <code>now()</code> or an identity, or type an expression.</dd>
+  <dt>Foreign key</dt><dd>Opens the foreign key sheet: the <strong>Columns</strong>, the <strong>Referenced Table</strong> and <strong>Referenced Columns</strong>, what happens <strong>On Update</strong> and <strong>On Delete</strong>, and its <strong>Name</strong>. <strong>Delete</strong> removes the key.</dd>
+  <dt>Comment</dt><dd>A note stored with the column.</dd>
+</dl>
+<p>Cells with a menu show an arrow; click it, or press <kbd class="keys" aria-label="Alt+Enter"><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd>, to open the menu with its list already showing.</p>
+<ul>
+  <li>To add a column, press <kbd class="keys" aria-label="Ctrl+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd>, click <strong>+</strong> in the bottom bar, or double-click below the last column.</li>
+  <li>To drop a column, select it and press <kbd class="keys" aria-label="Delete"><kbd class="key">Delete</kbd></kbd>. It's marked until you commit; press <kbd class="keys" aria-label="Delete"><kbd class="key">Delete</kbd></kbd> again, or choose <strong>Restore Column</strong>, to keep it.</li>
+  <li>To change the primary key, open the <strong>Primary</strong> menu at the top and check the columns it should cover. A primary key column is always NOT NULL.</li>
+</ul>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/structure-cols-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/structure-cols-light.webp" alt="Two columns selected in the Structure view, with the right sidebar showing a form where values differ" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>With several columns selected, the right sidebar edits them together.</figcaption></figure>
+<p>Select several columns and press <kbd class="keys" aria-label="Space"><kbd class="key">Space</kbd></kbd> to edit their type, nullability, default and comment together in the right sidebar. With one column selected, the sidebar lists what uses it, such as indexes and keys.</p>
+
+<h2 id="indexes-triggers-ddl">Indexes, triggers and DDL<a class="anchor" href="#indexes-triggers-ddl" aria-label="Link to this section">#</a></h2>
+<h3 id="indexes">Index<a class="anchor" href="#indexes" aria-label="Link to this section">#</a></h3>
+<p>Click <strong>Index</strong> in the bottom bar to see the table's indexes, with their columns or expressions, method, whether they're unique, and any condition.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/structure-index-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/structure-index-light.webp" alt="The Index view listing orders_pkey, orders_created_idx, orders_customer_idx and orders_status_idx with their columns and methods" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The Index view. Indexes that belong to constraints are fixed; the rest can be edited.</figcaption></figure>
+<ul>
+  <li>Choose <strong>New Index</strong>, or double-click below the list, to add one. Set its name, columns, method (such as <code>btree</code> or <code>gin</code>), whether it's unique, and an optional condition for a partial index.</li>
+  <li>Check <strong>concurrently</strong> to build it without locking the table. Rowan runs that statement after the transaction, since PostgreSQL requires it, and the preview says so.</li>
+  <li>Changing an index drops it and creates it again.</li>
+</ul>
+<h3 id="triggers">Triggers<a class="anchor" href="#triggers" aria-label="Link to this section">#</a></h3>
+<p>Click <strong>Triggers</strong> to see the table's triggers: name, timing, events, level, the function it calls, its condition, and whether it's enabled.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/structure-trig-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/structure-trig-light.webp" alt="The Triggers view showing the orders_shipped trigger, BEFORE UPDATE for each row, calling touch_shipped" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The Triggers view. Turning a trigger off or on alone is sent as DISABLE or ENABLE TRIGGER.</figcaption></figure>
+<p>Choose <strong>New Trigger</strong> to add one. The function menu lists trigger functions first. In PostgreSQL a trigger always calls a function; to change what it does, open the function from the sidebar and edit its source.</p>
+<h3 id="ddl">DDL<a class="anchor" href="#ddl" aria-label="Link to this section">#</a></h3>
+<p>Click <strong>DDL</strong> to see the server's own definition of the table, with its indexes and comments. Press <kbd class="keys" aria-label="Ctrl+Shift+C"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">C</kbd></kbd>, or click <strong>Copy</strong>, to copy it.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/structure-ddl-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/structure-ddl-light.webp" alt="The DDL view showing CREATE TABLE public.orders with its columns, constraints, indexes and comments" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The DDL view shows the table as CREATE statements.</figcaption></figure>
+
+<h2 id="commit-structure">Commit structure changes<a class="anchor" href="#commit-structure" aria-label="Link to this section">#</a></h2>
+<p>Structure changes are staged with your data edits. The <strong>Preview</strong> shows the DDL Rowan will run, structure first, then rows, all in one transaction. Commit with <kbd class="keys" aria-label="Ctrl+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd>, discard with <kbd class="keys" aria-label="Ctrl+Shift+Delete"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Delete</kbd></kbd>, and undo with <kbd class="keys" aria-label="Ctrl+Z"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Z</kbd></kbd>. See <a href="edit-data.html#code-preview">The code preview</a>.</p>
+
+<h2 id="tables">Create, rename, clone, truncate and delete tables<a class="anchor" href="#tables" aria-label="Link to this section">#</a></h2>
+<h3 id="create-a-table">Create a table<a class="anchor" href="#create-a-table" aria-label="Link to this section">#</a></h3>
+<ol class="steps">
+  <li>Click <strong>+</strong> at the bottom of the left sidebar and choose <strong>New Table…</strong>.</li>
+  <li>Enter its name and choose <strong>Create</strong>. A Structure tab opens with an <code>id</code> identity column as its primary key.</li>
+  <li>Add the columns you need.</li>
+  <li>Press <kbd class="keys" aria-label="Ctrl+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd>. Until you commit, the table doesn't exist on the server; discarding closes its tab.</li>
+</ol>
+<h3 id="table-actions">Other table actions<a class="anchor" href="#table-actions" aria-label="Link to this section">#</a></h3>
+<p>Right-click a table in the sidebar:</p>
+<dl class="options">
+  <dt>Rename</dt><dd>Change the <strong>Name</strong> at the top of its Structure view, then commit.</dd>
+  <dt>Clone…</dt><dd>Makes a copy named <code><em>table</em>_clone</code>, with <strong>Duplicate table content</strong> on to copy its rows too.</dd>
+  <dt>Truncate…</dt><dd>Removes every row, optionally with <strong>Cascade</strong> and <strong>Restart identity</strong>.</dd>
+  <dt>Delete…</dt><dd>Drops the table, optionally with <strong>Cascade</strong>.</dd>
+  <dt>Copy Script As</dt><dd>Copies SQL for the table: <strong>Creation</strong>, <strong>Select Top 100</strong>, <strong>Insert</strong>, <strong>Truncate</strong> or <strong>Drop</strong>.</dd>
+</dl>
+<p>Each is staged until you commit. Pressing <kbd class="keys" aria-label="Delete"><kbd class="key">Delete</kbd></kbd> on a selected table in the sidebar stages a drop straight away, and <kbd class="keys" aria-label="Alt+Delete"><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Delete</kbd></kbd> stages a truncate. They still wait for <kbd class="keys" aria-label="Ctrl+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd>.</p>
+
+<h2 id="views-functions-schemas">Views, materialized views, functions and schemas<a class="anchor" href="#views-functions-schemas" aria-label="Link to this section">#</a></h2>
+<dl class="options">
+  <dt>Views</dt><dd><strong>New View…</strong> opens a template in an SQL editor. To change a view, right-click it and choose <strong>Edit View…</strong>: its <code>CREATE OR REPLACE VIEW</code> opens in an editor, ready to change and run.</dd>
+  <dt>Materialized views</dt><dd><strong>New Materialized View…</strong> works the same way. <strong>Refresh</strong> in its menu runs <code>REFRESH MATERIALIZED VIEW</code>.</dd>
+  <dt>Functions and procedures</dt><dd>Open one to see its full source in an editor. <strong>New Function…</strong> starts from a template. Delete drops it by its argument types, so overloaded functions stay apart.</dd>
+  <dt>Sequences and types</dt><dd>Open one to see its <code>CREATE SEQUENCE</code>, <code>CREATE TYPE</code> or <code>CREATE DOMAIN</code> statement.</dd>
+  <dt>Schemas</dt><dd>The schema menu at the bottom of the sidebar has <strong>New Schema…</strong>, <strong>Rename</strong> and <strong>Delete</strong>.</dd>
+</dl>
+<p>Click <strong>Tables</strong>, <strong>Views</strong> or <strong>Functions</strong> in the sidebar for an overview of everything of that kind in the schema, with row estimates, sizes including indexes, and comments. Double-click one to open it.</p>
+
+<nav class="pager" aria-label="Chapters"><a class="prev" href="edit-data.html" rel="prev"><span class="dir">Previous</span><span class="t">Edit data</span></a><a class="next" href="sql-editor.html" rel="next"><span class="dir">Next</span><span class="t">Write SQL</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#the-structure-view">The Structure view</a></li><li class="h2"><a href="#columns-and-keys">Columns, keys and defaults</a></li><li class="h2"><a href="#indexes-triggers-ddl">Indexes, triggers and DDL</a></li><li class="h3"><a href="#indexes">Index</a></li><li class="h3"><a href="#triggers">Triggers</a></li><li class="h3"><a href="#ddl">DDL</a></li><li class="h2"><a href="#commit-structure">Commit structure changes</a></li><li class="h2"><a href="#tables">Create, rename, clone, truncate and delete tables</a></li><li class="h3"><a href="#create-a-table">Create a table</a></li><li class="h3"><a href="#table-actions">Other table actions</a></li><li class="h2"><a href="#views-functions-schemas">Views, materialized views, functions and schemas</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

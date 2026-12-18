@@ -1,0 +1,47 @@
+<h1>About Rowan</h1>
+<p class="lead">Rowan for Postgres is made by Jeffrey Scott Frederick, and it is free and open source. This chapter covers where to find your version, Rowan's license, and the open source software and fonts Rowan is built with.</p>
+
+<h2 id="version">Version and build</h2>
+<p>Open <a href="settings.html#about">Settings &gt; About</a> to see your version and build date, or choose <strong>Help &gt; About Rowan</strong>.</p>
+{{fig settings-7|The About page in Settings with the Rowan icon, version and build date, Copy Build Info, and links|Settings &gt; About.|narrow}}
+<ul>
+  <li><strong>Copy Build Info</strong> copies the details a bug report needs. See <a href="troubleshooting.html#report-a-bug">Report a bug</a>.</li>
+  <li><strong>Website</strong> opens Rowan's page, <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a>. <strong>Help &gt; Changelogs</strong> opens the <a href="https://github.com/jeffreyfrederick/rowan/releases">GitHub releases page</a>, which lists what's new in each version.</li>
+  <li><strong>Third-Party Licenses</strong> opens the full license notices that come with Rowan.</li>
+</ul>
+<p>New versions are published on the <a href="https://github.com/jeffreyfrederick/rowan/releases">GitHub releases page</a>.</p>
+
+<h2 id="license">Rowan's license</h2>
+<p>Rowan is free and open source. You can use, change and share it under either the MIT License or the Apache License 2.0, at your option. The full texts are <code>LICENSE-MIT</code> and <code>LICENSE-APACHE</code> in <a href="https://github.com/jeffreyfrederick/rowan">Rowan's repository</a>.</p>
+
+<h2 id="licenses">Third-party software</h2>
+<p>Rowan is built with these open source components. Their full licenses are in <strong>Third-Party Licenses</strong> in Settings &gt; About.</p>
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>Component</th><th>Used for</th><th>License</th></tr></thead>
+  <tbody>
+    <tr><td>Qt 6</td><td>The app framework (Core, Gui, Widgets, Concurrent, Network, Svg, Pdf, PdfWidgets), linked dynamically</td><td>LGPL v3</td></tr>
+    <tr><td>PDFium, in Qt PDF</td><td>Previewing PDFs in Quick Look</td><td>BSD 3-Clause, with permissive parts</td></tr>
+    <tr><td>libpq</td><td>Talking to PostgreSQL</td><td>PostgreSQL License</td></tr>
+    <tr><td>pg_dump and pg_restore</td><td>Backup and restore</td><td>PostgreSQL License</td></tr>
+    <tr><td>OpenSSL 3</td><td>SSL connections</td><td>Apache 2.0</td></tr>
+    <tr><td>Mozilla CA certificate bundle</td><td>Verifying server certificates</td><td>MPL 2.0</td></tr>
+    <tr><td>libssh2</td><td>SSH tunnels</td><td>BSD 3-Clause</td></tr>
+    <tr><td>QtKeychain</td><td>Windows Credential Manager</td><td>BSD 3-Clause</td></tr>
+    <tr><td>KSyntaxHighlighting</td><td>SQL highlighting</td><td>MIT</td></tr>
+    <tr><td>SQLite</td><td>History and open tabs</td><td>Public domain</td></tr>
+    <tr><td>RapidJSON</td><td>JSON imports</td><td>MIT</td></tr>
+    <tr><td>zlib</td><td>Gzip exports and Excel workbooks</td><td>zlib License</td></tr>
+    <tr><td>ICU, built into Windows</td><td>Text encodings for imports</td><td>Unicode License V3</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="credits">Fonts and icons</h2>
+<dl class="options">
+  <dt>Inter</dt><dd>Rowan's interface font, and the font of this guide. By Rasmus Andersson, under the SIL Open Font License 1.1.</dd>
+  <dt>JetBrains Mono</dt><dd>The font for data, SQL and keys, in the app and in this guide. By JetBrains, under the SIL Open Font License 1.1.</dd>
+  <dt>Lucide</dt><dd>Rowan's icons, under the ISC License.</dd>
+</dl>
+
+<h2 id="this-guide">About this guide</h2>
+<p>This guide describes Rowan for Postgres on Windows 10 and 11. Screenshots show a sample store database; your own data, and some details of the window, will differ. To read the whole guide on paper or as a PDF, use <a href="print.html">Print the guide</a>.</p>
+<p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. Windows and Windows 11 are trademarks of Microsoft Corporation. PostgreSQL is a trademark of the PostgreSQL Community Association of Canada.</p>

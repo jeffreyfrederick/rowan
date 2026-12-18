@@ -1,0 +1,26 @@
+{
+  "name": "rowan",
+  "version-string": "0.1.0",
+  "license": "MIT OR Apache-2.0",
+  "dependencies": [
+    "sqlite3",
+    "rapidjson",
+    "zlib",
+    "openssl",
+    {
+      "name": "libssh2",
+      "default-features": false,
+      "features": [
+        "openssl"
+      ]
+    },
+    {
+      "name": "libpq",
+      "default-features": false,
+      "features": [
+        "openssl"
+      ]
+    }
+  ],
+  "builtin-baseline": "9a5dfef5d1a0438a7d24856a85bd60f309d355e9"
+}

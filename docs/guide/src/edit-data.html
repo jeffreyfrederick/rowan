@@ -1,0 +1,71 @@
+<h1>Edit data</h1>
+<p class="lead">Change values right in the grid, add and delete rows, then look over exactly what Rowan will send before you commit it all at once.</p>
+
+<h2 id="how-changes-are-staged">How changes are staged</h2>
+<p>When you edit a cell, add a row or delete one, nothing is written to the database yet. The change is <em>staged</em>: Rowan keeps it, tints it in the grid, and adds it to the workspace's pending changes.</p>
+{{fig edits|The grid with a new row at the top in green, an edited note in orange and a deleted row struck through in red|Staged changes: a new row (green), an edited cell (orange) and a deleted row (red, struck through).}}
+<p>While you have staged changes, the toolbar shows <strong>Discard</strong>, <strong>Preview</strong> and <strong>Commit</strong>.</p>
+{{fig edit-commit-control|The Discard, Preview and Commit buttons in the toolbar|The commit control appears only while something is pending.|small}}
+<p>When you commit, Rowan sends every staged change in one transaction, as parameterized statements. If any statement fails, the whole transaction is rolled back and nothing changes; Rowan shows which statement failed so you can fix it and try again.</p>
+<p>Staged changes cover everything in the workspace: rows in every table tab and split pane, editable query results, and <a href="structure.html">structure changes</a>. They survive switching tabs, so you can edit several tables and commit them together.</p>
+{{tip: To change the tint colors for new, modified and deleted rows, open <a href="settings.html#fonts-and-colors">Settings &gt; Fonts &amp; Colors</a>.}}
+
+<h2 id="edit-cells">Edit cells</h2>
+<ol class="steps">
+  <li>Double-click a cell, or select it and press [[Enter]], or just start typing.</li>
+  <li>Type the new value.</li>
+  <li>Press [[Enter]] to keep it, or [[Esc]] to cancel. [[Tab]] keeps it and moves to the next cell in the row.</li>
+</ol>
+{{fig edit-cell|A note cell open for editing in the grid|Editing a cell in place. The edit is staged when you press Enter.}}
+<p>To toggle a boolean, click its checkbox or press [[Space]]. To edit a long value, use <a href="browse-data.html#quick-look">Quick Look</a> ([[Ctrl+Enter]]) or the <a href="browse-data.html#row-detail">right sidebar</a>.</p>
+
+<h3 id="set-value">Set Value and the date picker</h3>
+<p>Some values can't be typed as text. Press [[Alt+Enter]], [[Alt]]-click a cell, or right-click it and choose <strong>Set Value</strong>. The menu offers only what fits the column:</p>
+{{fig set-value|The Set Value menu open on a created_at cell, offering NULL, DEFAULT, NOW() and Choose Date|Set Value on a timestamp. NULL is dimmed because the column doesn't allow it.|narrow}}
+<dl class="options">
+  <dt>EMPTY</dt><dd>An empty string, for text columns.</dd>
+  <dt>NULL</dt><dd>No value. Dimmed when the column is NOT NULL.</dd>
+  <dt>DEFAULT</dt><dd>The column's default, as the server works it out when you commit.</dd>
+  <dt>NOW()</dt><dd>For date and time columns, the current time as the server sees it when you commit.</dd>
+  <dt>Choose Date…</dt><dd>For date and time columns, a calendar with the time below it. <strong>Now</strong> picks the current moment; [[Page Up]] and [[Page Down]] change month.</dd>
+  <dt>Add a File…</dt><dd>For binary columns, loads a file's contents into the cell.</dd>
+</dl>
+<p>DEFAULT and NOW() are sent as SQL keywords, never as text. With several cells selected, the value goes into all of them.</p>
+
+<h2 id="rows">Insert, duplicate, paste and delete rows</h2>
+<dl class="options">
+  <dt>Add a row</dt><dd>Press [[Ctrl+I]], click <strong>+</strong> in the bottom bar, or double-click below the last row. The new row appears at the top. Columns the server fills in, such as identity keys, read <em>generated</em>; columns you must fill in read <em>required</em>.</dd>
+  <dt>Duplicate rows</dt><dd>Select rows and press [[Ctrl+D]]. The copies are staged as new rows, with their keys and generated columns left for the server.</dd>
+  <dt>Paste rows</dt><dd>[[Ctrl+V]] pastes rows from the clipboard as new rows. Copy them from Rowan or from a spreadsheet, with the columns in table order.</dd>
+  <dt>Paste into cells</dt><dd>[[Ctrl+Shift+V]] pastes into the selected cells instead, changing them.</dd>
+  <dt>Delete rows</dt><dd>Select rows and press [[Delete]]. They stay visible, struck through, until you commit. To take a delete back, right-click and choose <strong>Restore Row</strong>, or delete the row again.</dd>
+</dl>
+
+<h2 id="code-preview">The code preview</h2>
+<p>Before you commit, you can see the exact SQL Rowan will send. Click <strong>Preview</strong> in the toolbar, or press [[Ctrl+Shift+P]].</p>
+{{fig preview|The code preview popover showing BEGIN, three UPDATE statements with their values, and COMMIT|The code preview: every statement, in BEGIN … COMMIT, grouped by table, with each statement's values beside it.}}
+<ul>
+  <li>Statements are grouped by table with a summary, such as <code>-- public.orders: 3 updated</code>. Structure changes come first, then rows.</li>
+  <li>Each statement's values are listed beside it as <code>$1</code>, <code>$2</code> and so on, because that's how they're sent.</li>
+  <li>What the preview shows is exactly what's sent; nothing is added or rewritten later.</li>
+  <li>Statements that PostgreSQL can't run inside a transaction, such as <code>CREATE INDEX CONCURRENTLY</code>, are listed after the commit, and the preview says so.</li>
+</ul>
+<p>From the preview you can <strong>Discard</strong>, <strong>Commit</strong>, or choose <strong>Open in Window</strong> to keep the preview in a window of its own. That window follows every edit, undo and discard as you make them, and you can commit from there too. Press [[Esc]] or [[Ctrl+Shift+P]] again to put the popover away.</p>
+{{fig preview-window|The code preview in a window of its own, over the grid, listing three UPDATE statements between BEGIN and COMMIT|The code preview in its own window. It stays open while you keep editing.}}
+
+<h2 id="commit-and-discard">Commit and discard</h2>
+<ul>
+  <li>To commit, click <strong>Commit</strong> or press [[Ctrl+S]]. Every staged change in the workspace is sent in one transaction.</li>
+  <li>To throw everything away, click <strong>Discard</strong> or press [[Ctrl+Shift+Delete]].</li>
+</ul>
+<p>If a commit fails, Rowan rolls it back, opens the preview with the failed statement tinted, and offers <strong>Show Row</strong> to take you to the row that caused it. Your staged changes are still there to fix.</p>
+<p>Every commit is also written to <a href="sql-editor.html#history">History</a> with its statements, its values and, for updates and deletes, what each row held before (<code>-- was: status = 'paid'</code>). If you ever need to put a change back by hand, the old values are there.</p>
+{{note: If the connection uses Safe Mode, Rowan asks before the commit is sent, and may ask for the database password. See <a href="safety.html#safe-mode">Safe Mode</a>.}}
+
+<h2 id="undo">Undo and redo</h2>
+<p>Press [[Ctrl+Z]] to undo the last staged change, and [[Ctrl+Shift+Z]] or [[Ctrl+Y]] to redo it. Undo covers cell edits, new, duplicated, pasted and deleted rows, and structure changes, in the order you made them. Once you've committed, the changes are in the database; use History's old values to reverse one.</p>
+
+<h2 id="no-primary-key">Tables without a primary key</h2>
+<p>Rowan only edits rows it can identify for certain, and that takes a primary key. A table without one opens read-only, with a note above the grid:</p>
+{{fig no-key|The newsletter_signups table with a note saying it has no primary key and is read-only|A table without a primary key can be browsed, filtered and exported, but not edited in the grid.}}
+<p>You can still browse, filter, copy and export its rows, and change them with SQL in the editor. To make the table editable, add a primary key in its <a href="structure.html#columns-and-keys">Structure view</a>.</p>

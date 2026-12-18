@@ -1,0 +1,66 @@
+<h1>Stay safe</h1>
+<p class="lead">Rowan protects you from the mistakes every database user makes once: a write to the wrong server, an UPDATE without a WHERE, a query that never ends. Set each connection's protection to match what's at stake.</p>
+
+<h2 id="safe-mode">Safe Mode</h2>
+<p>Safe Mode decides how carefully Rowan asks before it sends a statement to the server. Each connection has its own level:</p>
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>Level</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Silent Mode</strong></td><td>Sends queries without a warning. The default.</td></tr>
+    <tr><td><strong>Alert Mode 1</strong></td><td>Asks before any query is sent.</td></tr>
+    <tr><td><strong>Alert Mode 2</strong></td><td>Asks before a query is sent, except SELECT, EXPLAIN and SHOW.</td></tr>
+    <tr><td><strong>Safe Mode 1</strong></td><td>Asks for the database password before any query is sent.</td></tr>
+    <tr><td><strong>Safe Mode 2</strong></td><td>Asks for the database password, except for SELECT, EXPLAIN and SHOW.</td></tr>
+  </tbody>
+</table></div>
+<p>Alert modes list the statements about to be sent and ask you to choose <strong>Send</strong>. Safe modes also want the connection's database password, so a moment's autopilot can't slip a write through. A wrong password sends nothing.</p>
+{{fig safe-send|A Safe Mode prompt asking for the database password before sending an UPDATE to acme-store|Safe Mode 1 lists the statement and asks for the database password before sending it.}}
+<p>In Mode 2 of each, plain reads go straight through. Rowan looks at what a statement really does: a <code>WITH</code> query that only reads counts as a SELECT, but <code>EXPLAIN ANALYZE</code> of an UPDATE, <code>SELECT INTO</code>, or a <code>WITH</code> that deletes is asked about.</p>
+<h3 id="where-safe-mode-applies">Where Safe Mode applies</h3>
+<ul>
+  <li>Statements run from the SQL editor, every one in a script.</li>
+  <li>Commits: [[Ctrl+S]] asks before the commit is sent.</li>
+  <li>Raw SQL filters in the filter bar.</li>
+  <li>Creating, renaming and dropping databases.</li>
+  <li>Tools that change things: killing processes, user management, restore and import. A restore always asks, even in Mode 2.</li>
+  <li>Metrics Board queries that change data never run on a schedule under Safe Mode.</li>
+</ul>
+<h3 id="set-safe-mode">Set the level</h3>
+{{fig safe-menu|The Safe Mode menu open under the toolbar's shield, listing Silent Mode, Alert Mode 1 and 2, and Safe Mode 1 and 2, with Alert Mode 2 checked|The toolbar's Safe Mode menu. The check marks the connection's level.|narrow}}
+<ul>
+  <li>Click the <strong>Safe Mode</strong> button in the toolbar. Its icon shows the current level; the menu lists all five.</li>
+  <li>Or set <strong>Safe Mode</strong> in the connection form, where each level shows its hint.</li>
+</ul>
+<p>Every workspace open on the connection follows the change. Moving to a lower level from Safe Mode 1 or 2 asks for the password first. New connections start at the level set in <a href="settings.html#security">Settings &gt; Security &gt; Default Safe Mode for new connection</a>.</p>
+<h3 id="no-password">Connections with no stored password</h3>
+<p>Some connections sign in without a password, for example with a client certificate or a trusted local login. Safe Mode can't ask for a password Rowan doesn't have, so instead it asks you to <strong>type the connection's name</strong> to continue. The prompt reads, for example, <em>acme-store is in Safe Mode 1 and signs in without a password. Type its name to send.</em></p>
+
+<h2 id="read-only">Read-only connections</h2>
+<p>Turn on <strong>Read-only</strong> in the connection form to make a connection look-but-don't-touch. Rowan turns off every edit, and the server itself refuses writes for the session (<code>default_transaction_read_only</code> is on), so even SQL typed in the editor can't change anything.</p>
+{{fig read-only|A workspace on a read-only connection|On a read-only connection, the grid can't be edited and writes from the editor are refused by the server.}}
+<p>Read-only is separate from Safe Mode; you can use either or both. Imports and restores can't target a read-only connection.</p>
+
+<h2 id="tags-and-colors">Tags and production colors</h2>
+<p>A connection's tag gives it a color you'll notice. A Production connection shows a red strip under the toolbar, with <strong>Production</strong> at its right end, and a red dot in the status pill. The welcome window shows the tag beside the connection.</p>
+{{fig production|A workspace with a red strip under the toolbar and a Production label at its right end|A Production connection: red strip, red dot, and Safe Mode 2 from its tag.}}
+<p>Picking a tag also sets its Safe Mode level: Staging brings Alert Mode 2 and Production brings Safe Mode 2. You can change both afterward. See <a href="connections.html#tags">Tags, colors and groups</a>.</p>
+
+<h2 id="statement-timeout">Statement timeout</h2>
+<p>A statement timeout makes the server stop any query that runs too long, so a runaway query can't hold locks or burn CPU forever. Rowan sets it on every connection it opens.</p>
+<p>Choose the limit in <a href="settings.html#security">Settings &gt; Security</a>: 15 seconds, 30 seconds (the default), 1 minute, 5 minutes, or <strong>Never</strong>. When a query is stopped, the error says so and tells you where to change it. Exports and backups aren't limited.</p>
+{{tip: If you sometimes need a longer query, run <code>SET statement_timeout = '10min';</code> in the editor first. It applies to that editor's session only.}}
+
+<h2 id="confirm-without-where">Confirm UPDATE or DELETE without WHERE</h2>
+<p>With <strong>Confirm writes without WHERE</strong> on in <a href="settings.html#security">Settings &gt; Security</a> (it's on by default), Rowan stops before running an UPDATE or DELETE that has no WHERE clause:</p>
+<blockquote class="callout important"><p><strong>Update every row?</strong> This will change every row in orders. Add a WHERE to change only some.</p></blockquote>
+<p>Choose <strong>Run Anyway</strong> if you really mean every row, or <strong>Cancel</strong> to go back and add the WHERE.</p>
+
+<h2 id="passcode">Passcode lock</h2>
+<p>A passcode keeps Rowan locked when you step away. While it's locked, every window is covered and nothing behind it takes a key or a click; queries keep running.</p>
+{{fig lock|Rowan locked, with a passcode field in the middle of the window|Rowan locked. Enter the passcode to unlock.}}
+<ol class="steps">
+  <li>Open <a href="settings.html#security">Settings &gt; Security</a> and turn on <strong>Enable passcode</strong>.</li>
+  <li>Enter a passcode of at least 4 characters, then enter it again to confirm.</li>
+  <li>Choose <strong>Auto lock if away for</strong>: 1 minute, 5 minutes, 1 hour or 5 hours.</li>
+</ol>
+<p>With a passcode on, Rowan opens locked, and locks again after you've been away that long. To change the passcode, choose <strong>Change Passcode…</strong>; to turn it off, turn off the switch. Both ask for the current passcode. Only a salted hash of the passcode is kept, in Windows Credential Manager.</p>

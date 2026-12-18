@@ -1,0 +1,161 @@
+<h1>Tools</h1>
+<p class="lead">Beyond browsing and editing, Rowan has tools for the rest of the job: see what's running, manage users, find a value anywhere, draw your schema, back up and restore, move data in and out, and watch it all on a Metrics Board.</p>
+<p>Most tools open their own connection to the server, so they work even while a long query runs in your workspace, and they all go through <a href="safety.html#safe-mode">Safe Mode</a> before changing anything.</p>
+
+<h2 id="process-list">Process list</h2>
+<p>The process list shows the server's sessions and what each is running. Press [[Ctrl+.]], or choose <strong>Tools &gt; Process List</strong>.</p>
+{{fig processes|The Process List sheet showing sessions with their PID, database, user, application, client, start time, state and query|The process list. Sort by any column; double-click a query to read it in full.}}
+<ul>
+  <li>Each row shows the process ID, database, user, application, client address, when its query started, its state and the query. <strong>Show idle</strong> includes sessions that aren't running anything. <strong>Refresh</strong> reads the list again.</li>
+  <li><strong>Kill</strong> cancels the selected queries, leaving their sessions connected.</li>
+  <li><strong>Terminate Session…</strong> ends the selected sessions, rolling back anything they haven't committed.</li>
+  <li>Right-click for <strong>Copy</strong>, <strong>Copy Selected Cells</strong> and <strong>Copy Rows As</strong>, or open a long query in Quick Look.</li>
+</ul>
+<p>When you open the list while your own query is running, by pressing [[Ctrl+.]] or the editor's <strong>Cancel</strong>, your query's process is already selected: press <strong>Kill</strong> to stop it.</p>
+
+<h2 id="user-management">User management</h2>
+<p>Choose <strong>Tools &gt; User Management…</strong> to see the server's roles and change them.</p>
+{{fig users|User Management with the analyst role selected, showing its username, password, valid until date, connection limit and memberships|The General tab for a role.}}
+<dl class="options">
+  <dt>General</dt><dd><strong>Username</strong>, <strong>Password</strong>, <strong>Valid until</strong>, <strong>Connection limit</strong>, <strong>Can log in</strong>, and the roles it's a <strong>Member of</strong>.</dd>
+  <dt>Global Privileges</dt><dd>Whether the role can create databases or roles, is a superuser, can replicate, bypasses row-level security, and inherits its groups' privileges.</dd>
+  <dt>Table Privileges</dt><dd>Pick a schema, then a table (or the whole schema), then a column (or the whole table). Move privileges between <strong>Available Privileges</strong> and <strong>Granted Privileges</strong> with the arrow buttons or a double-click.</dd>
+</dl>
+{{fig users-grants|The Table Privileges tab for the orders table with available privileges such as SELECT and INSERT|Table Privileges: what the role holds on a table, and what it could be granted.}}
+<p>Changes wait until you choose <strong>Apply</strong>: edited roles show in orange, new ones in italics, and roles to delete are struck through. <strong>Show SQL</strong> lists exactly what Apply will send, all in one transaction. <strong>New User</strong> adds a role.</p>
+{{note: Passwords never leave Rowan as themselves. Rowan sends only a SCRAM-SHA-256 verifier, the way <code>psql</code>'s <code>\password</code> does, so the password never appears in History, the console or the server's logs.}}
+
+<h2 id="search-in-database">Search in database</h2>
+<p>To find a value wherever it is, choose <strong>Tools &gt; Search in Database…</strong>, or <strong>Search in Database…</strong> from the sidebar's <strong>⋯</strong> menu. The search takes the place of the sidebar until you choose <strong>Done</strong>.</p>
+{{fig search|Search in Database for paid, showing matches in billing.invoices, audit_log and orders with their row counts|Search in Database lists each table with matching rows. Click one to open it, filtered.|narrow}}
+<ol class="steps">
+  <li>Type the value, and choose how to match it: <strong>Contains</strong>, <strong>Not contains</strong>, <strong>=</strong>, <strong>Has prefix</strong> or <strong>Has suffix</strong>. Turn on <strong>Match Case</strong> if case matters.</li>
+  <li>Choose <strong>Search all items</strong>, or <strong>Select items</strong> and name the tables (<code>orders</code>, or <code>billing.invoices</code> for one schema's).</li>
+  <li>Choose <strong>Start Search</strong>. Rowan counts matching rows table by table; <strong>Pause</strong> and <strong>Resume</strong> as you need.</li>
+</ol>
+<p>Click a table in the results to open it filtered on Any column, so you see exactly the rows that were counted. Searching a large database reads every table, so it adds load to the server; Rowan reminds you under the button.</p>
+
+<h2 id="er-diagram">ER diagram</h2>
+<p>The diagram draws a schema's tables and the foreign keys between them. Choose <strong>Tools &gt; Show Diagram</strong>, or right-click a table and choose <strong>Show Diagram</strong>. It opens in a tab, one schema at a time; pick another from the schema menu at its top left.</p>
+{{fig diagram|The ER diagram of the public schema with tables as boxes and curved lines for foreign keys|Each table is a box with its columns and types; keys are curves, with a dot at the referenced end.}}
+<h3 id="diagram-navigate">Move around</h3>
+<ul>
+  <li>Drag a table to move it. Rowan remembers where you put each one.</li>
+  <li>Drag empty space, or hold the middle mouse button and drag anywhere, to pan.</li>
+  <li>[[Ctrl]] and the mouse wheel, or <strong>Zoom In</strong> and <strong>Zoom Out</strong>, zoom from 20% to 300%. <strong>Reset Zoom</strong> goes back to 100%.</li>
+  <li><strong>Zoom to Fit</strong> shows every table at once.</li>
+  <li><strong>Sort</strong> by name or column count, or <strong>Rearrange</strong> to put joined tables together.</li>
+  <li>[[Ctrl+F]] searches table names; [[Up]] and [[Down]] move through the matches and [[Enter]] centers one.</li>
+</ul>
+{{fig diagram-fit|The whole schema shown at once after Zoom to Fit|Zoom to Fit puts every table in view.}}
+<h3 id="diagram-edit">Edit from the diagram</h3>
+<p>Changes made in the diagram are staged like any other and committed with [[Ctrl+S]].</p>
+<ul>
+  <li>Click a table for its settings: <strong>Name</strong> (rename it), <strong>Color</strong>, and links to its <strong>Structure</strong> and <strong>Index</strong>, or <strong>Delete Table</strong>.</li>
+  <li><strong>Add Table</strong>, on the diagram's toolbar or its right-click menu, adds a new table with an <code>id</code> key.</li>
+  <li>To add a foreign key, drag from the middle of a table's left or right edge to another table. Rowan guesses the columns from their names, such as <code>customer_id</code>, and you can choose <strong>On Update</strong> and <strong>On Delete</strong>.</li>
+  <li>Right-click a line and choose <strong>Delete</strong> to drop the keys between two tables.</li>
+</ul>
+{{fig diagram-key|The foreign key popover from audit_log to orders, with Columns order_id, Referenced Columns id, and On Update and On Delete set to NO ACTION|Drawing a key from audit_log to orders. Rowan has matched order_id to orders.id.}}
+<p>New things are drawn dashed in blue, changed tables in orange and dropped ones in red until you commit. The diagram's toolbar has its own undo and redo.</p>
+<h3 id="diagram-export">Export the diagram</h3>
+<p>Choose <strong>Export</strong> on the diagram's toolbar to save the whole diagram, not just what's in view, as a PNG (at twice the size, for sharp printing) or an SVG.</p>
+
+<h2 id="backup-and-restore">Backup and restore</h2>
+<p>Rowan backs up and restores with PostgreSQL's own <code>pg_dump</code> and <code>pg_restore</code>. Rowan includes them for every supported PostgreSQL version, so there's nothing else to install. Choose <strong>Backup Database…</strong> or <strong>Restore Database…</strong> in the welcome window, or <strong>File &gt; Backup…</strong> and <strong>File &gt; Restore…</strong> in a workspace.</p>
+{{fig backup|The Backup window with the connection list on the left and version, options and file name on the right|The Backup window. Pick a connection and database, then choose Start Backup.}}
+<h3 id="backup">Back up a database</h3>
+<ol class="steps">
+  <li>Choose the connection on the left, then the database.</li>
+  <li>Rowan picks the tool <strong>Version</strong> matching the server. Change it only if you need to.</li>
+  <li>Set the <strong>Options</strong>. Backups start with <code>--format=custom</code>, which <code>pg_restore</code> reads; <strong>Add Option…</strong> lists the others.</li>
+  <li>Set the <strong>File name</strong>. <strong>Customize…</strong> builds it from <code>{connection}</code>, <code>{database}</code>, <code>{date}</code> and <code>{time}</code>. For plain SQL dumps, <strong>Compress file using Gzip</strong> makes a <code>.sql.gz</code>.</li>
+  <li>Choose <strong>Start Backup</strong> and pick a folder.</li>
+</ol>
+<p>The tool's output scrolls by as it works. <strong>Stop</strong> ends it at once, and a stopped or failed backup leaves no half-written file. When it's done, Rowan shows the file and its size.</p>
+<h3 id="restore">Restore a backup</h3>
+<ol class="steps">
+  <li>Choose the connection and the database to restore into, or <strong>New Database…</strong> to create one.</li>
+  <li>Check the options. Restores start with <code>--single-transaction</code>, so a failure changes nothing.</li>
+  <li>Choose <strong>Start Restore</strong> and pick the backup file.</li>
+</ol>
+<p>A restore always asks first, and wants the database password on Safe Mode 1 and 2. Read-only connections can't be restored to. A plain <code>.sql</code> dump isn't a <code>pg_restore</code> archive; import it instead, with <a href="#import">From SQL Dump</a>.</p>
+<p>Backups and restores work over SSH and SSL just like your connections. Each runs as a background job: choose <strong>Run in Background</strong> to close the window and carry on.</p>
+
+<h2 id="import">Import</h2>
+<p>Import CSV, JSON or a SQL dump into a table. Choose <strong>File &gt; Import</strong> &gt; <strong>From CSV…</strong>, <strong>From JSON…</strong> or <strong>From SQL Dump…</strong>, or right-click a table in the sidebar and choose <strong>Import</strong> to import into it. Pick the file, and the import sheet opens.</p>
+{{fig import-csv|The import sheet for a CSV file into orders, with options and a preview of the first rows mapped to columns|Importing a CSV into an existing table. Each preview column says which table column it goes to.}}
+<h3 id="import-csv-json">CSV and JSON</h3>
+<ul>
+  <li><strong>Encoding</strong> starts at <strong>Auto-detect</strong>, which shows what it found. Every common encoding is listed, and over a hundred more.</li>
+  <li>For CSV, set the <strong>Delimiter</strong>, <strong>Quote</strong>, and whether the <strong>First line is header</strong>. An unquoted empty field becomes NULL; a quoted empty one is an empty string.</li>
+  <li>JSON can be an array of objects, JSON Lines, or an object holding an array (<code>{"data": [...]}</code>). Numbers arrive exactly as written, and nested values go in as JSON.</li>
+  <li>Choose the target table, or <strong>Create new table</strong>, named after the file, with <strong>Detect data types</strong> from the first 100 rows.</li>
+  <li>For an existing table, the <strong>Matching strategy</strong> pairs file columns with table columns by name and order, by name, or by order. Above each preview column, choose its target or <strong>Do not import</strong>.</li>
+  <li><strong>Stop on error</strong> (the default) or <strong>Update on duplicate</strong>, which updates rows whose primary key is already there.</li>
+</ul>
+{{fig import-new|Importing a CSV into a new table, with a type chosen above each column|Into a new table: Rowan detects the types and you can change them.}}
+<h3 id="import-sql">SQL dumps</h3>
+<p>For a SQL dump, the sheet shows the start of the file, highlighted, and runs it in one transaction unless you turn that off. Large dumps stream through in pieces, and <code>pg_dump</code>'s <code>COPY</code> blocks are sent as data.</p>
+{{fig import-sql|The SQL dump import showing the start of a seed script with INSERT and UPDATE statements|Importing a SQL dump.}}
+<p>Imports run on a connection of their own, in one transaction: a bad row stops it and nothing is kept. Progress shows rows and a bar; <strong>Stop</strong> rolls everything back. Choose <strong>Import in Background</strong> to close the sheet while it runs.</p>
+
+<h2 id="export">Export</h2>
+<p>The export wizard writes tables and views to files. Press [[Ctrl+Shift+E]], choose <strong>File &gt; Export Tables…</strong>, or click the export button in a table's bottom bar.</p>
+{{fig export|The export wizard with tables grouped by schema, CSV options and the file names it will write|The export wizard. The names it will write show at the bottom before you start.}}
+<ol class="steps">
+  <li>Check the tables and views to export. With one checked, choose which of its columns to include.</li>
+  <li>From a table tab, choose <strong>All rows</strong>, <strong>Filtered rows</strong> or <strong>Current page</strong>. Rows come out in the grid's sort order.</li>
+  <li>Choose a format and its options (below).</li>
+  <li>Set the file name pattern with <strong>Customize…</strong>, from <code>{connection}</code>, <code>{database}</code>, <code>{schema}</code>, <code>{table}</code>, <code>{tag}</code>, <code>{date}</code> and <code>{time}</code>.</li>
+  <li>Choose <strong>Export…</strong> and pick a folder. Several files go in a folder of their own inside it.</li>
+</ol>
+<dl class="options">
+  <dt>CSV</dt><dd>Delimiter, quote, line break, decimal point, encoding, <strong>Convert NULL to EMPTY</strong>, line breaks to spaces, field names in the first row, and a byte-order mark for Excel.</dd>
+  <dt>JSON</dt><dd>An array of objects for each table, with numbers, booleans and JSON columns typed.</dd>
+  <dt>SQL</dt><dd>One file with each item's <strong>Structure</strong>, a <strong>Drop</strong> first if you want, and its <strong>Data</strong> as INSERT statements. <strong>Compress the file using Gzip</strong> writes <code>.sql.gz</code>.</dd>
+  <dt>Excel</dt><dd>A workbook per table, with numbers, booleans and dates as real Excel values, and the header bold and frozen. <strong>Dates as text</strong> keeps exact values such as microseconds.</dd>
+</dl>
+{{fig export-sql|The export wizard set to SQL with Structure, Drop and Data columns for each item and Gzip on|An SQL export of tables from two schemas.}}
+<p>Files are written in place only when the whole export succeeds, so a failure or <strong>Stop</strong> leaves nothing half-written. Rowan asks before replacing a file. When it's done, <strong>Open Folder</strong> opens the folder.</p>
+<p>In an SQL editor, [[Ctrl+Shift+E]] exports the current result straight to a file. <strong>Export Result…</strong> in a result's menu opens the wizard for one result or every result tab.</p>
+
+<h2 id="background-jobs">Background jobs and notifications</h2>
+<p>Every import, export, backup and restore is a job. The bell in the toolbar counts jobs that are running or finished but not yet seen; it turns red if one failed. Click it to see them all.</p>
+{{fig notifications|The Notifications popover listing a running import with a progress bar, a backup, a finished export, a stopped import and a failed restore|Notifications: running jobs with progress and Stop, finished ones with their result.|narrow}}
+<ul>
+  <li>Running jobs show their progress and a <strong>Stop</strong> button.</li>
+  <li>Finished jobs show their result or error. Exports and backups have <strong>Open Folder</strong>; imports have <strong>Open</strong>, which opens the table.</li>
+  <li><strong>Clear</strong> removes finished jobs.</li>
+  <li>When a job ends while Rowan is behind another app, Windows shows a notification and the taskbar button flashes.</li>
+</ul>
+<p>Server notices from your queries appear here too. Jobs last until you quit Rowan; closing a window with a job running asks first.</p>
+
+<h2 id="metrics-board">Metrics Board</h2>
+<p>A Metrics Board is a page of live charts, numbers and tables, each driven by a query. Click <strong>Metrics</strong> in the toolbar, or choose <strong>Tools &gt; Show Metrics Board</strong>. It opens in a tab; <strong>Database</strong> takes you back.</p>
+{{fig metrics|A Metrics Board with an input field, a scoreboard, a bar chart, a pie chart, a line chart and a table|A board with an input, a scoreboard linked to it, charts and a table.}}
+<h3 id="metrics-boards">Boards</h3>
+<p>Your boards are listed on the left. Right-click for <strong>New…</strong>, <strong>Rename…</strong>, <strong>Duplicate</strong>, <strong>Delete</strong>, and <strong>Import Metrics Board…</strong> and <strong>Export Metrics Board…</strong> to share a board as a file. Boards are saved as you change them.</p>
+<h3 id="metrics-objects">Objects</h3>
+<p>Choose <strong>Add</strong> on the board's toolbar, or right-click the canvas, to add:</p>
+<dl class="options">
+  <dt>Data table</dt><dd>The query's rows.</dd>
+  <dt>Scoreboard</dt><dd>One big number with a detail line, from the first row.</dd>
+  <dt>Bar chart, Line chart, Pie chart</dt><dd>The same charts as the SQL editor's Chart view.</dd>
+  <dt>Input field, Dropdown, Button</dt><dd>Controls that feed values to other objects. A dropdown's choices can be a fixed list or come from a query.</dd>
+  <dt>Exporter, Importer</dt><dd>Export a query's rows to CSV, JSON, SQL or Excel, or open the import wizard for a table.</dd>
+  <dt>Connection</dt><dd>Runs the objects linked to it on another saved connection and database.</dd>
+</dl>
+<p>Drag an object's title to move it, and its edges or corners to resize it; both snap to the grid. Hold the middle mouse button and drag to pan the board. <strong>Lock</strong> stops moving and resizing, <strong>Grid</strong> shows the dot grid and links, and <strong>Status</strong> pauses or starts all refreshing.</p>
+<h3 id="metrics-settings">Settings and refresh</h3>
+<p>Click an object's title for its settings: its <strong>Label</strong>, its <strong>SQL</strong>, which columns go where, and its <strong>Refresh rate</strong>, from every second to every 30 minutes, <strong>Refresh on Event</strong>, or <strong>Do not auto refresh</strong>. Choose <strong>Done</strong> to apply them.</p>
+{{fig metrics-settings|The settings for a bar chart object with its label, SQL, axes and refresh rate|An object's settings.}}
+<h3 id="metrics-links">Links and inputs</h3>
+<p>Drag from a control's round handle to an object to link them. When the control sends its value (on Enter, when editing ends, when the value changes, or on an event), linked objects run again. In their queries, write <code>$name</code> for the value of the linked control called <em>name</em>:</p>
+<pre class="sql">SELECT count(*) AS tables
+FROM pg_class
+WHERE relname LIKE $pattern</pre>
+<p>Values are bound as parameters, so typing into an input can never change the query. For the rare case where a value must be SQL, such as a column to sort by, a control can be set to <strong>Insert as SQL text</strong>.</p>
+<h3 id="metrics-safety">Safe Mode on the board</h3>
+<p>Boards run on connections of their own, never your workspace's, and refreshing pauses while the board's tab isn't showing. An object is never started again while its last run is still going. A query that changes data never runs on a schedule while Safe Mode is on; refreshed by hand, it asks with the level and password of the connection it runs on.</p>
+<p>To put a chart from the SQL editor on a board, choose <strong>Add to Metrics Board</strong> in its Chart view.</p>

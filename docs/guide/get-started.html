@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started · Rowan User Guide</title>
+<meta name="description" content="What Rowan is, installing it, and a tour of the window.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter current"><a href="get-started.html" aria-current="page"><span class="num">1</span><span>Get started</span></a><ol class="sections"><li><a href="#what-is-rowan">What Rowan is</a></li><li><a href="#system-requirements">System requirements</a></li><li><a href="#install">Install Rowan</a></li><li><a href="#first-launch">Your first launch</a></li><li><a href="#a-tour-of-the-window">A tour of the window</a></li><li><a href="#next-steps">Next steps</a></li></ol></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter"><a href="workspace.html"><span class="num">3</span><span>The workspace</span></a></li><li class="chapter"><a href="browse-data.html"><span class="num">4</span><span>Browse data</span></a></li><li class="chapter"><a href="edit-data.html"><span class="num">5</span><span>Edit data</span></a></li><li class="chapter"><a href="structure.html"><span class="num">6</span><span>Structure</span></a></li><li class="chapter"><a href="sql-editor.html"><span class="num">7</span><span>Write SQL</span></a></li><li class="chapter"><a href="safety.html"><span class="num">8</span><span>Stay safe</span></a></li><li class="chapter"><a href="tools.html"><span class="num">9</span><span>Tools</span></a></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter"><a href="shortcuts.html"><span class="num">11</span><span>Keyboard shortcuts</span></a></li><li class="chapter"><a href="troubleshooting.html"><span class="num">12</span><span>Troubleshooting and FAQ</span></a></li><li class="chapter"><a href="about.html"><span class="num">13</span><span>About Rowan</span></a></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 1</p>
+<h1>Get started</h1>
+<p class="lead">Rowan is a fast, quiet client for PostgreSQL. This chapter covers what you need, how to install Rowan, and a short tour of the window so you know where everything is.</p>
+
+<h2 id="what-is-rowan">What Rowan is<a class="anchor" href="#what-is-rowan" aria-label="Link to this section">#</a></h2>
+<p>Rowan for Postgres is a desktop app for working with PostgreSQL databases. You can browse tables with millions of rows, edit data and structure, write and run SQL, and use tools such as backup and restore, import and export, an ER diagram and a Metrics Board.</p>
+<p>Three ideas shape everything in Rowan:</p>
+<ul>
+  <li><strong>It never freezes.</strong> Every connection runs on its own background thread, so a slow query or a big table never stops the window from responding. You can keep working, or cancel the query, at any time.</li>
+  <li><strong>Nothing changes until you commit.</strong> Edits to rows and to structure are staged first. You can review the exact SQL Rowan will send, then commit everything in one transaction, or discard it. See <a href="edit-data.html#how-changes-are-staged">How changes are staged</a>.</li>
+  <li><strong>Keyboard first.</strong> Every command has a shortcut, and you can change any of them. See <a href="shortcuts.html">Keyboard shortcuts</a>.</li>
+</ul>
+<p>Rowan works with PostgreSQL only, and it connects to any server you can reach: on your own computer, on your network, in the cloud, or through an SSH tunnel.</p>
+
+<h2 id="system-requirements">System requirements<a class="anchor" href="#system-requirements" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Requirement</th><th>Details</th></tr></thead>
+  <tbody>
+    <tr><td>Windows</td><td>Windows 11, or Windows 10. The translucent sidebar needs Windows 11; on Windows 10 the sidebar is a solid color.</td></tr>
+    <tr><td>Processor</td><td>A 64-bit (x64) PC.</td></tr>
+    <tr><td>PostgreSQL</td><td>Any version the PostgreSQL project still supports. Older servers work too, and backups can read servers as old as PostgreSQL 9.2.</td></tr>
+    <tr><td>Display</td><td>Any size and scaling. Rowan draws crisply at 100%, 150% and 200%, and on screens with different scaling.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="install">Install Rowan<a class="anchor" href="#install" aria-label="Link to this section">#</a></h2>
+<p>Rowan is free and open source. Releases are on the <a href="https://github.com/jeffreyfrederick/rowan/releases">GitHub releases page</a>.</p>
+<ol class="steps">
+  <li>Open the <a href="https://github.com/jeffreyfrederick/rowan/releases">releases page</a> and, under the newest release, download the <code>.zip</code> file.</li>
+  <li>Unzip it into any folder you like. Rowan doesn't need an installer.</li>
+  <li>Open the folder and run <code>rowan.exe</code>.</li>
+</ol>
+<p>The first time you run it, Windows may show <strong>Windows protected your PC</strong>, because Rowan isn't signed. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Windows remembers your choice for that copy of Rowan.</p>
+<p>New versions are published on the same page. To update, unzip the new version and run it; your connections, saved queries and settings stay as they were, because Rowan keeps them in your Windows profile, not in its folder.</p>
+
+<h2 id="first-launch">Your first launch<a class="anchor" href="#first-launch" aria-label="Link to this section">#</a></h2>
+<p>When Rowan opens for the first time, you see the welcome window. On the left are Rowan's actions; on the right is your list of connections, which starts empty.</p>
+<figure style="--w: 822px"><span class="frame"><picture><source data-dark srcset="images/welcome-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/welcome-light.webp" alt="The welcome window, with actions on the left and a list of grouped connections on the right" width="820" height="520" loading="lazy" decoding="async"></picture></span><figcaption>The welcome window. Your saved connections appear on the right, in groups, with their tags.</figcaption></figure>
+<ol class="steps">
+  <li>Choose <strong>Create Connection</strong>, then fill in your server's host, port, user and database. See <a href="connections.html#create-a-connection">Create a connection</a>.</li>
+  <li>Choose <strong>Test</strong> to check the details, then <strong>Connect</strong>.</li>
+  <li>Rowan opens a workspace on that database, ready to browse. Open a table from the sidebar to see its rows.</li>
+</ol>
+<p>If you already have a connection URL, such as <code>postgresql://app@db.example.com/shop</code>, choose <strong>Import from URL…</strong> instead. Rowan fills in the form for you to check. See <a href="connections.html#urls">Connection URLs</a>.</p>
+<div class="callout tip" role="note"><span class="label">Tip</span><p>Rowan remembers the windows and tabs you had open. The next time you open it, it reopens your workspaces where you left them. You can turn this off in <a href="settings.html#general">Settings &gt; General</a>.</p></div>
+
+<h2 id="a-tour-of-the-window">A tour of the window<a class="anchor" href="#a-tour-of-the-window" aria-label="Link to this section">#</a></h2>
+<p>Each window holds one or more <em>workspaces</em>: one connection and one database each. A workspace looks like this:</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/tour-window-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/tour-window-light.webp" alt="A workspace with the toolbar along the top, tabs, the left sidebar of tables, the data grid and the right sidebar" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>A workspace: toolbar, tabs, left sidebar, the grid with its bottom bar, and the right sidebar.</figcaption></figure>
+<dl class="options">
+  <dt>Toolbar</dt>
+  <dd>One bar along the top of the window. On the left are the sidebar, connection, Safe Mode, database and SQL buttons; in the middle is the <strong>status pill</strong>, which shows the connection, database and what's running; on the right are notifications, reload, the Metrics Board, Open Anything and the panel buttons, then the window controls. See <a href="workspace.html#toolbar">The toolbar and status pill</a>.</dd>
+  <dt>Tabs</dt>
+  <dd>Each open table, view, function or SQL editor has a tab. See <a href="workspace.html#tabs">Tabs</a>.</dd>
+  <dt>Left sidebar</dt>
+  <dd>Three views: <strong>Items</strong> (tables, views, functions and more), <strong>Queries</strong> (your saved queries) and <strong>History</strong> (every statement you've run). See <a href="workspace.html#left-sidebar">The left sidebar</a>.</dd>
+  <dt>Grid and bottom bar</dt>
+  <dd>The rows of the open table. The bar below it switches between Data, Structure, Index, Triggers and DDL, adds rows, opens filters and pages through the table. See <a href="browse-data.html">Browse data</a>.</dd>
+  <dt>Right sidebar</dt>
+  <dd>The selected row, one field at a time, ready to read or edit. Press <kbd class="keys" aria-label="Space"><kbd class="key">Space</kbd></kbd> in the grid to show or hide it. See <a href="workspace.html#right-sidebar">The right sidebar</a>.</dd>
+  <dt>Console log</dt>
+  <dd>Every statement Rowan sends to the server, as it sends it. Press <kbd class="keys" aria-label="Ctrl+Alt+C"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">C</kbd></kbd> to show it. See <a href="workspace.html#console-log">The console log</a>.</dd>
+</dl>
+<h3 id="window-controls">Window controls and the menu<a class="anchor" href="#window-controls" aria-label="Link to this section">#</a></h3>
+<p>Rowan's window controls are the three dots at the top right: yellow to minimize, green to maximize, red to close. Hover over them to see their symbols. Hover over the green dot to see Windows 11's snap layouts.</p>
+<p>Rowan's menus (File, Edit, View, Tools, Connection, Navigate and Help) are behind the <strong>menu</strong> button at the far left of the toolbar. You can also press <kbd class="keys" aria-label="Alt"><kbd class="key">Alt</kbd></kbd> to open them from the keyboard.</p>
+<h3 id="appearance">Light and dark<a class="anchor" href="#appearance" aria-label="Link to this section">#</a></h3>
+<p>Rowan follows your Windows appearance, light or dark, and changes with it. To choose one yourself, or to pick an accent color, open <a href="settings.html#fonts-and-colors">Settings &gt; Fonts &amp; Colors</a>. Every screenshot in this guide follows the appearance you're reading it in.</p>
+
+<h2 id="next-steps">Next steps<a class="anchor" href="#next-steps" aria-label="Link to this section">#</a></h2>
+<ul>
+  <li><a href="connections.html">Connections</a>: SSL, SSH tunnels, tags and groups.</li>
+  <li><a href="browse-data.html">Browse data</a>: sorting, filtering and following foreign keys.</li>
+  <li><a href="sql-editor.html">Write SQL</a>: the editor, results and autocomplete.</li>
+  <li><a href="safety.html">Stay safe</a>: protect a production database from mistakes.</li>
+</ul>
+
+<nav class="pager" aria-label="Chapters"><a class="next" href="connections.html" rel="next"><span class="dir">Next</span><span class="t">Connections</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#what-is-rowan">What Rowan is</a></li><li class="h2"><a href="#system-requirements">System requirements</a></li><li class="h2"><a href="#install">Install Rowan</a></li><li class="h2"><a href="#first-launch">Your first launch</a></li><li class="h2"><a href="#a-tour-of-the-window">A tour of the window</a></li><li class="h3"><a href="#window-controls">Window controls and the menu</a></li><li class="h3"><a href="#appearance">Light and dark</a></li><li class="h2"><a href="#next-steps">Next steps</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

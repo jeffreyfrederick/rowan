@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write SQL · Rowan User Guide</title>
+<meta name="description" content="The editor, results, charts, autocomplete and saved queries.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter"><a href="get-started.html"><span class="num">1</span><span>Get started</span></a></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter"><a href="workspace.html"><span class="num">3</span><span>The workspace</span></a></li><li class="chapter"><a href="browse-data.html"><span class="num">4</span><span>Browse data</span></a></li><li class="chapter"><a href="edit-data.html"><span class="num">5</span><span>Edit data</span></a></li><li class="chapter"><a href="structure.html"><span class="num">6</span><span>Structure</span></a></li><li class="chapter current"><a href="sql-editor.html" aria-current="page"><span class="num">7</span><span>Write SQL</span></a><ol class="sections"><li><a href="#the-editor">The editor</a></li><li><a href="#run">Run statements</a></li><li><a href="#results">Results, result tabs and pinned results</a></li><li><a href="#load-more">Row limits and Load More</a></li><li><a href="#chart">The Chart view</a></li><li><a href="#autocomplete">Autocomplete</a></li><li><a href="#multiple-carets">Multiple carets</a></li><li><a href="#find-and-replace">Find and replace</a></li><li><a href="#beautify">Beautify and uglify</a></li><li><a href="#query-parameters">Query parameters</a></li><li><a href="#saved-queries">Saved queries, folders and keywords</a></li><li><a href="#history">Query history</a></li><li><a href="#sql-files">.sql files and the SQL Viewer</a></li><li><a href="#editable-results">Editable results</a></li><li><a href="#vim">Vim mode</a></li></ol></li><li class="chapter"><a href="safety.html"><span class="num">8</span><span>Stay safe</span></a></li><li class="chapter"><a href="tools.html"><span class="num">9</span><span>Tools</span></a></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter"><a href="shortcuts.html"><span class="num">11</span><span>Keyboard shortcuts</span></a></li><li class="chapter"><a href="troubleshooting.html"><span class="num">12</span><span>Troubleshooting and FAQ</span></a></li><li class="chapter"><a href="about.html"><span class="num">13</span><span>About Rowan</span></a></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 7</p>
+<h1>Write SQL</h1>
+<p class="lead">The SQL editor knows your schema. It suggests tables and columns as you type, runs one statement or a whole script, streams results without freezing, and charts them if you like.</p>
+
+<h2 id="the-editor">The editor<a class="anchor" href="#the-editor" aria-label="Link to this section">#</a></h2>
+<p>To open an SQL editor, press <kbd class="keys" aria-label="Ctrl+E"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">E</kbd></kbd> or click <strong>SQL</strong> in the toolbar. <kbd class="keys" aria-label="Ctrl+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd> anywhere outside an editor opens one too. Each editor is a tab; its text is saved as you type and comes back when you reopen Rowan.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/query-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/query-light.webp" alt="An SQL editor with two named statements, and the first one&#x27;s result below it in a tab named Latest paid orders" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>An SQL editor. The run bar is at the bottom; each statement's result gets a tab.</figcaption></figure>
+<p>The editor highlights SQL, numbers its lines, and indents for you. Typing <code>(</code>, <code>'</code> or <code>"</code> adds the closing character, and typing it again steps past it. Settings for the font, tab size and more are in <a href="settings.html#editor">Settings &gt; Editor</a> and <a href="settings.html#fonts-and-colors">Fonts &amp; Colors</a>. <kbd class="keys" aria-label="Ctrl+="><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">=</kbd></kbd> and <kbd class="keys" aria-label="Ctrl+-"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">-</kbd></kbd> change the editor's text size.</p>
+<h3 id="comments-and-case">Comments, case and folding<a class="anchor" href="#comments-and-case" aria-label="Link to this section">#</a></h3>
+<ul>
+  <li><kbd class="keys" aria-label="Ctrl+/"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">/</kbd></kbd> comments or uncomments the current lines with <code>--</code>. <kbd class="keys" aria-label="Ctrl+Alt+/"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">/</kbd></kbd> wraps the selection in <code>/* */</code>.</li>
+  <li>The editor's right-click menu has <strong>Transform</strong> &gt; <strong>Make Upper Case</strong>, <strong>Make Lower Case</strong> and <strong>Capitalize</strong>.</li>
+  <li>Click the chevron beside a line number to fold a statement that spans several lines. <strong>Fold All</strong> and <strong>Unfold All</strong> are in the right-click menu. A <code>.sql</code> file remembers its folds.</li>
+</ul>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/fold-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/fold-light.webp" alt="An editor with one statement folded to a single line ending in an ellipsis" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>A folded statement. Click the ellipsis, or move the cursor into it, to unfold it.</figcaption></figure>
+
+<h2 id="run">Run statements<a class="anchor" href="#run" aria-label="Link to this section">#</a></h2>
+<dl class="options">
+  <dt>Run Current Query (<kbd class="keys" aria-label="Ctrl+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd>)</dt><dd>Runs the statement the cursor is in, or the selection if you've selected some text.</dd>
+  <dt>Run All Queries (<kbd class="keys" aria-label="Ctrl+Shift+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd>)</dt><dd>Runs every statement in the editor, one after another.</dd>
+</dl>
+<p>The run button does whichever you choose as its default: click its arrow and choose <strong>Default</strong>. The same menu has both runs, <strong>Add to Queries…</strong>, <strong>Save SQL As</strong> and <strong>Change Shortcut Keys…</strong>.</p>
+<p>While a query runs, the run button becomes <strong>Cancel</strong> (<kbd class="keys" aria-label="Ctrl+."><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">.</kbd></kbd>), which opens the <a href="tools.html#process-list">process list</a> with your query already selected, so you can stop it. The window never freezes, however long the query takes.</p>
+<h3 id="errors">When a statement fails<a class="anchor" href="#errors" aria-label="Link to this section">#</a></h3>
+<p>Rowan marks the failing line in the editor and shows the server's message, with its detail and hint, in the result.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/query-error-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/query-error-light.webp" alt="An editor with line 4 tinted red and an error saying column stauts does not exist, with a hint" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The error points at the line. The hint suggests the column you probably meant.</figcaption></figure>
+<p>When you run several statements, a failed one is reported and the rest still run. To stop at the first failure instead, turn on <strong>Return on error</strong> in the run bar's <strong>SQL Editor Settings</strong> (the gear), or in Settings.</p>
+
+<h2 id="results">Results, result tabs and pinned results<a class="anchor" href="#results" aria-label="Link to this section">#</a></h2>
+<p>Each statement that returns rows gets a result tab, named <strong>Query 1</strong>, <strong>Query 2</strong> and so on. To give one a name, put a comment directly above the statement:</p>
+<div class="code"><pre aria-label="SQL"><code><span class="tok-c">-- name: Latest paid orders</span>
+<span class="tok-k">SELECT</span> id, status, total
+<span class="tok-k">FROM</span> orders
+<span class="tok-k">WHERE</span> paid
+<span class="tok-k">ORDER</span> <span class="tok-k">BY</span> id <span class="tok-k">DESC</span>;</code></pre></div>
+<p><code>-- label:</code> and <code>-- tab:</code> work too. Hover over a result tab to see what its statement did.</p>
+<ul>
+  <li><strong>Pin a result</strong> to keep it while you run other queries: right-click its tab and choose <strong>Pin This Result</strong>. Pinned results stay until you unpin or close them.</li>
+  <li>To put every result in one tab instead, choose <strong>Append in One Tab</strong> under <strong>Result View Mode</strong> in the run bar's gear. Each statement then appears in turn with its name, what it did, and its first rows. Scripts of over 100 statements always use this.</li>
+  <li><kbd class="keys" aria-label="Ctrl+`"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">`</kbd></kbd> hides and shows the results pane.</li>
+  <li><kbd class="keys" aria-label="Ctrl+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd> on a result searches it; see <a href="#search-results">Search and replace in results</a>.</li>
+</ul>
+<h3 id="messages">The Message view<a class="anchor" href="#messages" aria-label="Link to this section">#</a></h3>
+<p>Each result has <strong>Data</strong>, <strong>Message</strong> and <strong>Chart</strong> views. <strong>Message</strong> shows what the statement did (such as <code>UPDATE 3</code>), how long it took, and anything the server said while it ran: <code>RAISE NOTICE</code> output, warnings and hints. <strong>Export…</strong> saves the messages as a text file.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/messages-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/messages-light.webp" alt="The Message view showing Query 2 OK, the execution time, a NOTICE, a WARNING and a HINT" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The Message view shows notices and warnings in order, the way psql prints them.</figcaption></figure>
+<p>A statement that raises notices also adds one entry to <a href="tools.html#background-jobs">Notifications</a>.</p>
+
+<h2 id="load-more">Row limits and Load More<a class="anchor" href="#load-more" aria-label="Link to this section">#</a></h2>
+<p>Results stream in a page at a time, so even a ten-million-row SELECT starts showing at once and never fills memory.</p>
+<ul>
+  <li>The <strong>Limit</strong> chip in the run bar caps how many rows a query returns, per connection: from 100 up to 500,000, or <strong>No limit</strong>. When a result reaches the limit, it says <strong>Limited to 1,000 rows</strong> with <strong>Change Limit</strong>.</li>
+  <li>With a higher limit, or none, Rowan shows the first page and a <strong>Load More</strong> button for the next.</li>
+</ul>
+<figure class="narrow" style="--w: 1050px"><span class="frame"><picture><source data-dark srcset="images/query-limit-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/query-limit-light.webp" alt="A result ending with Limited to 1,000 rows and a Change Limit button" width="1048" height="390" loading="lazy" decoding="async"></picture></span><figcaption>A result that reached the row limit.</figcaption></figure>
+
+<h2 id="chart">The Chart view<a class="anchor" href="#chart" aria-label="Link to this section">#</a></h2>
+<p>Switch a result to <strong>Chart</strong> to draw it as a <strong>Line Chart</strong>, <strong>Bar Chart</strong> or <strong>Pie Chart</strong>. Choose the x-axis and one or more y-axis columns (for a pie, a label and a value) from the menus above it. Rowan starts with the first text column across and the numbers up.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/chart-bar-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/chart-bar-light.webp" alt="A bar chart of revenue by month, January to December" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>A bar chart of monthly revenue. Hover over a bar to see its value.</figcaption></figure>
+<p>To open a result as a chart straight away, put a chart comment above the statement:</p>
+<div class="code"><pre aria-label="SQL"><code><span class="tok-c">-- linechart x: month, y: orders</span>
+<span class="tok-k">SELECT</span> to_char(month, <span class="tok-s">&#x27;YYYY-MM&#x27;</span>) <span class="tok-k">AS</span> month, orders
+<span class="tok-k">FROM</span> monthly_revenue
+<span class="tok-k">ORDER</span> <span class="tok-k">BY</span> <span class="tok-n">1</span>;</code></pre></div>
+<p>Use <code>barchart</code> or <code>linechart</code> with <code>x:</code> and one or more <code>y:</code>, or <code>piechart</code> with <code>label:</code> and <code>value:</code>.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/chart-line-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/chart-line-light.webp" alt="A line chart of orders per month over two years" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>A line chart, from a chart comment.</figcaption></figure>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/chart-pie-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/chart-pie-light.webp" alt="A ring chart of revenue by product category with the total in the middle" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>A pie chart is drawn as a ring with the total in the middle. Past ten slices, the rest are grouped as Other.</figcaption></figure>
+<ul>
+  <li>A chart draws the rows that are loaded, and says so. <strong>Chart All Rows</strong> loads the rest, up to 100,000 rows; beyond that, group or filter in the query.</li>
+  <li><strong>Export</strong> saves the chart as a PNG image.</li>
+  <li><strong>Add to Metrics Board</strong> puts the chart and its query on a <a href="tools.html#metrics-board">Metrics Board</a>.</li>
+</ul>
+
+<h2 id="autocomplete">Autocomplete<a class="anchor" href="#autocomplete" aria-label="Link to this section">#</a></h2>
+<p>As you type, Rowan suggests what fits where the cursor is, from a copy of your schema it keeps in memory. Suggestions never wait on the server.</p>
+<figure style="--w: 750px"><span class="frame"><picture><source data-dark srcset="images/complete-cols-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/complete-cols-light.webp" alt="Suggestions after typing o. in SELECT o. FROM orders o, listing the columns of orders with their types" width="748" height="272" loading="lazy" decoding="async"></picture></span><figcaption>After <code>o.</code>, Rowan lists the columns of the table <code>o</code> stands for, with their types.</figcaption></figure>
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>After</th><th>Rowan suggests</th></tr></thead>
+  <tbody>
+    <tr><td><code>FROM</code>, <code>JOIN</code>, <code>UPDATE</code>, <code>INTO</code></td><td>Tables and views, then schemas</td></tr>
+    <tr><td><code>schema.</code></td><td>The tables in that schema</td></tr>
+    <tr><td><code>alias.</code> or <code>table.</code></td><td>That table's columns</td></tr>
+    <tr><td><code>SELECT</code>, <code>WHERE</code>, <code>ON</code>, <code>GROUP BY</code>, <code>ORDER BY</code>, <code>SET</code></td><td>Columns of the tables in the statement, then functions, then keywords</td></tr>
+    <tr><td>The start of a statement</td><td>Keywords and snippets</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Suggestions open after two letters, right after a <code>.</code>, or when you press <kbd class="keys" aria-label="Ctrl+Space"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Space</kbd></kbd>. Press <kbd class="keys" aria-label="Tab"><kbd class="key">Tab</kbd></kbd> or <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd> to accept one, and <kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd> to close the list.</li>
+  <li>Matches rank by prefix first, then word starts (<code>cid</code> finds <code>customer_id</code>), then letters in order. Columns of tables in your statement, and names you use often, rank higher.</li>
+  <li>Aliases, CTEs (<code>WITH x AS (…)</code>) and subqueries in <code>FROM</code> are understood, so their columns are suggested too.</li>
+  <li>Names are folded the way PostgreSQL folds them, and names that need quotes, such as <code>"Order Items"</code>, get them.</li>
+  <li>A <code>SET search_path</code> you run in a tab is taken into account; tables outside the path are inserted with their schema.</li>
+  <li>Functions are inserted as <code>name()</code> with the cursor inside, and a hint shows their arguments, with the current one in bold.</li>
+</ul>
+<figure class="narrow" style="--w: 750px"><span class="frame"><picture><source data-dark srcset="images/complete-join-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/complete-join-light.webp" alt="After JOIN customers c, the first suggestion is ON o.customer_id = c.id" width="748" height="272" loading="lazy" decoding="async"></picture></span><figcaption>After a JOIN, Rowan offers the join condition from the foreign key.</figcaption></figure>
+<p>After <code>JOIN customers c</code>, a space offers the whole condition, such as <code>ON o.customer_id = c.id</code>, worked out from the foreign keys. In a select list, typing <code>*</code> (or <code>o.*</code>) offers the columns it stands for, so you can expand it. Lists that open on their own like these take <kbd class="keys" aria-label="Tab"><kbd class="key">Tab</kbd></kbd> only, so <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd> still starts a new line.</p>
+<figure class="narrow" style="--w: 750px"><span class="frame"><picture><source data-dark srcset="images/complete-fn-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/complete-fn-light.webp" alt="A signature hint showing order_total(p_order bigint) returning numeric" width="748" height="112" loading="lazy" decoding="async"></picture></span><figcaption>The signature hint while typing a function's arguments.</figcaption></figure>
+<p>Keyword case follows <a href="settings.html#editor">Settings &gt; Editor</a>: UPPER, lower, or As Typed, where the first letter you type decides.</p>
+<h3 id="snippets">Snippets<a class="anchor" href="#snippets" aria-label="Link to this section">#</a></h3>
+<p>At the start of a statement, these triggers expand to whole statements, with the cursor where you'll type next:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Type</th><th>To get</th></tr></thead>
+  <tbody>
+    <tr><td><code>sel</code></td><td><code>SELECT * FROM</code></td></tr>
+    <tr><td><code>selc</code></td><td>A <code>SELECT count(*)</code></td></tr>
+    <tr><td><code>selw</code></td><td>A <code>SELECT</code> with a <code>WHERE</code></td></tr>
+    <tr><td><code>ins</code>, <code>upd</code>, <code>del</code></td><td>An <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code></td></tr>
+    <tr><td><code>cte</code></td><td>A <code>WITH … AS (…)</code> query</td></tr>
+    <tr><td><code>case</code></td><td>A <code>CASE WHEN … END</code> expression, anywhere in a statement</td></tr>
+  </tbody>
+</table></div>
+<p>Saved queries with <a href="#saved-queries">keywords</a> appear in suggestions too, with a star.</p>
+
+<h2 id="multiple-carets">Multiple carets<a class="anchor" href="#multiple-carets" aria-label="Link to this section">#</a></h2>
+<p>Edit several places at once:</p>
+<ul>
+  <li><kbd class="keys" aria-label="Ctrl"><kbd class="key">Ctrl</kbd></kbd>-click to add a caret; <kbd class="keys" aria-label="Ctrl"><kbd class="key">Ctrl</kbd></kbd>-click it again to remove it.</li>
+  <li><kbd class="keys" aria-label="Alt"><kbd class="key">Alt</kbd></kbd>-drag to select a rectangle, with a caret on each line.</li>
+  <li><kbd class="keys" aria-label="Ctrl+Alt+Up"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Up</kbd></kbd> and <kbd class="keys" aria-label="Ctrl+Alt+Down"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Alt</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Down</kbd></kbd> add a caret above or below.</li>
+  <li><kbd class="keys" aria-label="Ctrl+D"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">D</kbd></kbd> selects the word at the cursor, then each next match. <kbd class="keys" aria-label="Ctrl+Shift+L"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">L</kbd></kbd> selects every match.</li>
+  <li><kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd> goes back to one caret.</li>
+</ul>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/carets-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/carets-light.webp" alt="Every occurrence of status selected in an editor, with a caret at each" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Every <code>status</code> selected with <kbd class="keys" aria-label="Ctrl+Shift+L"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">L</kbd></kbd>. Typing now changes them all.</figcaption></figure>
+<p>Typing, deleting, pasting and accepting a suggestion happen at every caret, and undo takes them back in one step.</p>
+
+<h2 id="find-and-replace">Find and replace<a class="anchor" href="#find-and-replace" aria-label="Link to this section">#</a></h2>
+<p>Press <kbd class="keys" aria-label="Ctrl+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd> to find, or <kbd class="keys" aria-label="Ctrl+H"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">H</kbd></kbd> to find and replace. Every match is tinted and the count reads, for example, <em>2 of 3</em>.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/find-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/find-light.webp" alt="The find and replace bar with a regular expression that matches across a line break" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Find and replace, here with a regular expression.</figcaption></figure>
+<ul>
+  <li><kbd class="keys" aria-label="F3"><kbd class="key">F3</kbd></kbd> or <kbd class="keys" aria-label="Ctrl+G"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">G</kbd></kbd> finds the next match, and <kbd class="keys" aria-label="Shift+F3"><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F3</kbd></kbd> the previous one. <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd> and <kbd class="keys" aria-label="Shift+Enter"><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd> do the same in the field.</li>
+  <li>Turn on <strong>Match Case</strong>, <strong>Whole Word</strong> or <strong>.*</strong> for regular expressions. With regular expressions, <code>$1</code> to <code>$9</code> put groups into the replacement, and <code>\n</code> matches a line break.</li>
+  <li><strong>Replace</strong> changes one match; <strong>Replace All</strong> changes them all in one undo step. <kbd class="keys" aria-label="Esc"><kbd class="key">Esc</kbd></kbd> goes back to the editor.</li>
+</ul>
+
+<h2 id="beautify">Beautify and uglify<a class="anchor" href="#beautify" aria-label="Link to this section">#</a></h2>
+<p><kbd class="keys" aria-label="Ctrl+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd>, or the wand in the run bar, formats the selection, or the statement at the cursor, with consistent indentation and keyword case. <kbd class="keys" aria-label="Ctrl+Shift+I"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">I</kbd></kbd> does the opposite and puts it on one line, turning <code>--</code> comments into <code>/* */</code>.</p>
+<div class="code"><pre aria-label="SQL"><code><span class="tok-c">-- Before</span>
+<span class="tok-k">select</span> id, total <span class="tok-k">from</span> orders <span class="tok-k">where</span> paid <span class="tok-k">and</span> total &gt; <span class="tok-n">10</span> <span class="tok-k">order</span> <span class="tok-k">by</span> total <span class="tok-k">desc</span>
+
+<span class="tok-c">-- After Beautify</span>
+<span class="tok-k">SELECT</span> id,
+       total
+<span class="tok-k">FROM</span> orders
+<span class="tok-k">WHERE</span> paid
+  <span class="tok-k">AND</span> total &gt; <span class="tok-n">10</span>
+<span class="tok-k">ORDER</span> <span class="tok-k">BY</span> total <span class="tok-k">DESC</span></code></pre></div>
+<p>Choose the layout in <a href="settings.html#editor">Settings &gt; Editor &gt; Format SQL</a>: <strong>Standard</strong>, or <strong>Tabular Left</strong> and <strong>Tabular Right</strong>, which line clause keywords up in a margin. You can also set keyword case and whether commas lead or trail.</p>
+
+<h2 id="query-parameters">Query parameters<a class="anchor" href="#query-parameters" aria-label="Link to this section">#</a></h2>
+<p>With query parameters on, placeholders in a query ask for their values when you run it.</p>
+<ol class="steps">
+  <li>Click the run bar's gear and choose <strong>Query Params Options</strong> &gt; <strong>Enable Query Params</strong>, or turn on <strong>Enable query params</strong> in Settings &gt; Editor.</li>
+  <li>Write the query with placeholders, such as <code>:status</code>.</li>
+  <li>Run it. The <strong>Variables</strong> sheet asks for each value; press <kbd class="keys" aria-label="Enter"><kbd class="key">Enter</kbd></kbd> to move to the next, and <kbd class="keys" aria-label="Ctrl+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd> or <strong>Apply</strong> to run.</li>
+</ol>
+<div class="code"><pre aria-label="SQL"><code><span class="tok-k">SELECT</span> id, status, total
+<span class="tok-k">FROM</span> orders
+<span class="tok-k">WHERE</span> status = <span class="tok-n">:status</span>
+  <span class="tok-k">AND</span> total &gt; <span class="tok-n">:min_total</span>
+<span class="tok-k">ORDER</span> <span class="tok-k">BY</span> total <span class="tok-k">DESC</span>;</code></pre></div>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/params-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/params-light.webp" alt="The Variables sheet asking for status and min_total before running the query" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>The Variables sheet. The values you gave last time are filled in.</figcaption></figure>
+<ul>
+  <li>The formats are <code>:name</code>, <code>%name%</code>, <code>?</code>, <code>${name}</code>, <code>$name</code> and <code>&#123;&#123;name&#125;&#125;</code>. Choose one with <strong>Change Query Params Format</strong>.</li>
+  <li>Values are sent as bound parameters, never pasted in, so a value can never change your statement. Type them as you would in SQL: <code>'shipped'</code> loses its quotes, <code>NULL</code> is a null, and numbers go as typed.</li>
+  <li>Placeholders in comments, quoted names and dollar-quoted bodies are ignored, as are casts like <code>::int</code>. To look inside quoted strings too, turn on <strong>Look inside quoted strings</strong>.</li>
+  <li><strong>Cleanup</strong> forgets saved values this query doesn't use.</li>
+</ul>
+<div class="callout note" role="note"><span class="label">Note</span><p>Because values are bound, a value can't be SQL, such as a table name or <code>now() - interval '1 day'</code>. Write the expression in the query and bind only the value.</p></div>
+
+<h2 id="saved-queries">Saved queries, folders and keywords<a class="anchor" href="#saved-queries" aria-label="Link to this section">#</a></h2>
+<p>Saved queries are <code>.sql</code> files that Rowan lists in the left sidebar's <strong>Queries</strong> view, in folders. Each connection has its own, and <strong>All Connections</strong> holds queries for every connection.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/queries-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/queries-light.webp" alt="The Queries view with Reports and Cleanup folders, a shared Team Queries folder, and a saved query open in a tab" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Saved queries in folders. A query's keywords show beside it.</figcaption></figure>
+<h3 id="save-a-query">Save a query<a class="anchor" href="#save-a-query" aria-label="Link to this section">#</a></h3>
+<ol class="steps">
+  <li>Click the star in the run bar, or choose <strong>Add to Queries…</strong> from the run button's menu. To save just the selection or the statement at the cursor, choose <strong>Add to Queries…</strong> from the editor's right-click menu.</li>
+  <li>Enter a <strong>Name</strong>, and optionally a <strong>Folder</strong> and <strong>Keywords</strong>.</li>
+  <li>Turn on <strong>Available on all connections</strong> to share it across connections, then choose <strong>Save</strong>.</li>
+</ol>
+<p>The tab is then linked to the query. With <strong>Automatically save queries while editing</strong> on (the default), your edits are written to its file as you type; otherwise the tab shows a dot until you save it, and asks when you close it. Renaming the tab renames the query.</p>
+<h3 id="use-saved-queries">Use saved queries<a class="anchor" href="#use-saved-queries" aria-label="Link to this section">#</a></h3>
+<ul>
+  <li>Double-click a query to open it. Right-click it for <strong>Run</strong>, <strong>Copy</strong>, <strong>Edit/Rename…</strong>, <strong>Open in Tab</strong>, <strong>Insert into SQL Editor</strong>, <strong>Show in Explorer</strong> and <strong>Delete</strong>.</li>
+  <li>Type a query's keyword in any editor and it's offered first, with a star. Press <kbd class="keys" aria-label="Tab"><kbd class="key">Tab</kbd></kbd> to insert it.</li>
+  <li>Drag a query onto a folder to move it. Deleted queries go to the Recycle Bin.</li>
+  <li>To share a folder with your team, right-click empty space and choose <strong>New</strong> &gt; <strong>Add a Shared Folder to Queries</strong>, then pick a folder in Dropbox, OneDrive or a network share.</li>
+  <li>The settings button has <strong>Sort By</strong> (Name, Date Created, Date Modified) and <strong>Auto Save Queries</strong>.</li>
+</ul>
+<figure class="narrow" style="--w: 542px"><span class="frame"><picture><source data-dark srcset="images/query-edit-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/query-edit-light.webp" alt="The Edit Query sheet with name, folder, keywords and the query&#x27;s SQL" width="540" height="490" loading="lazy" decoding="async"></picture></span><figcaption>Edit/Rename changes a query's name, folder, keywords and SQL in one place.</figcaption></figure>
+<p>Since they're plain files, you can edit saved queries in any editor; Rowan notices the change.</p>
+
+<h2 id="history">Query history<a class="anchor" href="#history" aria-label="Link to this section">#</a></h2>
+<p>Every statement you run is saved in the left sidebar's <strong>History</strong> view, with when it ran and whether it failed. Commits are logged too, with the old values of changed rows.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/history-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/history-light.webp" alt="The History view listing statements by day, with one failed SELECT marked" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>History, newest first. Search it with the field at the top.</figcaption></figure>
+<ul>
+  <li>Double-click an entry to insert it into a new editor tab.</li>
+  <li>Right-click an entry for <strong>Run</strong>, <strong>Copy</strong>, <strong>Save As…</strong>, <strong>Insert into SQL Editor</strong>, <strong>Add to Queries…</strong>, <strong>Delete</strong> and <strong>Clear All History</strong>.</li>
+  <li><kbd class="keys" aria-label="Delete"><kbd class="key">Delete</kbd></kbd> removes the selected entry.</li>
+</ul>
+
+<h2 id="sql-files">.sql files and the SQL Viewer<a class="anchor" href="#sql-files" aria-label="Link to this section">#</a></h2>
+<ul>
+  <li><kbd class="keys" aria-label="Ctrl+O"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">O</kbd></kbd> opens a <code>.sql</code> file in a tab linked to it. <kbd class="keys" aria-label="Ctrl+Shift+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd> saves the tab to its file, asking where if it has none; <strong>Save SQL As…</strong> always asks. <strong>File &gt; Open Recent</strong> lists your last ten files.</li>
+  <li>A file opened from outside the Queries folder behaves like any document: it shows a dot while edited and asks before closing.</li>
+  <li>Rowan keeps each file's own line endings, Windows or Unix.</li>
+</ul>
+<p>The <strong>SQL Viewer</strong> opens a <code>.sql</code> file in a window of its own, without a connection: for reading and editing scripts, with highlighting, find and replace, and beautify. Nothing runs there. Open it from the welcome window with <strong>Open SQL File…</strong>, or choose <strong>File &gt; New SQL Viewer</strong> for an empty one.</p>
+<figure class="narrow" style="--w: 902px"><span class="frame"><picture><source data-dark srcset="images/viewer-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/viewer-light.webp" alt="The SQL Viewer window showing a monthly revenue script" width="900" height="560" loading="lazy" decoding="async"></picture></span><figcaption>The SQL Viewer, for scripts you want to read or edit without running.</figcaption></figure>
+
+<h2 id="editable-results">Editable results<a class="anchor" href="#editable-results" aria-label="Link to this section">#</a></h2>
+<p>You can edit a query's result like a table when every column comes from one table, that table has a primary key, and the key is in the result. Rowan asks PostgreSQL where each column came from, so it knows rather than guesses.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/result-edit-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/result-edit-light.webp" alt="A result from customers with an edited name tinted, and the commit control in the toolbar" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Editing a result. The change is staged with the rest of the workspace's changes.</figcaption></figure>
+<ul>
+  <li>Double-click a cell, press <kbd class="keys" aria-label="F2"><kbd class="key">F2</kbd></kbd>, or start typing. Columns the query works out, such as <code>total * 2</code>, stay read-only.</li>
+  <li>Right-click for <strong>Set Value</strong>, <strong>Duplicate</strong>, <strong>Delete</strong> and <strong>Restore Row</strong>, and every copy format.</li>
+  <li>Edits are staged with the workspace's other changes: <strong>Preview</strong>, <kbd class="keys" aria-label="Ctrl+S"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">S</kbd></kbd> and <kbd class="keys" aria-label="Ctrl+Z"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Z</kbd></kbd> cover them all.</li>
+</ul>
+<p>If a result can't be edited, double-clicking it says why in the status pill: more than one table, a view, no primary key, or which column to add to the SELECT.</p>
+<h3 id="search-results">Search and replace in results<a class="anchor" href="#search-results" aria-label="Link to this section">#</a></h3>
+<p>Press <kbd class="keys" aria-label="Ctrl+F"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">F</kbd></kbd> on a result, or click its search button, to find rows by one column or any column, with Contains, Not contains, Has prefix or Has suffix, and <strong>Match Case</strong>. Rows that don't match are hidden. In an editable result, <strong>Replace</strong> and <strong>Replace All</strong> stage the changes for you to commit.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/result-search-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/result-search-light.webp" alt="The result search bar finding ship in the status column, with dispatched as the replacement" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Search a result, then replace what it found.</figcaption></figure>
+
+<h2 id="vim">Vim mode<a class="anchor" href="#vim" aria-label="Link to this section">#</a></h2>
+<p>If you prefer Vim's keys, choose <strong>Vim</strong> for <strong>Key binding</strong> in <a href="settings.html#editor">Settings &gt; Editor</a>. Every editor switches at once.</p>
+<figure style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/vim-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/vim-light.webp" alt="An editor in Vim&#x27;s Visual Line mode with two lines selected, and VISUAL LINE shown in the run bar" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Vim mode shows the current mode in the run bar.</figcaption></figure>
+<ul>
+  <li>Normal, Insert, Visual and Visual Line modes, with motions, counts, operators and text objects (<code>ciw</code>, <code>da(</code>, <code>yi"</code>), registers, <code>.</code> to repeat, <code>/</code> and <code>?</code> search, and <code>:s</code> substitutions.</li>
+  <li><code>:w</code> saves the tab's file. <kbd class="keys" aria-label="Ctrl+Enter"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">Enter</kbd></kbd> runs in every mode, and <kbd class="keys" aria-label="Ctrl+C"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">C</kbd></kbd> and <kbd class="keys" aria-label="Ctrl+V"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">V</kbd></kbd> still copy and paste.</li>
+  <li>Outside Insert, <kbd class="keys" aria-label="Ctrl+D"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">D</kbd></kbd>, <kbd class="keys" aria-label="Ctrl+U"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">U</kbd></kbd> and <kbd class="keys" aria-label="Ctrl+R"><kbd class="key">Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd class="key">R</kbd></kbd> are Vim's; Settings lets you give each back to Rowan.</li>
+  <li><strong>Vim: use the system clipboard</strong> makes yank and put use the Windows clipboard.</li>
+  <li><strong>Open rowan.vimrc</strong> in Settings opens a settings file for mappings (such as <code>imap jk &lt;Esc&gt;</code>) and options like <code>set relativenumber</code>, <code>ignorecase</code>, <code>smartcase</code> and <code>hlsearch</code>. Saved changes apply at once.</li>
+</ul>
+
+<nav class="pager" aria-label="Chapters"><a class="prev" href="structure.html" rel="prev"><span class="dir">Previous</span><span class="t">Structure</span></a><a class="next" href="safety.html" rel="next"><span class="dir">Next</span><span class="t">Stay safe</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#the-editor">The editor</a></li><li class="h3"><a href="#comments-and-case">Comments, case and folding</a></li><li class="h2"><a href="#run">Run statements</a></li><li class="h3"><a href="#errors">When a statement fails</a></li><li class="h2"><a href="#results">Results, result tabs and pinned results</a></li><li class="h3"><a href="#messages">The Message view</a></li><li class="h2"><a href="#load-more">Row limits and Load More</a></li><li class="h2"><a href="#chart">The Chart view</a></li><li class="h2"><a href="#autocomplete">Autocomplete</a></li><li class="h3"><a href="#snippets">Snippets</a></li><li class="h2"><a href="#multiple-carets">Multiple carets</a></li><li class="h2"><a href="#find-and-replace">Find and replace</a></li><li class="h2"><a href="#beautify">Beautify and uglify</a></li><li class="h2"><a href="#query-parameters">Query parameters</a></li><li class="h2"><a href="#saved-queries">Saved queries, folders and keywords</a></li><li class="h3"><a href="#save-a-query">Save a query</a></li><li class="h3"><a href="#use-saved-queries">Use saved queries</a></li><li class="h2"><a href="#history">Query history</a></li><li class="h2"><a href="#sql-files">.sql files and the SQL Viewer</a></li><li class="h2"><a href="#editable-results">Editable results</a></li><li class="h3"><a href="#search-results">Search and replace in results</a></li><li class="h2"><a href="#vim">Vim mode</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

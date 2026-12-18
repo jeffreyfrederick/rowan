@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Rowan · Rowan User Guide</title>
+<meta name="description" content="Version, licenses and credits.">
+<meta name="author" content="Jeffrey Scott Frederick">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/rowan-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/rowan-64.png">
+<link rel="apple-touch-icon" href="assets/rowan-256.png">
+<link rel="stylesheet" href="assets/guide.css">
+<script>try{var t=localStorage.getItem("rowan-guide-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><img src="assets/rowan-64.png" alt="" width="28" height="28"><span>Rowan <span class="brand-sub">User Guide</span></span></a>
+  <span class="spacer"></span>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="visually-hidden" for="search-input">Search the guide</label>
+    <input id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <a class="icon-button no-print" href="print.html" aria-label="Print the guide" title="Print the guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+  <button class="icon-button" id="theme-toggle" type="button" aria-label="Appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Chapters">
+  <div class="side-title">Rowan User Guide</div>
+  <ol><li class="chapter"><a href="get-started.html"><span class="num">1</span><span>Get started</span></a></li><li class="chapter"><a href="connections.html"><span class="num">2</span><span>Connections</span></a></li><li class="chapter"><a href="workspace.html"><span class="num">3</span><span>The workspace</span></a></li><li class="chapter"><a href="browse-data.html"><span class="num">4</span><span>Browse data</span></a></li><li class="chapter"><a href="edit-data.html"><span class="num">5</span><span>Edit data</span></a></li><li class="chapter"><a href="structure.html"><span class="num">6</span><span>Structure</span></a></li><li class="chapter"><a href="sql-editor.html"><span class="num">7</span><span>Write SQL</span></a></li><li class="chapter"><a href="safety.html"><span class="num">8</span><span>Stay safe</span></a></li><li class="chapter"><a href="tools.html"><span class="num">9</span><span>Tools</span></a></li><li class="chapter"><a href="settings.html"><span class="num">10</span><span>Settings</span></a></li><li class="chapter"><a href="shortcuts.html"><span class="num">11</span><span>Keyboard shortcuts</span></a></li><li class="chapter"><a href="troubleshooting.html"><span class="num">12</span><span>Troubleshooting and FAQ</span></a></li><li class="chapter current"><a href="about.html" aria-current="page"><span class="num">13</span><span>About Rowan</span></a><ol class="sections"><li><a href="#version">Version and build</a></li><li><a href="#license">Rowan&#x27;s license</a></li><li><a href="#licenses">Third-party software</a></li><li><a href="#credits">Fonts and icons</a></li><li><a href="#this-guide">About this guide</a></li></ol></li></ol>
+  <div class="side-foot">
+    <a href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Guide home</a>
+    <a href="print.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print the guide</a>
+  </div>
+</nav>
+<div class="content-wrap">
+<main id="main" tabindex="-1">
+<p class="eyebrow">Chapter 13</p>
+<h1>About Rowan</h1>
+<p class="lead">Rowan for Postgres is made by Jeffrey Scott Frederick, and it is free and open source. This chapter covers where to find your version, Rowan's license, and the open source software and fonts Rowan is built with.</p>
+
+<h2 id="version">Version and build<a class="anchor" href="#version" aria-label="Link to this section">#</a></h2>
+<p>Open <a href="settings.html#about">Settings &gt; About</a> to see your version and build date, or choose <strong>Help &gt; About Rowan</strong>.</p>
+<figure class="narrow" style="--w: 1282px"><span class="frame"><picture><source data-dark srcset="images/settings-7-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/settings-7-light.webp" alt="The About page in Settings with the Rowan icon, version and build date, Copy Build Info, and links" width="1280" height="800" loading="lazy" decoding="async"></picture></span><figcaption>Settings &gt; About.</figcaption></figure>
+<ul>
+  <li><strong>Copy Build Info</strong> copies the details a bug report needs. See <a href="troubleshooting.html#report-a-bug">Report a bug</a>.</li>
+  <li><strong>Website</strong> opens Rowan's page, <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a>. <strong>Help &gt; Changelogs</strong> opens the <a href="https://github.com/jeffreyfrederick/rowan/releases">GitHub releases page</a>, which lists what's new in each version.</li>
+  <li><strong>Third-Party Licenses</strong> opens the full license notices that come with Rowan.</li>
+</ul>
+<p>New versions are published on the <a href="https://github.com/jeffreyfrederick/rowan/releases">GitHub releases page</a>.</p>
+
+<h2 id="license">Rowan's license<a class="anchor" href="#license" aria-label="Link to this section">#</a></h2>
+<p>Rowan is free and open source. You can use, change and share it under either the MIT License or the Apache License 2.0, at your option. The full texts are <code>LICENSE-MIT</code> and <code>LICENSE-APACHE</code> in <a href="https://github.com/jeffreyfrederick/rowan">Rowan's repository</a>.</p>
+
+<h2 id="licenses">Third-party software<a class="anchor" href="#licenses" aria-label="Link to this section">#</a></h2>
+<p>Rowan is built with these open source components. Their full licenses are in <strong>Third-Party Licenses</strong> in Settings &gt; About.</p>
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>Component</th><th>Used for</th><th>License</th></tr></thead>
+  <tbody>
+    <tr><td>Qt 6</td><td>The app framework (Core, Gui, Widgets, Concurrent, Network, Svg, Pdf, PdfWidgets), linked dynamically</td><td>LGPL v3</td></tr>
+    <tr><td>PDFium, in Qt PDF</td><td>Previewing PDFs in Quick Look</td><td>BSD 3-Clause, with permissive parts</td></tr>
+    <tr><td>libpq</td><td>Talking to PostgreSQL</td><td>PostgreSQL License</td></tr>
+    <tr><td>pg_dump and pg_restore</td><td>Backup and restore</td><td>PostgreSQL License</td></tr>
+    <tr><td>OpenSSL 3</td><td>SSL connections</td><td>Apache 2.0</td></tr>
+    <tr><td>Mozilla CA certificate bundle</td><td>Verifying server certificates</td><td>MPL 2.0</td></tr>
+    <tr><td>libssh2</td><td>SSH tunnels</td><td>BSD 3-Clause</td></tr>
+    <tr><td>QtKeychain</td><td>Windows Credential Manager</td><td>BSD 3-Clause</td></tr>
+    <tr><td>KSyntaxHighlighting</td><td>SQL highlighting</td><td>MIT</td></tr>
+    <tr><td>SQLite</td><td>History and open tabs</td><td>Public domain</td></tr>
+    <tr><td>RapidJSON</td><td>JSON imports</td><td>MIT</td></tr>
+    <tr><td>zlib</td><td>Gzip exports and Excel workbooks</td><td>zlib License</td></tr>
+    <tr><td>ICU, built into Windows</td><td>Text encodings for imports</td><td>Unicode License V3</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="credits">Fonts and icons<a class="anchor" href="#credits" aria-label="Link to this section">#</a></h2>
+<dl class="options">
+  <dt>Inter</dt><dd>Rowan's interface font, and the font of this guide. By Rasmus Andersson, under the SIL Open Font License 1.1.</dd>
+  <dt>JetBrains Mono</dt><dd>The font for data, SQL and keys, in the app and in this guide. By JetBrains, under the SIL Open Font License 1.1.</dd>
+  <dt>Lucide</dt><dd>Rowan's icons, under the ISC License.</dd>
+</dl>
+
+<h2 id="this-guide">About this guide<a class="anchor" href="#this-guide" aria-label="Link to this section">#</a></h2>
+<p>This guide describes Rowan for Postgres on Windows 10 and 11. Screenshots show a sample store database; your own data, and some details of the window, will differ. To read the whole guide on paper or as a PDF, use <a href="print.html">Print the guide</a>.</p>
+<p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. Windows and Windows 11 are trademarks of Microsoft Corporation. PostgreSQL is a trademark of the PostgreSQL Community Association of Canada.</p>
+
+<nav class="pager" aria-label="Chapters"><a class="prev" href="troubleshooting.html" rel="prev"><span class="dir">Previous</span><span class="t">Troubleshooting and FAQ</span></a></nav>
+<footer class="page-foot"><p>Copyright © 2026 Jeffrey Scott Frederick. Licensed under MIT or Apache-2.0. <a href="about.html">About Rowan</a> · <a href="https://jeffreyscottfrederick.com/rowan">jeffreyscottfrederick.com/rowan</a></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol><li class="h2"><a href="#version">Version and build</a></li><li class="h2"><a href="#license">Rowan&#x27;s license</a></li><li class="h2"><a href="#licenses">Third-party software</a></li><li class="h2"><a href="#credits">Fonts and icons</a></li><li class="h2"><a href="#this-guide">About this guide</a></li></ol></aside>
+</div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

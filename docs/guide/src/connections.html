@@ -1,0 +1,167 @@
+<h1>Connections</h1>
+<p class="lead">A connection is everything Rowan needs to reach a PostgreSQL server: its address, who you sign in as, and how the link is secured. Save one once and open it with a double-click.</p>
+
+<h2 id="the-welcome-window">The welcome window</h2>
+<p>The welcome window lists your saved connections. It opens when Rowan starts with nothing to restore, and whenever you press [[Ctrl+Shift+K]] in a workspace.</p>
+{{fig welcome|The welcome window with connections in nested groups, each with a colored database icon and its tag on the right|Connections in groups. The icon takes the connection's color, and its tag appears on the right.}}
+<p>On the left are Rowan's actions: <strong>Create Connection</strong>, <strong>New Group</strong>, <strong>Import from URL…</strong>, <strong>Import from File…</strong>, <strong>Open SQL File…</strong>, <strong>Backup Database…</strong> and <strong>Restore Database…</strong>. On the right are the search field and your connections.</p>
+<ul>
+  <li>To open a connection, double-click it, or select it and press [[Enter]].</li>
+  <li>To open it in a window of its own, right-click it and choose <strong>Open in New Window</strong>.</li>
+  <li>To find one, start typing in <strong>Search connections</strong>, or press [[Ctrl+F]] first.</li>
+  <li>For everything else, right-click a connection: <strong>Edit…</strong>, <strong>Duplicate</strong>, <strong>Copy as URL</strong>, <strong>Move to Group</strong>, <strong>Export This Connection…</strong> and <strong>Delete</strong>.</li>
+</ul>
+<p>The <strong>+</strong> button beside the search field creates a connection. The <strong>⋯</strong> button holds the <strong>New</strong>, <strong>Import Connection</strong>, <strong>Export Connections</strong> and <strong>Sort By</strong> menus.</p>
+
+<h2 id="create-a-connection">Create a connection</h2>
+<ol class="steps">
+  <li>In the welcome window, choose <strong>Create Connection</strong>, or click <strong>+</strong>.</li>
+  <li>Fill in the fields described below. Only <strong>Host</strong> and <strong>User</strong> are required; Rowan suggests the rest.</li>
+  <li>Choose <strong>Test</strong>. Rowan connects and reports the result in place: a green check with the server's version, or the exact reason it couldn't connect.</li>
+  <li>Choose <strong>Save</strong> to keep the connection, or <strong>Connect</strong> to save it and open it at once.</li>
+</ol>
+{{fig conn-sheet|The New Connection sheet with fields for name, host and port, database, user, password and SSL|The connection form, in rounded groups. Each field shows a hint when it needs one.|narrow}}
+<dl class="options">
+  <dt>Name</dt><dd>What the connection is called in the list and in the status pill. If you leave it empty, Rowan uses the host.</dd>
+  <dt>Host and port</dt><dd>The server's name or IP address, and its port (5432 unless your server uses another).</dd>
+  <dt>Database</dt><dd>The database to open first. You can switch databases once you're connected; see <a href="workspace.html#databases">Open a database</a>.</dd>
+  <dt>User</dt><dd>The PostgreSQL role to sign in as.</dd>
+  <dt>Password</dt><dd>The password, and where it's kept. See <a href="#passwords">Passwords and the keychain</a>.</dd>
+  <dt>SSL</dt><dd>How the connection is encrypted and checked. See <a href="#ssl">SSL modes and certificates</a>.</dd>
+  <dt>Over SSH</dt><dd>Reach the server through an SSH server. See <a href="#ssh">SSH tunnels</a>.</dd>
+  <dt>Tag and Status Color</dt><dd>Mark a connection as Local, Development, Testing, Staging or Production, with a color you can see from across the room. See <a href="#tags">Tags, colors and groups</a>.</dd>
+  <dt>Safe Mode</dt><dd>How carefully Rowan asks before sending statements. See <a href="safety.html#safe-mode">Safe Mode</a>.</dd>
+  <dt>Read-only</dt><dd>Turn off editing and have the server refuse writes. See <a href="safety.html#read-only">Read-only connections</a>.</dd>
+  <dt>Bootstrap Commands</dt><dd>SQL to run each time the connection opens. See <a href="#bootstrap-commands">Bootstrap commands</a>.</dd>
+</dl>
+{{fig conn-sheet-test|The bottom of the connection form showing a green check and the message Connected to PostgreSQL 17|Test checks the details without saving them. Here the server answered, and the result notes that the connection isn't encrypted.|narrow}}
+<p>To change a saved connection later, right-click it in the welcome window and choose <strong>Edit…</strong>. In a workspace, choose <strong>Connection &gt; Edit…</strong> from the menu.</p>
+
+<h2 id="passwords">Passwords and the keychain</h2>
+<p>The menu beside the password field decides where the password comes from:</p>
+<dl class="options">
+  <dt>Store in Keychain</dt><dd>The password is saved in Windows Credential Manager, never in Rowan's own files. This is the default.</dd>
+  <dt>Ask Every Time</dt><dd>Nothing is saved. Rowan asks for the password each time you connect.</dd>
+  <dt>No Password</dt><dd>For servers that sign you in another way, such as a client certificate or a trusted local connection.</dd>
+  <dt>Command Line</dt><dd>Rowan runs a command as you connect and uses the first line it prints as the password. This suits short-lived tokens, such as <code>aws rds generate-db-auth-token …</code>. The command runs in the background and has 20 seconds to answer.</dd>
+</dl>
+{{note: Saved passwords for SSL keys and SSH keys are kept in Windows Credential Manager too, beside the connection's own.}}
+
+<h2 id="ssl">SSL modes and certificates</h2>
+<p>SSL encrypts everything between Rowan and the server. Choose a mode from the <strong>SSL</strong> menu:</p>
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>Mode</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Disabled</strong></td><td>No encryption. Fine for a server on your own computer.</td></tr>
+    <tr><td><strong>Allowed</strong></td><td>Tries without encryption first, and uses it if the server insists.</td></tr>
+    <tr><td><strong>Preferred</strong></td><td>Uses encryption when the server offers it. The default for a server on your own computer.</td></tr>
+    <tr><td><strong>Required</strong></td><td>Always encrypts, but doesn't check who the server is. The default for a server on another computer.</td></tr>
+    <tr><td><strong>Verify CA</strong></td><td>Encrypts and checks that the server's certificate was signed by a trusted authority.</td></tr>
+    <tr><td><strong>Verify Full</strong></td><td>Also checks that the certificate belongs to the host name you entered. The safest choice.</td></tr>
+  </tbody>
+</table></div>
+<p>For the verify modes, Rowan trusts the usual public certificate authorities. If your server's certificate was signed by your own authority, choose its file in <strong>CA Certificate</strong>. If the server wants a client certificate, choose it in <strong>Client Certificate</strong> and its key in <strong>Private Key</strong>; if the key is encrypted, enter its <strong>Key Password</strong>. Each field shows its path, with <strong>Choose…</strong> beside it.</p>
+<p>After you connect, the lock in the status pill tells you how the connection is secured. Hover over it to see whether the certificate was verified and the host name checked.</p>
+{{tip: For a server on another computer, Rowan starts at <strong>Required</strong>, so nothing crosses the network unencrypted. For production servers, use <strong>Verify Full</strong>.}}
+
+<h2 id="ssh">SSH tunnels</h2>
+<p>When a server is only reachable through another machine, such as a bastion host, Rowan can connect through SSH.</p>
+<ol class="steps">
+  <li>In the connection form, turn on <strong>Over SSH</strong>.</li>
+  <li>Enter the <strong>SSH Host</strong> and its port (22 unless yours differs), and the <strong>SSH User</strong>.</li>
+  <li>Choose how to sign in with <strong>Sign In With</strong>:
+    <ul>
+      <li><strong>Password</strong>: enter the <strong>SSH Password</strong>, and choose whether to store it in the keychain, ask every time, or use no password.</li>
+      <li><strong>Key</strong>: choose your <strong>Private Key</strong>, and enter its <strong>Passphrase</strong> if it has one. Leave the key empty to use your SSH agent or your usual keys.</li>
+    </ul>
+  </li>
+  <li>Set <strong>Host</strong> and <strong>Port</strong> to the database server as the SSH server sees it, often <code>localhost</code> or a private address.</li>
+  <li>Choose <strong>Test</strong>. Rowan reports the SSH step and the PostgreSQL step separately, so you can tell which one failed.</li>
+</ol>
+{{fig conn-sheet-ssh|The connection form with Over SSH turned on, showing the SSH host bastion.acme.com|With Over SSH on, the form shows the SSH server's details below the database's.|narrow}}
+<p>Rowan reads your <code>~/.ssh/config</code> file, so host aliases, user names, ports and <code>IdentityFile</code> entries there work as they do in a terminal. When you choose <strong>Key</strong> without picking one, Rowan tries your SSH agent, then the keys in your config, then the usual key files.</p>
+<p>Several connections to the same SSH server share one tunnel, and Rowan keeps it alive while you work. With <strong>Verify Full</strong> over SSH, Rowan still checks the certificate against the database server's real host name.</p>
+
+<h3 id="host-keys">Host keys</h3>
+<p>The first time you connect to an SSH server, Rowan shows its key fingerprint and asks whether to trust it. Compare the fingerprint with the one your server's administrator gave you, then choose <strong>Trust and Connect</strong>. Rowan saves the key in its own <code>known_hosts</code> file and doesn't ask again.</p>
+<h3 id="changed-host-key">If a host key changes</h3>
+<p>If the server's key is different from the one Rowan saved, Rowan doesn't connect. It shows a warning titled <strong>The host key for <em>server</em> has changed</strong>, because someone could be listening in on the connection, or the server's key was replaced.</p>
+<ul>
+  <li>If the key is in Rowan's own file and your administrator confirms the new fingerprint, choose <strong>Replace Key and Connect</strong>.</li>
+  <li>If the old key is in your own <code>~/.ssh/known_hosts</code>, Rowan never changes that file. Remove the host's line yourself, for example with <code>ssh-keygen -R "bastion.example.com"</code>, then connect again.</li>
+</ul>
+{{caution: Never replace a host key you weren't expecting to change. Ask whoever runs the server first.}}
+
+<h2 id="tags">Tags, colors and groups</h2>
+<p>A tag tells you at a glance which kind of server you're on. Each one brings a color and a Safe Mode level:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Tag</th><th>Color</th><th>Safe Mode</th></tr></thead>
+  <tbody>
+    <tr><td>Local</td><td>Green</td><td>Silent</td></tr>
+    <tr><td>Development</td><td>Blue</td><td>Silent</td></tr>
+    <tr><td>Testing</td><td>Purple</td><td>Silent</td></tr>
+    <tr><td>Staging</td><td>Orange</td><td>Alert Mode 2</td></tr>
+    <tr><td>Production</td><td>Red</td><td>Safe Mode 2</td></tr>
+  </tbody>
+</table></div>
+<p>Choose a tag in the connection form's <strong>Tag</strong> menu; you can still change its color and Safe Mode afterward. To make your own tags, rename them or change their colors, choose <strong>Add/Remove Tags…</strong> from the same menu. <strong>Restore Default Tags</strong> brings back the five above.</p>
+<p>In a workspace, the tag's color runs as a thin strip under the toolbar, with the tag's name at its right end, and colors the dot in the status pill. See <a href="safety.html#tags-and-colors">Tags and production colors</a>.</p>
+{{fig conn-sheet-tag|The Edit Connection form for a connection tagged Production|A connection tagged Production gets the red color and Safe Mode 2.|narrow}}
+<h3 id="groups">Groups</h3>
+<ul>
+  <li>To make a group, choose <strong>New Group</strong>. Groups can hold other groups.</li>
+  <li>To move a connection, drag it onto a group, or right-click it and choose <strong>Move to Group</strong>.</li>
+  <li>Right-click a group for <strong>New Connection Here</strong>, <strong>New Group Inside</strong>, <strong>Rename Group</strong>, <strong>Export This Group…</strong> and <strong>Delete</strong>.</li>
+  <li>To change the order, click <strong>⋯</strong> and choose <strong>Sort By</strong> &gt; <strong>Recently Used</strong>, <strong>Name</strong> or <strong>Tag</strong>. Rowan remembers your choice.</li>
+</ul>
+
+<h2 id="urls">Connection URLs</h2>
+<p>Rowan reads and writes standard PostgreSQL connection URLs:</p>
+<pre class="text">postgresql://app_user@db.example.com:5432/shop?sslmode=verify-full</pre>
+<ul>
+  <li><strong>Import from URL…</strong> in the welcome window fills in the connection form from a URL, so you can check it before saving.</li>
+  <li><strong>Copy as URL</strong>, from a connection's menu, puts its URL on the clipboard. Rowan asks whether to include the password; without it, the URL is safe to share.</li>
+  <li><strong>From the command line:</strong> start Rowan with a URL, such as <code>Rowan.exe "postgresql://app_user@db.example.com/shop"</code>. If it matches a saved connection, Rowan opens that one, with its saved password; otherwise it opens a one-off connection.</li>
+</ul>
+<p>Besides the usual parts, Rowan understands a few extra query parameters: <code>name</code>, <code>env</code> (the tag), <code>statusColor</code>, <code>safeModeLevel</code> (0 to 4), <code>readOnly</code>, the SSL settings <code>sslmode</code>, <code>sslrootcert</code>, <code>sslcert</code> and <code>sslkey</code>, and <code>schema</code> and <code>table</code> to open a table straight away. Add <code>column</code>, <code>operation</code>, <code>value</code> and <code>condition</code> to open that table already filtered.</p>
+
+<h2 id="import-and-export">Import and export connections</h2>
+<p>To move connections to another PC, or share them with your team, export them to a <code>.rowanconnection</code> file.</p>
+<ol class="steps">
+  <li>In the welcome window, click <strong>⋯</strong> and choose <strong>Export Connections</strong> &gt; <strong>Export All…</strong>. To export one group or connection, right-click it and choose <strong>Export This Group…</strong> or <strong>Export This Connection…</strong>.</li>
+  <li>To include passwords, enter a <strong>File password</strong>. Passwords are then encrypted in the file with AES-256. Leave it empty to export without passwords.</li>
+  <li>Choose where to save the file.</li>
+</ol>
+<p>To import, choose <strong>Import from File…</strong> and pick the file. If it holds passwords, enter the password it was exported with. Without one, Rowan asks for each connection's password the first time you connect.</p>
+{{note: Certificate and key file paths aren't exported, since they point at files on your own computer. Set them again after importing.}}
+
+<h2 id="bootstrap-commands">Bootstrap commands</h2>
+<p>Bootstrap commands are SQL statements Rowan runs every time the connection opens, before anything else. Use them to set a search path, a role or a time zone for the session:</p>
+<pre class="sql">SET search_path TO app, public;
+SET ROLE reporting;
+SET TIME ZONE 'Europe/Lisbon';</pre>
+<p>Enter them in the connection form's <strong>Bootstrap Commands</strong> field, one per line. If one fails, the connection fails and Rowan tells you which command it was.</p>
+
+<h2 id="keep-alive-and-timeouts">Keep-alive and timeouts</h2>
+<p>Two options in <a href="settings.html#general">Settings &gt; General &gt; Connections</a> keep long sessions healthy:</p>
+<dl class="options">
+  <dt>Keep connection alive</dt><dd>Rowan pings the server every 30 seconds, so routers and firewalls don't drop an idle connection. If the connection is lost, the status pill says so at once, with <strong>Reconnect</strong>.</dd>
+  <dt>Query timeout</dt><dd>If a query gets no answer from the server for this long (300 seconds unless you change it), Rowan says <strong>The server is taking too long to respond</strong> and offers <strong>Wait</strong> or <strong>Reconnect</strong>. Reconnecting never sends the query again. Enter 0 to never ask.</dd>
+</dl>
+<p>To limit how long the server itself lets a query run, use the <a href="safety.html#statement-timeout">statement timeout</a>.</p>
+
+<h2 id="troubleshooting-connections">If a connection fails</h2>
+<p>When Rowan can't connect, it says why in plain words, both in the form's <strong>Test</strong> result and in the workspace. The most common messages:</p>
+<div class="table-wrap"><table class="wrap">
+  <thead><tr><th>Message</th><th>What to check</th></tr></thead>
+  <tbody>
+    <tr><td>Nothing answered at <em>host</em>, port <em>5432</em>.</td><td>The host and port, and that the server is running and accepts connections from your network.</td></tr>
+    <tr><td>Couldn't find a server named <em>host</em>.</td><td>The spelling of the host name, and your network or VPN.</td></tr>
+    <tr><td>The password for <em>user</em> is wrong.</td><td>The password. If it's stored in the keychain, edit the connection and enter it again.</td></tr>
+    <tr><td>There's no database named <em>name</em> on this server.</td><td>The Database field. Leave it as <code>postgres</code> to see the server's list.</td></tr>
+    <tr><td>The server doesn't accept this user from this computer (pg_hba.conf).</td><td>Ask the server's administrator to allow your user and address.</td></tr>
+    <tr><td>The server doesn't support SSL.</td><td>Choose <strong>Preferred</strong> or <strong>Disabled</strong>, or turn SSL on at the server.</td></tr>
+    <tr><td>The server has no free connections.</td><td>Close idle sessions; see the <a href="tools.html#process-list">process list</a>.</td></tr>
+  </tbody>
+</table></div>
+<p>SSH problems have their own messages, and <strong>Show Details</strong> reveals each step. See <a href="troubleshooting.html#ssh-errors">SSH errors</a>.</p>
